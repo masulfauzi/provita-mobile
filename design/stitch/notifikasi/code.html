@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-bright": "#faf8ff", "on-primary-fixed": "#00201d", "tertiary-container": "#cea700", "surface-container-highest": "#dae2fd", "secondary-fixed-dim": "#4edea3", "on-primary-container": "#a3faef", "on-secondary": "#ffffff", "on-tertiary-container": "#4e3e00", "inverse-on-surface": "#eef0ff", "primary-fixed-dim": "#80d5cb", "on-background": "#131b2e", "inverse-primary": "#80d5cb", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#231b00", "on-surface": "#131b2e", "surface-container-low": "#f2f3ff", "on-secondary-fixed-variant": "#005236", "surface-tint": "#006a63", "on-secondary-fixed": "#002113", "secondary-fixed": "#6ffbbe", "on-primary-fixed-variant": "#00504a", "background": "#faf8ff", "on-error": "#ffffff", "tertiary-fixed": "#ffe083", "on-primary": "#ffffff", "outline": "#6e7977", "error-container": "#ffdad6", "secondary-container": "#6cf8bb", "secondary": "#006c49", "tertiary": "#735c00", "primary": "#005c55", "surface": "#faf8ff", "primary-container": "#0f766e", "surface-container-high": "#e2e7ff", "surface-dim": "#d2d9f4", "outline-variant": "#bdc9c6", "on-tertiary-fixed-variant": "#574500", "surface-variant": "#dae2fd", "on-secondary-container": "#00714d", "surface-container-lowest": "#ffffff", "error": "#ba1a1a", "surface-container": "#eaedff", "on-surface-variant": "#3e4947", "on-error-container": "#93000a", "tertiary-fixed-dim": "#eec200", "inverse-surface": "#283044", "primary-fixed": "#9cf2e8" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xs": "0.25rem", "space-xl": "2rem", "gutter": "0.75rem", "space-lg": "1.5rem" }, fontFamily: { "display-balance": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "numeric-keypad": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, fontSize: { "display-balance": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "title-sm": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }], "numeric-keypad": ["24px", { lineHeight: "32px", letterSpacing: "0em", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen selection:bg-primary selection:text-on-primary"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Bank Provita Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X0F3O7BdMEMh6liTdBoQEmReS0vvSt3mYklbb1UuWRmpT1TXy39YGiE78i8bMUcCiJWlq2XLerB_zvMhx3vo9fBL0Cs4-pULXCosLxrvFFqxdO8pFhuakXysm7OVt9ZbRCsfdUHfnlLDTeGrFo2nf9oMW_sesoZUrGxm50_WztJg9OQLoKck5W8R3yzKXvnQFgOX4P-CCKIXQzfoTW4ZlWrUOu9iMfsT1p38_2kME1"/><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-title-sm text-title-sm text-primary leading-tight font-bold tracking-tight">Bank Provita</span><span class="text-[10px] bg-secondary-container/40 text-on-secondary-container font-semibold px-1.5 py-0.5 rounded-full leading-none">Digital</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-normal leading-tight">SMKN 2 Semarang</span></div></div><div class="flex items-center gap-space-xs"><span class="hidden">Beranda</span><a class="w-11 h-11 rounded-full flex items-center justify-center p-0.5 hover:opacity-90 active:scale-95 transition-all" data-path="profil" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(0,0,0,0.08)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMm-jk0YHg0ZV4oqoL0Haz-lPNXXz0N96nVmWY32lf_sGY-xjYmsRmUP8sX_MR7XqklachpUJMwXwgZyxBjfWmCyKmStArjWTzk8PvWkcPUeKny8ba7xwih4uXj8V1W83_Ws5B5q6rYeDGhWRdsSgIkBkyZRePneRq0UldiXOej1Xq0s84XmYlfJ8hXEK7xykgg66GjA9cqR2IeAim6WZxBXuCySwraWA-jeAM8FQ"/></a></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Toast Notification -->
+<div class="fixed top-20 inset-x-4 z-50 transform -translate-y-16 opacity-0 transition-all duration-300 pointer-events-none flex justify-center" id="toast-notif">
+<div class="bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 max-w-xs text-center">
+<span class="material-symbols-outlined text-secondary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium" id="toast-text">Semua notifikasi ditandai dibaca!</span>
+</div>
+</div>
+<!-- Header Sub-bar -->
+<div class="px-margin pt-2 pb-3 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Notifikasi</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-sm" id="unread-counter-badge">
+          3 Belum Dibaca
+        </span>
+</div>
+<div class="flex items-center gap-1">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high active:scale-95 text-primary transition-all" id="btn-mark-all-read">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+<span class="font-label-sm text-label-sm font-semibold">Tandai Dibaca</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant active:scale-90 transition-all" id="btn-filter-unread" title="Filter Belum Dibaca">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Friendly Tip Banner -->
+<div class="flex items-center justify-between bg-primary-fixed/30 text-on-primary-fixed-variant px-3.5 py-2 rounded-xl" id="tip-banner">
+<div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">lightbulb</span>
+<span class="text-on-surface font-body-sm text-body-sm">Geser kartu ke kiri untuk aksi cepat, atau ketuk dot hijau.</span>
+</div>
+<button class="text-outline hover:text-on-surface p-1" onclick="document.getElementById('tip-banner').remove()">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Segmented Tab Switcher -->
+<div class="px-margin mb-3">
+<div class="p-1 rounded-xl bg-surface-container flex items-center gap-1">
+<button class="flex-1 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all shadow-sm bg-surface-container-lowest text-primary font-bold" id="tab-btn-transaksi" onclick="switchTab('transaksi')">
+<span>Transaksi</span>
+<span class="w-4 h-4 rounded-full bg-primary text-on-primary font-label-sm text-[10px] flex items-center justify-center" id="badge-tab-transaksi">2</span>
+</button>
+<button class="flex-1 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all text-on-surface-variant font-medium" id="tab-btn-info" onclick="switchTab('info')">
+<span>Info &amp; Sekolah</span>
+<span class="w-4 h-4 rounded-full bg-tertiary text-on-tertiary font-label-sm text-[10px] flex items-center justify-center" id="badge-tab-info">1</span>
+</button>
+</div>
+</div>
+<!-- TAB CONTENT 1: Transaksi -->
+<div class="px-margin flex flex-col gap-3" id="tab-content-transaksi">
+<!-- Item 1: Setoran Kasir Teller (Unread) -->
+<div class="notif-card group relative overflow-hidden rounded-2xl bg-surface-container-lowest shadow-sm transition-all duration-200" data-category="transaksi" data-status="unread" id="notif-item-1">
+<!-- Swipe Action Underlay -->
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0">
+<button class="px-4 bg-secondary text-on-secondary flex flex-col items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-transform" onclick="toggleCardRead('notif-item-1')">
+<span class="material-symbols-outlined text-[20px]">mark_email_read</span>
+<span class="font-label-sm text-[10px]">Dibaca</span>
+</button>
+<button class="px-4 bg-error text-on-error flex flex-col items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-transform" onclick="deleteCard('notif-item-1')">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+<span class="font-label-sm text-[10px]">Hapus</span>
+</button>
+</div>
+<!-- Card Foreground -->
+<div class="card-fg relative z-10 bg-surface-container-lowest p-3.5 flex gap-3 cursor-pointer transition-transform duration-200" onclick="toggleCardRead('notif-item-1')">
+<div class="w-11 h-11 rounded-xl bg-secondary-container/40 text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">savings</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-sm text-[10px] font-bold">Setoran Tunai</span>
+<span class="font-body-sm text-[11px] text-outline">10 mnt lalu</span>
+</div>
+<h2 class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Setoran Rp 250.000 Berhasil</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+            Setoran tunai via Kasir Bank Mini SMKN 2 (Ruang Akuntansi) telah masuk ke Tabungan Siswa Utama (0075••••01).
+          </p>
+</div>
+<div class="flex flex-col items-center justify-start pt-1">
+<span class="unread-dot w-2.5 h-2.5 rounded-full bg-secondary ring-4 ring-secondary-container/40 animate-pulse"></span>
+</div>
+</div>
+</div>
+<!-- Item 2: Pembayaran QRIS (Unread with Demo Swipe Revealed) -->
+<div class="notif-card relative overflow-hidden rounded-2xl bg-surface-container-lowest shadow-sm transition-all duration-200" data-category="transaksi" data-status="unread" id="notif-item-2">
+<!-- Swipe Action Underlay Revealed -->
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0">
+<button class="px-4 bg-secondary text-on-secondary flex flex-col items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-transform" onclick="toggleCardRead('notif-item-2')">
+<span class="material-symbols-outlined text-[20px]">mark_email_read</span>
+<span class="font-label-sm text-[10px]">Dibaca</span>
+</button>
+<button class="px-4 bg-error text-on-error flex flex-col items-center justify-center gap-1 hover:opacity-90 active:scale-95 transition-transform" onclick="deleteCard('notif-item-2')">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+<span class="font-label-sm text-[10px]">Hapus</span>
+</button>
+</div>
+<!-- Foreground Card with swipe visual preview offset (-translate-x-20) -->
+<div class="card-fg relative z-10 bg-surface-container-lowest p-3.5 flex gap-3 cursor-pointer -translate-x-28 transition-transform duration-300" id="fg-swipe-demo" onclick="resetSwipeDemo()">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed/40 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">qr_code_scanner</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant font-label-sm text-[10px] font-bold">QRIS Kantin</span>
+<span class="font-body-sm text-[11px] text-outline">09:45 WIB</span>
+</div>
+<h2 class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Pembayaran QRIS ke Kantin Bu Sri</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+            Transaksi sebesar Rp 15.000 untuk makan siang telah selesai dibayarkan dari saldo Tabungan Siswa Utama.
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[11px] text-primary font-medium">
+<span class="material-symbols-outlined text-[14px]">swipe_left</span>
+<span>Ketuk kartu untuk menutup swipe</span>
+</div>
+</div>
+<div class="flex flex-col items-center justify-start pt-1">
+<span class="unread-dot w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-primary-fixed-dim/40"></span>
+</div>
+</div>
+</div>
+<!-- Item 3: Transfer Masuk (Read) -->
+<div class="notif-card relative overflow-hidden rounded-2xl bg-surface-container-low shadow-sm transition-all duration-200 opacity-90" data-category="transaksi" data-status="read" id="notif-item-3">
+<!-- Swipe Action Underlay -->
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0">
+<button class="px-4 bg-primary text-on-primary flex flex-col items-center justify-center gap-1" onclick="toggleCardRead('notif-item-3')">
+<span class="material-symbols-outlined text-[20px]">mark_email_unread</span>
+<span class="font-label-sm text-[10px]">Unread</span>
+</button>
+<button class="px-4 bg-error text-on-error flex flex-col items-center justify-center gap-1" onclick="deleteCard('notif-item-3')">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+<span class="font-label-sm text-[10px]">Hapus</span>
+</button>
+</div>
+<!-- Foreground Card -->
+<div class="card-fg relative z-10 bg-surface-container-low p-3.5 flex gap-3 cursor-pointer transition-transform duration-200" onclick="toggleCardRead('notif-item-3')">
+<div class="w-11 h-11 rounded-xl bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">call_received</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-[10px] font-semibold">Transfer Masuk</span>
+<span class="font-body-sm text-[11px] text-outline">Kemarin, 07:15</span>
+</div>
+<h2 class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Transfer Masuk dari Bima Arya</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+            Uang kas panitia LKS RPL sebesar Rp 50.000 berhasil diterima di rekening Anda.
+          </p>
+</div>
+<div class="flex flex-col items-center justify-start pt-1">
+<span class="unread-dot hidden w-2.5 h-2.5 rounded-full bg-primary"></span>
+</div>
+</div>
+</div>
+<!-- Item 4: Autodebet SPP (Read) -->
+<div class="notif-card relative overflow-hidden rounded-2xl bg-surface-container-low shadow-sm transition-all duration-200 opacity-90" data-category="transaksi" data-status="read" id="notif-item-4">
+<!-- Swipe Action Underlay -->
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0">
+<button class="px-4 bg-primary text-on-primary flex flex-col items-center justify-center gap-1" onclick="toggleCardRead('notif-item-4')">
+<span class="material-symbols-outlined text-[20px]">mark_email_unread</span>
+<span class="font-label-sm text-[10px]">Unread</span>
+</button>
+<button class="px-4 bg-error text-on-error flex flex-col items-center justify-center gap-1" onclick="deleteCard('notif-item-4')">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+<span class="font-label-sm text-[10px]">Hapus</span>
+</button>
+</div>
+<!-- Foreground Card -->
+<div class="card-fg relative z-10 bg-surface-container-low p-3.5 flex gap-3 cursor-pointer transition-transform duration-200" onclick="toggleCardRead('notif-item-4')">
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed/40 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed/60 text-on-tertiary-fixed-variant font-label-sm text-[10px] font-semibold">Iuran SPP</span>
+<span class="font-body-sm text-[11px] text-outline">24 Okt 2024</span>
+</div>
+<h2 class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Autodebet SPP Oktober Berhasil</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+            Pembayaran Iuran Komite SMKN 2 sebesar Rp 150.000 telah diverifikasi lunas.
+          </p>
+</div>
+<div class="flex flex-col items-center justify-start pt-1">
+<span class="unread-dot hidden w-2.5 h-2.5 rounded-full bg-primary"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB CONTENT 2: Info & Sekolah -->
+<div class="px-margin flex flex-col gap-3 hidden" id="tab-content-info">
+<!-- Info Item 1: Operasional Ujian (Unread, Highlighted Amber Accent) -->
+<div class="notif-card relative overflow-hidden rounded-2xl bg-surface-container-lowest shadow-sm transition-all duration-200" data-category="info" data-status="unread" id="notif-info-1">
+<!-- Swipe Action Underlay -->
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0">
+<button class="px-4 bg-tertiary text-on-tertiary flex flex-col items-center justify-center gap-1" onclick="toggleCardRead('notif-info-1')">
+<span class="material-symbols-outlined text-[20px]">mark_email_read</span>
+<span class="font-label-sm text-[10px]">Dibaca</span>
+</button>
+<button class="px-4 bg-error text-on-error flex flex-col items-center justify-center gap-1" onclick="deleteCard('notif-info-1')">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+<span class="font-label-sm text-[10px]">Hapus</span>
+</button>
+</div>
+<!-- Foreground with Amber Left Highlight Accent -->
+<div class="card-fg relative z-10 bg-surface-container-lowest p-3.5 flex gap-3 cursor-pointer transition-transform duration-200" onclick="toggleCardRead('notif-info-1')">
+<div class="w-1.5 self-stretch rounded-full bg-tertiary shrink-0"></div>
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed/50 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">campaign</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] font-bold">Pengumuman Penting</span>
+<span class="font-body-sm text-[11px] text-outline">08:00 WIB</span>
+</div>
+<h2 class="font-title-sm text-title-sm text-on-surface font-semibold leading-snug">Bank Provita Tutup Saat Ujian PAS</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3 mt-1">
+            Layanan kasir tatap muka Bank Mini libur selama Penilaian Akhir Semester (PAS) 4–15 Des 2024. Layanan QRIS dan transfer antar-siswa di aplikasi tetap aktif 24 jam!
+          </p>
+<div class="mt-2.5">
+<button class="px-3 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1 active:scale-95 transition-all">
+<span>Lihat Jadwal Lengkap</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col items-center justify-start pt-1">
+<span class="unread-dot w-2.5 h-2.5 rounded-full bg-tertiary ring-4 ring-tertiary-fixed/60"></span>
+</div>
+</div>
+</div>
+<!-- Info Item 2: Keamanan PIN (Read) -->
+<div class="notif-card relative overflow-hidden rounded-2xl bg-surface-container-low shadow-sm transition-all duration-200 opacity-90" data-category="info" data-status="read" id="notif-info-2">
+<!-- Swipe Action Underlay -->
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0">
+<button class="px-4 bg-primary text-on-primary flex flex-col items-center justify-center gap-1" onclick="toggleCardRead('notif-info-2')">
+<span class="material-symbols-outlined text-[20px]">mark_email_unread</span>
+<span class="font-label-sm text-[10px]">Unread</span>
+</button>
+<button class="px-4 bg-error text-on-error flex flex-col items-center justify-center gap-1" onclick="deleteCard('notif-info-2')">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+<span class="font-label-sm text-[10px]">Hapus</span>
+</button>
+</div>
+<!-- Foreground Card -->
+<div class="card-fg relative z-10 bg-surface-container-low p-3.5 flex gap-3 cursor-pointer transition-transform duration-200" onclick="toggleCardRead('notif-info-2')">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed/40 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-[10px] font-semibold">Tips Keamanan</span>
+<span class="font-body-sm text-[11px] text-outline">3 hari lalu</span>
+</div>
+<h2 class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Jaga Keamanan PIN &amp; Akun Anda</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+            Jangan pernah membagikan 6 digit PIN Bank Provita kepada siapa pun termasuk pengurus OSIS atau kasir sekolah.
+          </p>
+</div>
+<div class="flex flex-col items-center justify-start pt-1">
+<span class="unread-dot hidden w-2.5 h-2.5 rounded-full bg-primary"></span>
+</div>
+</div>
+</div>
+<!-- Info Item 3: Promo Kopsis (Read) -->
+<div class="notif-card relative overflow-hidden rounded-2xl bg-surface-container-low shadow-sm transition-all duration-200 opacity-90" data-category="info" data-status="read" id="notif-info-3">
+<!-- Swipe Action Underlay -->
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0">
+<button class="px-4 bg-primary text-on-primary flex flex-col items-center justify-center gap-1" onclick="toggleCardRead('notif-info-3')">
+<span class="material-symbols-outlined text-[20px]">mark_email_unread</span>
+<span class="font-label-sm text-[10px]">Unread</span>
+</button>
+<button class="px-4 bg-error text-on-error flex flex-col items-center justify-center gap-1" onclick="deleteCard('notif-info-3')">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+<span class="font-label-sm text-[10px]">Hapus</span>
+</button>
+</div>
+<!-- Foreground Card -->
+<div class="card-fg relative z-10 bg-surface-container-low p-3.5 flex gap-3 cursor-pointer transition-transform duration-200" onclick="toggleCardRead('notif-info-3')">
+<div class="w-11 h-11 rounded-xl bg-secondary-fixed/50 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">redeem</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed-variant font-label-sm text-[10px] font-semibold">Promo Kopsis</span>
+<span class="font-body-sm text-[11px] text-outline">22 Okt 2024</span>
+</div>
+<h2 class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Cashback 10% di Koperasi Siswa</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+            Dapatkan saldo tambahan hingga Rp 5.000 untuk pembelian buku dan alat tulis menggunakan QRIS Provita.
+          </p>
+</div>
+<div class="flex flex-col items-center justify-start pt-1">
+<span class="unread-dot hidden w-2.5 h-2.5 rounded-full bg-primary"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State View (Shown if no unread/empty list) -->
+<div class="hidden px-margin py-12 flex flex-col items-center justify-center text-center" id="empty-state-view">
+<div class="w-20 h-20 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary mb-4 shadow-sm">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">mark_email_read</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Semua Bersih!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mt-1">
+      Tidak ada notifikasi baru untuk saat ini. Transaksi dan pengumuman sekolah akan muncul di sini.
+    </p>
+<button class="mt-4 px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md active:scale-95 transition-all" onclick="resetAllNotifications()">
+      Muat Ulang Contoh Data
+    </button>
+</div>
+<!-- Bottom Sheet Help Preview Trigger -->
+<div class="px-margin mt-4">
+<div class="p-3 rounded-2xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">help</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Ada kendala notifikasi?</p>
+<p class="font-body-sm text-[11px] text-on-surface-variant">Hubungi layanan Bank Mini Ruang Akuntansi 1</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</div>
+</div>
+</div>
+<script>
+  // Active Navigation Sync for Shell (Highlight Notifikasi tab)
+  (function initShellNavState() {
+    const bottomNav = document.querySelector('nav');
+    if (bottomNav) {
+      const navLinks = bottomNav.querySelectorAll('a[data-path]');
+      navLinks.forEach(link => {
+        const path = link.getAttribute('data-path');
+        const icon = link.querySelector('.material-symbols-outlined');
+        const label = link.querySelector('span:last-child');
+        
+        if (path === 'notifikasi') {
+          link.classList.remove('text-on-surface-variant');
+          link.classList.add('text-primary');
+          if (icon) {
+            icon.style.fontVariationSettings = "'FILL' 1";
+          }
+          if (label) {
+            label.classList.add('font-bold');
+          }
+        } else if (path !== 'scan-qris') {
+          link.classList.remove('text-primary');
+          link.classList.add('text-on-surface-variant');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          if (label) label.classList.remove('font-bold');
+        }
+      });
+    }
+  })();
+
+  // Segmented Tab Controller
+  let currentTab = 'transaksi';
+  let filterUnreadOnly = false;
+
+  function switchTab(tab) {
+    currentTab = tab;
+    const btnTransaksi = document.getElementById('tab-btn-transaksi');
+    const btnInfo = document.getElementById('tab-btn-info');
+    const contentTransaksi = document.getElementById('tab-content-transaksi');
+    const contentInfo = document.getElementById('tab-content-info');
+
+    if (tab === 'transaksi') {
+      btnTransaksi.className = 'flex-1 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all shadow-sm bg-surface-container-lowest text-primary font-bold';
+      btnInfo.className = 'flex-1 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all text-on-surface-variant font-medium';
+      contentTransaksi.classList.remove('hidden');
+      contentInfo.classList.add('hidden');
+    } else {
+      btnInfo.className = 'flex-1 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all shadow-sm bg-surface-container-lowest text-tertiary font-bold';
+      btnTransaksi.className = 'flex-1 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all text-on-surface-variant font-medium';
+      contentInfo.classList.remove('hidden');
+      contentTransaksi.classList.add('hidden');
+    }
+    checkEmptyState();
+  }
+
+  // Swipe Demo Dismissal
+  function resetSwipeDemo() {
+    const demoCard = document.getElementById('fg-swipe-demo');
+    if (demoCard) {
+      demoCard.classList.remove('-translate-x-28');
+    }
+  }
+
+  // Toast Helper
+  function showToast(message) {
+    const toast = document.getElementById('toast-notif');
+    const toastText = document.getElementById('toast-text');
+    if (!toast || !toastText) return;
+    toastText.innerText = message;
+    toast.classList.remove('-translate-y-16', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('-translate-y-16', 'opacity-0');
+    }, 2400);
+  }
+
+  // Update Counters & Badges
+  function updateCounters() {
+    const unreadTransaksi = document.querySelectorAll('#tab-content-transaksi .notif-card[data-status="unread"]').length;
+    const unreadInfo = document.querySelectorAll('#tab-content-info .notif-card[data-status="unread"]').length;
+    const totalUnread = unreadTransaksi + unreadInfo;
+
+    const mainBadge = document.getElementById('unread-counter-badge');
+    const badgeTrans = document.getElementById('badge-tab-transaksi');
+    const badgeInf = document.getElementById('badge-tab-info');
+
+    if (mainBadge) {
+      mainBadge.innerText = `${totalUnread} Belum Dibaca`;
+      if (totalUnread === 0) {
+        mainBadge.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+        mainBadge.classList.add('bg-surface-container', 'text-outline');
+      } else {
+        mainBadge.classList.add('bg-secondary-container', 'text-on-secondary-container');
+        mainBadge.classList.remove('bg-surface-container', 'text-outline');
+      }
+    }
+
+    if (badgeTrans) {
+      badgeTrans.innerText = unreadTransaksi;
+      badgeTrans.style.display = unreadTransaksi > 0 ? 'inline-flex' : 'none';
+    }
+    if (badgeInf) {
+      badgeInf.innerText = unreadInfo;
+      badgeInf.style.display = unreadInfo > 0 ? 'inline-flex' : 'none';
+    }
+
+    checkEmptyState();
+  }
+
+  // Toggle Read Status on Card
+  function toggleCardRead(id) {
+    const card = document.getElementById(id);
+    if (!card) return;
+
+    const currentStatus = card.getAttribute('data-status');
+    const fg = card.querySelector('.card-fg');
+    const dot = card.querySelector('.unread-dot');
+
+    if (currentStatus === 'unread') {
+      card.setAttribute('data-status', 'read');
+      card.classList.remove('bg-surface-container-lowest');
+      card.classList.add('bg-surface-container-low', 'opacity-90');
+      if (fg) {
+        fg.classList.remove('bg-surface-container-lowest', '-translate-x-28');
+        fg.classList.add('bg-surface-container-low');
+      }
+      if (dot) dot.classList.add('hidden');
+    } else {
+      card.setAttribute('data-status', 'unread');
+      card.classList.remove('bg-surface-container-low', 'opacity-90');
+      card.classList.add('bg-surface-container-lowest');
+      if (fg) {
+        fg.classList.remove('bg-surface-container-low');
+        fg.classList.add('bg-surface-container-lowest');
+      }
+      if (dot) dot.classList.remove('hidden');
+    }
+
+    updateCounters();
+  }
+
+  // Delete Card Action
+  function deleteCard(id) {
+    const card = document.getElementById(id);
+    if (!card) return;
+    card.style.transform = 'translateX(-100%)';
+    card.style.opacity = '0';
+    setTimeout(() => {
+      card.remove();
+      updateCounters();
+      showToast('Notifikasi dihapus');
+    }, 220);
+  }
+
+  // Mark All Read
+  document.getElementById('btn-mark-all-read')?.addEventListener('click', () => {
+    const allCards = document.querySelectorAll('.notif-card');
+    allCards.forEach(card => {
+      card.setAttribute('data-status', 'read');
+      card.classList.remove('bg-surface-container-lowest');
+      card.classList.add('bg-surface-container-low', 'opacity-90');
+      const fg = card.querySelector('.card-fg');
+      if (fg) {
+        fg.classList.remove('bg-surface-container-lowest', '-translate-x-28');
+        fg.classList.add('bg-surface-container-low');
+      }
+      const dot = card.querySelector('.unread-dot');
+      if (dot) dot.classList.add('hidden');
+    });
+    updateCounters();
+    showToast('Semua notifikasi ditandai dibaca ✨');
+  });
+
+  // Filter Unread Button
+  document.getElementById('btn-filter-unread')?.addEventListener('click', function() {
+    filterUnreadOnly = !filterUnreadOnly;
+    this.classList.toggle('bg-primary', filterUnreadOnly);
+    this.classList.toggle('text-on-primary', filterUnreadOnly);
+    this.classList.toggle('bg-surface-container', !filterUnreadOnly);
+
+    const cards = document.querySelectorAll('.notif-card');
+    cards.forEach(card => {
+      if (filterUnreadOnly) {
+        if (card.getAttribute('data-status') !== 'unread') {
+          card.classList.add('hidden');
+        }
+      } else {
+        card.classList.remove('hidden');
+      }
+    });
+
+    showToast(filterUnreadOnly ? 'Hanya menampilkan belum dibaca' : 'Menampilkan semua');
+    checkEmptyState();
+  });
+
+  // Check Empty State Display
+  function checkEmptyState() {
+    const activeContainer = currentTab === 'transaksi' 
+      ? document.getElementById('tab-content-transaksi') 
+      : document.getElementById('tab-content-info');
+    const emptyView = document.getElementById('empty-state-view');
+
+    if (!activeContainer || !emptyView) return;
+
+    const visibleCards = Array.from(activeContainer.querySelectorAll('.notif-card')).filter(c => !c.classList.contains('hidden'));
+
+    if (visibleCards.length === 0) {
+      activeContainer.classList.add('hidden');
+      emptyView.classList.remove('hidden');
+    } else {
+      emptyView.classList.add('hidden');
+      if (currentTab === 'transaksi') {
+        document.getElementById('tab-content-transaksi').classList.remove('hidden');
+      } else {
+        document.getElementById('tab-content-info').classList.remove('hidden');
+      }
+    }
+  }
+
+  // Restore Sample State
+  function resetAllNotifications() {
+    location.reload();
+  }
+
+  // Touch Swipe Gesture Support on Mobile
+  document.querySelectorAll('.card-fg').forEach(fg => {
+    let startX = 0;
+    fg.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+
+    fg.addEventListener('touchmove', e => {
+      const deltaX = e.touches[0].clientX - startX;
+      if (deltaX < -30 && deltaX > -120) {
+        fg.style.transform = `translateX(${deltaX}px)`;
+      }
+    }, { passive: true });
+
+    fg.addEventListener('touchend', e => {
+      const deltaX = e.changedTouches[0].clientX - startX;
+      if (deltaX < -60) {
+        fg.style.transform = 'translateX(-112px)';
+      } else {
+        fg.style.transform = 'translateX(0px)';
+      }
+    });
+  });
+
+  updateCounters();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" data-active-classes="text-primary font-semibold"><div class="relative flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="beranda" href="#"><span class="material-symbols-outlined text-[24px]">account_balance</span><span class="font-label-sm text-label-sm mt-0.5">Beranda</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">Riwayat</span></a><div class="relative -top-5 flex flex-col items-center justify-center"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="scan-qris" href="#"><span class="material-symbols-outlined text-[28px]">qr_code_scanner</span></a><span class="font-label-sm text-label-sm text-primary font-semibold mt-1 tracking-tight">QRIS</span></div><a class="relative flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="notifikasi" href="#"><div class="relative"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-tertiary-container ring-2 ring-surface"></span></div><span class="font-label-sm text-label-sm mt-0.5">Notifikasi</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="profil" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-sm text-label-sm mt-0.5">Profil</span></a></div></nav></body></html>

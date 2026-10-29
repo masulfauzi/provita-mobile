@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-bright": "#faf8ff", "on-primary-fixed": "#00201d", "tertiary-container": "#cea700", "surface-container-highest": "#dae2fd", "secondary-fixed-dim": "#4edea3", "on-primary-container": "#a3faef", "on-secondary": "#ffffff", "on-tertiary-container": "#4e3e00", "inverse-on-surface": "#eef0ff", "primary-fixed-dim": "#80d5cb", "on-background": "#131b2e", "inverse-primary": "#80d5cb", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#231b00", "on-surface": "#131b2e", "surface-container-low": "#f2f3ff", "on-secondary-fixed-variant": "#005236", "surface-tint": "#006a63", "on-secondary-fixed": "#002113", "secondary-fixed": "#6ffbbe", "on-primary-fixed-variant": "#00504a", "background": "#faf8ff", "on-error": "#ffffff", "tertiary-fixed": "#ffe083", "on-primary": "#ffffff", "outline": "#6e7977", "error-container": "#ffdad6", "secondary-container": "#6cf8bb", "secondary": "#006c49", "tertiary": "#735c00", "primary": "#005c55", "surface": "#faf8ff", "primary-container": "#0f766e", "surface-container-high": "#e2e7ff", "surface-dim": "#d2d9f4", "outline-variant": "#bdc9c6", "on-tertiary-fixed-variant": "#574500", "surface-variant": "#dae2fd", "on-secondary-container": "#00714d", "surface-container-lowest": "#ffffff", "error": "#ba1a1a", "surface-container": "#eaedff", "on-surface-variant": "#3e4947", "on-error-container": "#93000a", "tertiary-fixed-dim": "#eec200", "inverse-surface": "#283044", "primary-fixed": "#9cf2e8" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xs": "0.25rem", "space-xl": "2rem", "gutter": "0.75rem", "space-lg": "1.5rem" }, fontFamily: { "display-balance": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "numeric-keypad": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, fontSize: { "display-balance": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "title-sm": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }], "numeric-keypad": ["24px", { lineHeight: "32px", letterSpacing: "0em", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen selection:bg-primary selection:text-on-primary"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Bank Provita Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X0F3O7BdMEMh6liTdBoQEmReS0vvSt3mYklbb1UuWRmpT1TXy39YGiE78i8bMUcCiJWlq2XLerB_zvMhx3vo9fBL0Cs4-pULXCosLxrvFFqxdO8pFhuakXysm7OVt9ZbRCsfdUHfnlLDTeGrFo2nf9oMW_sesoZUrGxm50_WztJg9OQLoKck5W8R3yzKXvnQFgOX4P-CCKIXQzfoTW4ZlWrUOu9iMfsT1p38_2kME1"/><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-title-sm text-title-sm text-primary leading-tight font-bold tracking-tight">Bank Provita</span><span class="text-[10px] bg-secondary-container/40 text-on-secondary-container font-semibold px-1.5 py-0.5 rounded-full leading-none">Digital</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-normal leading-tight">SMKN 2 Semarang</span></div></div><div class="flex items-center gap-space-xs"><span class="hidden">Beranda</span><a class="w-11 h-11 rounded-full flex items-center justify-center p-0.5 hover:opacity-90 active:scale-95 transition-all" data-path="profil" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(0,0,0,0.08)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMm-jk0YHg0ZV4oqoL0Haz-lPNXXz0N96nVmWY32lf_sGY-xjYmsRmUP8sX_MR7XqklachpUJMwXwgZyxBjfWmCyKmStArjWTzk8PvWkcPUeKny8ba7xwih4uXj8V1W83_Ws5B5q6rYeDGhWRdsSgIkBkyZRePneRq0UldiXOej1Xq0s84XmYlfJ8hXEK7xykgg66GjA9cqR2IeAim6WZxBXuCySwraWA-jeAM8FQ"/></a></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin pb-6">
+<!-- Header Context & Quick Actions -->
+<div class="flex items-center justify-between pt-2 pb-3">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Riwayat Transaksi</span>
+<!-- Account Switcher Pill -->
+<button class="mt-1 flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95 text-left" id="account-pill">
+<span class="material-symbols-outlined text-primary text-[16px]">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm font-semibold truncate max-w-[190px]">Tabungan Siswa • 0075••01</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</button>
+</div>
+<!-- Unduh e-Statement Pill Button -->
+<button class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow active:scale-95 transition-all group" id="btn-export">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</div>
+<span class="font-label-sm text-[10px] leading-tight text-on-surface-variant mt-1 font-semibold">e-Koran</span>
+</button>
+</div>
+<!-- Cashflow Summary Banner (Level 1 Surface Card) -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-3.5 shadow-sm mb-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">analytics</span>
+        Ringkasan Arus Kas
+      </span>
+<span class="font-label-sm text-[11px] text-primary font-medium bg-surface-container-high px-2 py-0.5 rounded-full">
+        24 - 28 Okt 2024
+      </span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Pemasukan Card -->
+<div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface-container-low">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-[11px] text-on-surface-variant leading-none">Pemasukan</span>
+<span class="font-title-sm text-title-sm text-secondary font-bold truncate mt-0.5">+Rp 325.000</span>
+</div>
+</div>
+<!-- Pengeluaran Card -->
+<div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface-container-low">
+<div class="w-8 h-8 rounded-full bg-error-container/60 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-[11px] text-on-surface-variant leading-none">Pengeluaran</span>
+<span class="font-title-sm text-title-sm text-error font-bold truncate mt-0.5">-Rp 195.000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Sandbox Mode Switcher (Playful Delight Indicator) -->
+<div class="w-full bg-surface-container-high/70 p-1 rounded-xl mb-3.5 flex items-center justify-between">
+<button class="flex-1 py-1.5 px-2 rounded-lg font-label-sm text-label-sm font-semibold transition-all text-center bg-surface-container-lowest text-primary shadow-sm" id="view-normal-btn">
+      Semua Riwayat
+    </button>
+<button class="flex-1 py-1.5 px-2 rounded-lg font-label-sm text-label-sm font-semibold transition-all text-center text-on-surface-variant hover:text-on-surface" id="view-modal-btn">
+      Contoh Struk
+    </button>
+<button class="flex-1 py-1.5 px-2 rounded-lg font-label-sm text-label-sm font-semibold transition-all text-center text-on-surface-variant hover:text-on-surface" id="view-empty-btn">
+      Kondisi Kosong
+    </button>
+</div>
+<!-- Search & Date Filter Bar -->
+<div class="flex flex-col gap-2.5 mb-3.5">
+<div class="flex items-center gap-2">
+<!-- Search Input Well -->
+<div class="flex-1 relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[20px] pointer-events-none">search</span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md pl-10 pr-3 py-2 rounded-xl outline-none focus:bg-surface-container-lowest shadow-sm transition-all" id="search-input" placeholder="Cari kantin, teman, nomor TRX..." type="text"/>
+</div>
+<!-- Date Range Button -->
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high active:scale-95 transition-all shrink-0 shadow-sm" id="date-range-btn">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_today</span>
+<span class="font-semibold">Okt 2024</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_drop_down</span>
+</button>
+</div>
+<!-- Filter Chips (Horizontally Scrollable) -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar -mx-margin px-margin">
+<button class="filter-chip active flex items-center gap-1 px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all bg-primary text-on-primary shadow-sm" data-filter="all">
+<span>Semua</span>
+</button>
+<button class="filter-chip flex items-center gap-1 px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high" data-filter="in">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Masuk (+)</span>
+</button>
+<button class="filter-chip flex items-center gap-1 px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high" data-filter="out">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Keluar (-)</span>
+</button>
+<button class="filter-chip flex items-center gap-1 px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high" data-filter="qris">
+<span class="material-symbols-outlined text-[15px]">qr_code_2</span>
+<span>QRIS Kantin</span>
+</button>
+<button class="filter-chip flex items-center gap-1 px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high" data-filter="transfer">
+<span class="material-symbols-outlined text-[15px]">swap_horiz</span>
+<span>Transfer</span>
+</button>
+<button class="filter-chip flex items-center gap-1 px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high" data-filter="spp">
+<span class="material-symbols-outlined text-[15px]">school</span>
+<span>SPP &amp; Kasir</span>
+</button>
+</div>
+</div>
+<!-- CONTAINER 1: Normal Grouped Transactions State -->
+<div class="flex flex-col gap-4" id="section-transactions">
+<!-- Group 1: Hari Ini -->
+<div class="transaction-group flex flex-col">
+<div class="flex items-center justify-between py-1.5 mb-1">
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-tight">Hari Ini</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">28 Okt 2024</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Item A: Kantin Bu Sri -->
+<div class="transaction-row p-3.5 flex items-center justify-between hover:bg-surface-container-low/50 active:bg-surface-container-low transition-colors cursor-pointer" onclick="openDetailModal('TRX-QRS-20241028-094582', 'Kantin Bu Sri (SMK 2)', 'Makan siang nasi rames + es teh', '-Rp 15.000', '09:45 WIB', 'QRIS Dinamis Bank Provita', 'out')">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-error-container/40 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Kantin Bu Sri</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Makan siang nasi rames</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant font-normal">09:45 WIB</span>
+<span class="font-label-sm text-[10px] bg-secondary-container/40 text-on-secondary-container px-1.5 py-0.2 rounded font-semibold">QRIS</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-title-sm text-title-sm text-on-surface font-bold">-Rp 15.000</span>
+<span class="font-label-sm text-[11px] text-secondary font-medium mt-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+              Berhasil
+            </span>
+</div>
+</div>
+<div class="h-px bg-surface-container mx-3.5"></div>
+<!-- Item B: Transfer Masuk Bima -->
+<div class="transaction-row p-3.5 flex items-center justify-between hover:bg-surface-container-low/50 active:bg-surface-container-low transition-colors cursor-pointer" onclick="openDetailModal('TRX-TRF-20241028-071519', 'Bima Arya (XII RPL 1)', 'Uang kas panitia LKS RPL', '+Rp 50.000', '07:15 WIB', 'Transfer Antar Siswa', 'in')">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">arrow_downward</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Bima Arya</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Uang kas panitia LKS RPL</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant font-normal">07:15 WIB</span>
+<span class="font-label-sm text-[10px] bg-primary-fixed text-on-primary-fixed-variant px-1.5 py-0.2 rounded font-semibold">Transfer</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-title-sm text-title-sm text-secondary font-bold">+Rp 50.000</span>
+<span class="font-label-sm text-[11px] text-secondary font-medium mt-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+              Berhasil
+            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 2: Kemarin -->
+<div class="transaction-group flex flex-col">
+<div class="flex items-center justify-between py-1.5 mb-1">
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-tight">Kemarin</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">27 Okt 2024</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Item C: Teller Bank Mini SMKN 2 -->
+<div class="transaction-row p-3.5 flex items-center justify-between hover:bg-surface-container-low/50 active:bg-surface-container-low transition-colors cursor-pointer" onclick="openDetailModal('TRX-DEP-20241027-132044', 'Bank Mini SMKN 2 (Akuntansi)', 'Setoran tunai tabungan mingguan', '+Rp 200.000', '13:20 WIB', 'Setoran Tunai Teller', 'in')">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Teller Bank Mini SMKN 2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Setoran Ruang Akuntansi</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant font-normal">13:20 WIB</span>
+<span class="font-label-sm text-[10px] bg-surface-container-high text-on-surface-variant px-1.5 py-0.2 rounded font-semibold">Kasir SMKN 2</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-title-sm text-title-sm text-secondary font-bold">+Rp 200.000</span>
+<span class="font-label-sm text-[11px] text-secondary font-medium mt-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+              Berhasil
+            </span>
+</div>
+</div>
+<div class="h-px bg-surface-container mx-3.5"></div>
+<!-- Item D: Koperasi Siswa -->
+<div class="transaction-row p-3.5 flex items-center justify-between hover:bg-surface-container-low/50 active:bg-surface-container-low transition-colors cursor-pointer" onclick="openDetailModal('TRX-QRS-20241027-101005', 'Fotocopy Koperasi Siswa SMKN 2', 'Cetak modul materi PKK SMK', '-Rp 7.500', '10:10 WIB', 'QRIS Koperasi Sekolah', 'out')">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-error-container/40 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Fotocopy Kopsis</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Cetak modul PKK SMK</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant font-normal">10:10 WIB</span>
+<span class="font-label-sm text-[10px] bg-secondary-container/40 text-on-secondary-container px-1.5 py-0.2 rounded font-semibold">QRIS</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-title-sm text-title-sm text-on-surface font-bold">-Rp 7.500</span>
+<span class="font-label-sm text-[11px] text-secondary font-medium mt-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+              Berhasil
+            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 3: 24 Okt 2024 -->
+<div class="transaction-group flex flex-col">
+<div class="flex items-center justify-between py-1.5 mb-1">
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-tight">24 Okt 2024</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Kamis</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Item E: SPP SMKN 2 -->
+<div class="transaction-row p-3.5 flex items-center justify-between hover:bg-surface-container-low/50 active:bg-surface-container-low transition-colors cursor-pointer" onclick="openDetailModal('TRX-SPP-20241024-080001', 'SMK Negeri 2 Semarang', 'Autodebet Iuran SPP Bulan Oktober 2024', '-Rp 150.000', '08:00 WIB', 'Autodebet SPP Sekolah', 'out')">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Autodebet SPP Oktober</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Iuran Komite SMKN 2</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant font-normal">08:00 WIB</span>
+<span class="font-label-sm text-[10px] bg-tertiary-fixed text-on-tertiary-fixed font-bold px-1.5 py-0.2 rounded">Lunas</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-title-sm text-title-sm text-on-surface font-bold">-Rp 150.000</span>
+<span class="font-label-sm text-[11px] text-secondary font-medium mt-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+              Terverifikasi
+            </span>
+</div>
+</div>
+<div class="h-px bg-surface-container mx-3.5"></div>
+<!-- Item F: Siti Rahma -->
+<div class="transaction-row p-3.5 flex items-center justify-between hover:bg-surface-container-low/50 active:bg-surface-container-low transition-colors cursor-pointer" onclick="openDetailModal('TRX-TRF-20241024-163012', 'Siti Rahma (XI AKL 2)', 'Pembayaran buku modul akuntansi dasar', '-Rp 22.500', '16:30 WIB', 'Transfer Antar Rekening Siswa', 'out')">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-error-container/40 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-semibold truncate leading-snug">Siti Rahma</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Uang buku modul akuntansi</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant font-normal">16:30 WIB</span>
+<span class="font-label-sm text-[10px] bg-primary-fixed text-on-primary-fixed-variant px-1.5 py-0.2 rounded font-semibold">Transfer</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-title-sm text-title-sm text-on-surface font-bold">-Rp 22.500</span>
+<span class="font-label-sm text-[11px] text-secondary font-medium mt-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+              Berhasil
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CONTAINER 2: Empty State (Shown via switcher or filter mismatch) -->
+<div class="hidden flex-col items-center justify-center py-10 px-4 text-center bg-surface-container-lowest rounded-2xl shadow-sm" id="section-empty">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary mb-3">
+<span class="material-symbols-outlined text-[44px]">receipt_long</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Belum Ada Transaksi</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5 max-w-xs leading-relaxed">
+      Tidak ada catatan transaksi pada kategori atau filter tanggal ini. Mari gunakan Bank Provita di kantin atau koperasi SMKN 2!
+    </p>
+<div class="flex flex-col sm:flex-row items-center gap-2 mt-6 w-full max-w-xs">
+<button class="w-full py-2.5 px-4 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold active:scale-95 transition-all shadow-sm" onclick="resetFilters()">
+        Reset Filter
+      </button>
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-low text-primary font-label-md text-label-md font-semibold hover:bg-surface-container-high active:scale-95 transition-all" onclick="switchTabToQRIS()">
+        Scan QRIS Kantin
+      </button>
+</div>
+</div>
+<!-- CONTAINER 3: Bottom Sheet Modal (Transaction Detail) -->
+<div class="fixed inset-0 z-50 flex flex-col justify-end bg-inverse-surface/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" id="detail-modal">
+<div class="absolute inset-0" id="modal-backdrop"></div>
+<div class="relative w-full max-w-md mx-auto bg-surface-container-lowest rounded-t-3xl p-5 shadow-2xl transform translate-y-full transition-transform duration-300 ease-out flex flex-col max-h-[751px] overflow-y-auto" id="modal-card">
+<!-- Drag handle bar -->
+<div class="w-10 h-1 bg-outline-variant rounded-full mx-auto mb-3.5"></div>
+<!-- Modal Header -->
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+<div>
+<span class="font-title-sm text-title-sm text-on-surface font-bold leading-tight block">Bukti Mutasi Transaksi</span>
+<span class="font-label-sm text-[11px] text-secondary font-semibold">Transaksi Berhasil &amp; Terverifikasi</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="closeDetailModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Amount Highlight Box -->
+<div class="my-3.5 p-4 rounded-2xl bg-surface-container-low text-center flex flex-col items-center justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Nominal Transaksi</span>
+<span class="font-display-balance text-display-balance text-on-surface font-bold mt-0.5 tracking-tight" id="modal-nominal">-Rp 15.000</span>
+<div class="flex items-center gap-1 mt-1 text-[11px] font-semibold text-secondary bg-surface-container-lowest px-2.5 py-0.5 rounded-full shadow-xs">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span>
+          Bank Mini SMKN 2 Semarang
+        </div>
+</div>
+<!-- Breakdown Details List -->
+<div class="flex flex-col gap-2.5 text-body-md font-body-md text-on-surface-variant bg-surface-container-low/40 p-3 rounded-xl">
+<div class="flex items-start justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Merchant / Penerima</span>
+<span class="text-title-sm font-title-sm text-on-surface font-semibold text-right max-w-[200px]" id="modal-merchant">Kantin Bu Sri (SMK 2)</span>
+</div>
+<div class="flex items-start justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">No. Referensi</span>
+<div class="flex items-center gap-1">
+<span class="text-body-sm font-body-sm font-mono text-on-surface font-semibold" id="modal-ref">TRX-QRS-20241028-094582</span>
+<button class="text-primary hover:text-on-primary-fixed active:scale-90 transition-transform p-0.5" onclick="copyReference()">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Waktu Transaksi</span>
+<span class="text-body-sm font-body-sm text-on-surface font-medium" id="modal-time">28 Okt 2024, 09:45:12 WIB</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Metode Transaksi</span>
+<span class="text-body-sm font-body-sm text-on-surface font-medium" id="modal-metode">QRIS Dinamis Bank Provita</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Sumber Dana</span>
+<span class="text-body-sm font-body-sm text-on-surface font-medium">Tabungan Siswa Utama</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Biaya Administrasi</span>
+<span class="text-body-sm font-body-sm text-secondary font-bold">Gratis (Siswa SMK)</span>
+</div>
+<div class="pt-1.5 border-t border-surface-container">
+<span class="text-body-sm font-body-sm text-on-surface-variant block mb-0.5">Catatan / Keterangan:</span>
+<span class="text-body-sm font-body-sm text-on-surface italic bg-surface-container-lowest p-2 rounded-lg block" id="modal-note">Makan siang nasi rames + es teh</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-4 flex flex-col gap-2">
+<button class="w-full py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-2 active:scale-98 transition-all shadow-sm" onclick="shareReceipt()">
+<span class="material-symbols-outlined text-[18px]">share</span>
+          Bagikan Bukti Transaksi
+        </button>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-2.5 rounded-xl bg-surface-container-low text-error font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-error-container/40 active:scale-95 transition-all" onclick="reportIssue()">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+            Laporkan Masalah
+          </button>
+<button class="flex-1 py-2.5 rounded-xl bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold hover:bg-surface-container-high active:scale-95 transition-all" onclick="closeDetailModal()">
+            Tutup
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification element for copy/action -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-full font-label-sm text-label-sm shadow-xl flex items-center gap-1.5 transition-all duration-300 opacity-0 pointer-events-none translate-y-3" id="toast-message">
+<span class="material-symbols-outlined text-[16px] text-secondary-container">check_circle</span>
+<span id="toast-text">Teks berhasil disalin</span>
+</div>
+</div>
+<!-- Inline JavaScript for Reactive Micro-Interactions -->
+<script>
+  // Dynamic Tab and State Controller
+  const secTransactions = document.getElementById('section-transactions');
+  const secEmpty = document.getElementById('section-empty');
+  const detailModal = document.getElementById('detail-modal');
+  const modalCard = document.getElementById('modal-card');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+
+  const btnNormal = document.getElementById('view-normal-btn');
+  const btnModal = document.getElementById('view-modal-btn');
+  const btnEmpty = document.getElementById('view-empty-btn');
+
+  // Search and filter triggers
+  const searchInput = document.getElementById('search-input');
+  const filterChips = document.querySelectorAll('.filter-chip');
+
+  // Update Nav Shell 'Riwayat' Tab Active Styling
+  (function highlightNavRiwayat() {
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach(link => {
+      const path = link.getAttribute('data-path');
+      if (path === 'riwayat') {
+        link.classList.remove('text-on-surface-variant');
+        link.classList.add('text-primary', 'font-semibold');
+        // Add subtle indicator dot if missing
+        if (!link.querySelector('.nav-active-dot')) {
+          const dot = document.createElement('span');
+          dot.className = 'nav-active-dot w-1.5 h-1.5 rounded-full bg-primary mt-0.5';
+          link.appendChild(dot);
+        }
+      } else if (path !== 'scan-qris') {
+        link.classList.add('text-on-surface-variant');
+        link.classList.remove('text-primary', 'font-semibold');
+        const oldDot = link.querySelector('.nav-active-dot');
+        if (oldDot) oldDot.remove();
+      }
+    });
+  })();
+
+  // Switcher functions
+  function setViewState(state) {
+    [btnNormal, btnModal, btnEmpty].forEach(btn => {
+      btn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      btn.classList.add('text-on-surface-variant');
+    });
+
+    if (state === 'normal') {
+      btnNormal.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      btnNormal.classList.remove('text-on-surface-variant');
+      secTransactions.classList.remove('hidden');
+      secEmpty.classList.add('hidden');
+      closeDetailModal();
+    } else if (state === 'empty') {
+      btnEmpty.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      btnEmpty.classList.remove('text-on-surface-variant');
+      secTransactions.classList.add('hidden');
+      secEmpty.classList.remove('hidden');
+      secEmpty.classList.add('flex');
+      closeDetailModal();
+    } else if (state === 'modal') {
+      btnModal.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      btnModal.classList.remove('text-on-surface-variant');
+      secTransactions.classList.remove('hidden');
+      secEmpty.classList.add('hidden');
+      openDetailModal('TRX-QRS-20241028-094582', 'Kantin Bu Sri (SMK 2)', 'Makan siang nasi rames + es teh', '-Rp 15.000', '28 Okt 2024, 09:45 WIB', 'QRIS Dinamis Bank Provita', 'out');
+    }
+  }
+
+  btnNormal.addEventListener('click', () => setViewState('normal'));
+  btnEmpty.addEventListener('click', () => setViewState('empty'));
+  btnModal.addEventListener('click', () => setViewState('modal'));
+
+  // Filter Chips Interactive Logic
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary', 'active', 'shadow-sm');
+        c.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+      });
+      chip.classList.add('bg-primary', 'text-on-primary', 'active', 'shadow-sm');
+      chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+
+      const filterType = chip.getAttribute('data-filter');
+      handleFilter(filterType);
+    });
+  });
+
+  function handleFilter(type) {
+    if (type === 'transfer' || type === 'spp') {
+      showToast('Menampilkan kategori ' + type.toUpperCase());
+    }
+    // Simple filter simulation
+    const rows = document.querySelectorAll('.transaction-row');
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      let match = true;
+      if (type === 'in' && !text.includes('+rp')) match = false;
+      if (type === 'out' && !text.includes('-rp')) match = false;
+      if (type === 'qris' && !text.includes('qris')) match = false;
+
+      if (match) {
+        row.style.display = 'flex';
+        visibleCount++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    if (visibleCount === 0) {
+      secTransactions.classList.add('hidden');
+      secEmpty.classList.remove('hidden');
+      secEmpty.classList.add('flex');
+    } else {
+      secTransactions.classList.remove('hidden');
+      secEmpty.classList.add('hidden');
+    }
+  }
+
+  // Live search filtering
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    const rows = document.querySelectorAll('.transaction-row');
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      if (text.includes(query)) {
+        row.style.display = 'flex';
+        visibleCount++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    if (visibleCount === 0 && query !== '') {
+      secTransactions.classList.add('hidden');
+      secEmpty.classList.remove('hidden');
+      secEmpty.classList.add('flex');
+    } else {
+      secTransactions.classList.remove('hidden');
+      secEmpty.classList.add('hidden');
+    }
+  });
+
+  function resetFilters() {
+    searchInput.value = '';
+    filterChips[0].click();
+    setViewState('normal');
+  }
+
+  function switchTabToQRIS() {
+    showToast('Membuka kamera pemindai QRIS...');
+    setTimeout(() => {
+      const qrisLink = document.querySelector('a[data-path="scan-qris"]');
+      if (qrisLink) qrisLink.click();
+    }, 400);
+  }
+
+  // Transaction Detail Modal Logic
+  function openDetailModal(ref, merchant, note, amount, time, method, type) {
+    document.getElementById('modal-ref').innerText = ref;
+    document.getElementById('modal-merchant').innerText = merchant;
+    document.getElementById('modal-note').innerText = note;
+    document.getElementById('modal-nominal').innerText = amount;
+    document.getElementById('modal-time').innerText = time;
+    document.getElementById('modal-metode').innerText = method;
+
+    const nomEl = document.getElementById('modal-nominal');
+    if (type === 'in') {
+      nomEl.classList.remove('text-on-surface');
+      nomEl.classList.add('text-secondary');
+    } else {
+      nomEl.classList.add('text-on-surface');
+      nomEl.classList.remove('text-secondary');
+    }
+
+    detailModal.classList.remove('opacity-0', 'pointer-events-none');
+    detailModal.classList.add('opacity-100');
+    modalCard.classList.remove('translate-y-full');
+    modalCard.classList.add('translate-y-0');
+  }
+
+  function closeDetailModal() {
+    modalCard.classList.remove('translate-y-0');
+    modalCard.classList.add('translate-y-full');
+    detailModal.classList.remove('opacity-100');
+    detailModal.classList.add('opacity-0', 'pointer-events-none');
+  }
+
+  modalBackdrop.addEventListener('click', closeDetailModal);
+
+  // Micro-interaction helpers
+  function showToast(text) {
+    const toast = document.getElementById('toast-message');
+    const toastText = document.getElementById('toast-text');
+    toastText.innerText = text;
+    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+    toast.classList.add('opacity-100', 'translate-y-0');
+
+    setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+    }, 2200);
+  }
+
+  function copyReference() {
+    const ref = document.getElementById('modal-ref').innerText;
+    navigator.clipboard?.writeText(ref);
+    showToast('Nomor Referensi disalin!');
+  }
+
+  function shareReceipt() {
+    showToast('Membagikan struk digital SMKN 2...');
+  }
+
+  function reportIssue() {
+    showToast('Laporan diteruskan ke Admin Bank Mini');
+  }
+
+  // Account switch toast
+  document.getElementById('account-pill').addEventListener('click', () => {
+    showToast('Pilihan Rekening: Tabungan Siswa SMK 2');
+  });
+
+  // e-Statement button action
+  document.getElementById('btn-export').addEventListener('click', () => {
+    showToast('Mengunduh e-Statement PDF Periode Oktober...');
+  });
+
+  // Date range picker click
+  document.getElementById('date-range-btn').addEventListener('click', () => {
+    showToast('Menampilkan rentang 1 Bulan Terakhir');
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" data-active-classes="text-primary font-semibold"><div class="relative flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="beranda" href="#"><span class="material-symbols-outlined text-[24px]">account_balance</span><span class="font-label-sm text-label-sm mt-0.5">Beranda</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">Riwayat</span></a><div class="relative -top-5 flex flex-col items-center justify-center"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="scan-qris" href="#"><span class="material-symbols-outlined text-[28px]">qr_code_scanner</span></a><span class="font-label-sm text-label-sm text-primary font-semibold mt-1 tracking-tight">QRIS</span></div><a class="relative flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="notifikasi" href="#"><div class="relative"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-tertiary-container ring-2 ring-surface"></span></div><span class="font-label-sm text-label-sm mt-0.5">Notifikasi</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="profil" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-sm text-label-sm mt-0.5">Profil</span></a></div></nav></body></html>

@@ -1,0 +1,6 @@
+{
+  "APP_NAME": "Bank Provita",
+  "API_BASE_URL": "https://bankprovita.smkn2semarang.sch.id/api/v1",
+  "DATA_SOURCE": "api",
+  "ENABLE_DEV_PANEL": "false"
+}
