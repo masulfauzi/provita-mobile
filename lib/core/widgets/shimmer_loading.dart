@@ -1,0 +1,83 @@
+import 'package:bank_provita/core/theme/app_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:shimmer/shimmer.dart';
+
+/// Efek memuat.
+class ShimmerLoading extends StatelessWidget {
+  const new({required this.child, super.key});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Shimmer.fromColors(baseColor: AppColors.slate100, highlightColor: AppColors.white, child: child);
+  }
+}
+
+class ShimmerBox extends StatelessWidget {
+  const new({this.width, this.height = 16, this.radius = AppRadius.brBase, super.key});
+  final double? width;
+  final double height;
+  final BorderRadius radius;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(color: AppColors.slate100, borderRadius: radius),
+    );
+  }
+}
+
+/// Placeholder daftar transaksi.
+class ShimmerList extends StatelessWidget {
+  const new({this.count = 4, super.key});
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return ShimmerLoading(
+      child: Column(
+        children: [
+          for (var i = 0; i < count; i++)
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.gutter),
+              child: Row(
+                children: [
+                  ShimmerBox(width: 44, height: 44, radius: AppRadius.brFull),
+                  AppSpacing.gapGutter,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ShimmerBox(width: 160),
+                        AppSpacing.gapSm,
+                        ShimmerBox(width: 100, height: 12),
+                      ],
+                    ),
+                  ),
+                  ShimmerBox(width: 72),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Placeholder kartu saldo.
+class ShimmerCard extends StatelessWidget {
+  const new({this.height = 200, super.key});
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return ShimmerLoading(
+      child: Padding(
+        padding: AppSpacing.screen,
+        child: ShimmerBox(height: height, radius: AppRadius.brLg),
+      ),
+    );
+  }
+}
