@@ -1,0 +1,38 @@
+{
+  "plafon_min": 1000000,
+  "plafon_max": 20000000,
+  "plafon_step": 500000,
+  "plafon_default": 12000000,
+  "tenor_bulan": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "tenor_default": 12,
+  "jasa_persen_per_tahun": 5,
+  "biaya_admin": 0,
+  "tujuan": [
+    {
+      "id": "alat_ajar",
+      "label": "Alat Ajar",
+      "ikon": "laptop_chromebook"
+    },
+    {
+      "id": "darurat",
+      "label": "Darurat",
+      "ikon": "emergency"
+    },
+    {
+      "id": "studi_lanjut",
+      "label": "Studi Lanjut",
+      "ikon": "school"
+    }
+  ],
+  "kontak": {
+    "nama": "Ibu Ratna, S.Pd. (Koord. Koperasi)",
+    "jam": "Senin - Jumat, 08.00 - 15.00 WIB",
+    "whatsapp": "6281234567890",
+    "lokasi": "Ruang Kas Bank Mini Provita (Gedung Akuntansi Lt. 1)"
+  }
+}

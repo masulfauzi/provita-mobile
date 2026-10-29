@@ -1,0 +1,24 @@
+[
+  {
+    "id": "nsb-004821",
+    "nama": "Ahmad Faiz Pratama",
+    "peran": "siswa",
+    "nomor_nasabah": "NSB-004821",
+    "nomor_induk": "0075849201",
+    "kelas": "X RPL 1",
+    "tanggal_lahir": "2009-03-14",
+    "telepon": "081234567801",
+    "pin": "123456"
+  },
+  {
+    "id": "nsb-001203",
+    "nama": "Budi Santoso, S.Kom.",
+    "peran": "guru",
+    "nomor_nasabah": "NSB-001203",
+    "nomor_induk": "198703152010011004",
+    "kelas": "Guru Produktif RPL",
+    "tanggal_lahir": "1987-03-15",
+    "telepon": "081234567802",
+    "pin": "123456"
+  }
+]

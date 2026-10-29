@@ -1,0 +1,123 @@
+[
+  {
+    "id": "n01",
+    "kategori": "transaksi",
+    "jenis": "setoran",
+    "label": "Setoran Tunai",
+    "menit_lalu": 10,
+    "judul": "Setoran Rp 250.000 Berhasil",
+    "isi": "Setoran tunai via Kasir Bank Mini SMKN 2 (Ruang Akuntansi) telah masuk ke Tabungan Siswa Utama (0075••••01).",
+    "dibaca": false
+  },
+  {
+    "id": "n02",
+    "kategori": "transaksi",
+    "jenis": "qris",
+    "label": "QRIS Kantin",
+    "menit_lalu": 120,
+    "judul": "Pembayaran QRIS ke Kantin Bu Sri",
+    "isi": "Transaksi sebesar Rp 15.000 untuk makan siang telah selesai dibayarkan dari saldo Tabungan Siswa Utama.",
+    "dibaca": false
+  },
+  {
+    "id": "n03",
+    "kategori": "transaksi",
+    "jenis": "transfer_masuk",
+    "label": "Transfer Masuk",
+    "menit_lalu": 1560,
+    "judul": "Transfer Masuk dari Bima Arya",
+    "isi": "Uang kas panitia LKS RPL sebesar Rp 50.000 berhasil diterima di rekening Anda.",
+    "dibaca": true
+  },
+  {
+    "id": "n04",
+    "kategori": "transaksi",
+    "jenis": "spp",
+    "label": "Iuran SPP",
+    "menit_lalu": 5760,
+    "judul": "Autodebet SPP Oktober Berhasil",
+    "isi": "Pembayaran Iuran Komite SMKN 2 sebesar Rp 150.000 telah diverifikasi lunas.",
+    "dibaca": true
+  },
+  {
+    "id": "n05",
+    "kategori": "info",
+    "jenis": "pengumuman",
+    "label": "Pengumuman Penting",
+    "menit_lalu": 300,
+    "judul": "Bank Provita Tutup Saat Ujian PAS",
+    "isi": "Layanan kasir tatap muka Bank Mini libur selama Penilaian Akhir Semester (PAS) 4–15 Des. Layanan QRIS dan transfer antar-siswa di aplikasi tetap aktif 24 jam!",
+    "dibaca": false,
+    "aksi": "Lihat Jadwal Lengkap"
+  },
+  {
+    "id": "n06",
+    "kategori": "info",
+    "jenis": "keamanan",
+    "label": "Tips Keamanan",
+    "menit_lalu": 4320,
+    "judul": "Jaga Keamanan PIN & Akun Anda",
+    "isi": "Jangan pernah membagikan 6 digit PIN Bank Provita kepada siapa pun termasuk pengurus OSIS atau kasir sekolah.",
+    "dibaca": true
+  },
+  {
+    "id": "n07",
+    "kategori": "info",
+    "jenis": "promo",
+    "label": "Promo Kopsis",
+    "menit_lalu": 10080,
+    "judul": "Cashback 10% di Koperasi Siswa",
+    "isi": "Dapatkan saldo tambahan hingga Rp 5.000 untuk pembelian buku dan alat tulis menggunakan QRIS Provita.",
+    "dibaca": true
+  },
+  {
+    "id": "n08",
+    "kategori": "transaksi",
+    "jenis": "qris",
+    "label": "QRIS Kantin",
+    "menit_lalu": 2880,
+    "judul": "Pembayaran QRIS ke Fotocopy Kopsis",
+    "isi": "Transaksi sebesar Rp 7.500 untuk cetak modul PKK telah berhasil.",
+    "dibaca": true
+  },
+  {
+    "id": "n09",
+    "kategori": "info",
+    "jenis": "pengumuman",
+    "label": "Info Sekolah",
+    "menit_lalu": 12960,
+    "judul": "Jadwal Setoran Tunai Kasir",
+    "isi": "Kasir Bank Mini buka Senin–Jumat pukul 07.30 - 15.00 WIB di Ruang Lab Akuntansi.",
+    "dibaca": true
+  },
+  {
+    "id": "n10",
+    "kategori": "transaksi",
+    "jenis": "setoran",
+    "label": "Setoran Tunai",
+    "menit_lalu": 11520,
+    "judul": "Setoran Rp 100.000 Berhasil",
+    "isi": "Setoran uang saku mingguan telah masuk ke Tabungan Siswa Utama.",
+    "dibaca": true
+  },
+  {
+    "id": "n11",
+    "kategori": "info",
+    "jenis": "keamanan",
+    "label": "Tips Keamanan",
+    "menit_lalu": 17280,
+    "judul": "Waspada Penipuan Hadiah",
+    "isi": "Bank Provita tidak pernah meminta PIN atau kode OTP melalui WhatsApp maupun telepon.",
+    "dibaca": true
+  },
+  {
+    "id": "n12",
+    "kategori": "transaksi",
+    "jenis": "spp",
+    "label": "Iuran SPP",
+    "menit_lalu": 48960,
+    "judul": "Autodebet SPP September Berhasil",
+    "isi": "Pembayaran Iuran Komite SMKN 2 sebesar Rp 150.000 telah diverifikasi lunas.",
+    "dibaca": true
+  }
+]

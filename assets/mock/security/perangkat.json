@@ -1,0 +1,30 @@
+{
+  "nsb-004821": [
+    {
+      "id": "dev-1",
+      "nama": "Samsung Galaxy A54 5G",
+      "jenis": "phone",
+      "lokasi": "Semarang, Indonesia",
+      "terakhir_aktif_menit": 0,
+      "perangkat_ini": true
+    },
+    {
+      "id": "dev-2",
+      "nama": "Xiaomi Redmi Note 11",
+      "jenis": "tablet",
+      "lokasi": "Semarang",
+      "terakhir_aktif_menit": 1200,
+      "perangkat_ini": false
+    }
+  ],
+  "nsb-001203": [
+    {
+      "id": "dev-3",
+      "nama": "iPhone 13",
+      "jenis": "phone",
+      "lokasi": "Semarang, Indonesia",
+      "terakhir_aktif_menit": 0,
+      "perangkat_ini": true
+    }
+  ]
+}

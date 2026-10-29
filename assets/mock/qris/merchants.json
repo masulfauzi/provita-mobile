@@ -1,0 +1,30 @@
+[
+  {
+    "nmid": "ID102030405060",
+    "nama": "Kantin Bu Sri",
+    "lokasi": "Kantin Barat No. 04",
+    "kategori": "Kantin",
+    "resmi": true
+  },
+  {
+    "nmid": "ID102030405061",
+    "nama": "Koperasi Siswa",
+    "lokasi": "Gedung A Lt. 1",
+    "kategori": "Koperasi",
+    "resmi": true
+  },
+  {
+    "nmid": "ID102030405062",
+    "nama": "Kantin Pak Darto",
+    "lokasi": "Kantin Timur No. 02",
+    "kategori": "Kantin",
+    "resmi": true
+  },
+  {
+    "nmid": "ID102030405063",
+    "nama": "Fotocopy Kopsis",
+    "lokasi": "Samping Perpustakaan",
+    "kategori": "Fotokopi",
+    "resmi": true
+  }
+]

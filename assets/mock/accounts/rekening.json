@@ -1,0 +1,51 @@
+{
+  "nsb-004821": [
+    {
+      "id": "rek-01",
+      "nomor": "0075849201",
+      "nama": "Tabungan Siswa Utama",
+      "jenis": "reguler",
+      "saldo": 1485000,
+      "utama": true,
+      "label": "Utama"
+    },
+    {
+      "id": "rek-02",
+      "nomor": "20075849201",
+      "nama": "Tabungan Pendidikan",
+      "jenis": "berjangka",
+      "saldo": 650000,
+      "label": "SPP & Ujian",
+      "keterangan": "SPP Nov Tersedia"
+    }
+  ],
+  "nsb-001203": [
+    {
+      "id": "rek-11",
+      "nomor": "0012030001",
+      "nama": "Tabungan Guru & Staf",
+      "jenis": "reguler",
+      "saldo": 4750000,
+      "utama": true,
+      "label": "Utama"
+    },
+    {
+      "id": "rek-12",
+      "nomor": "2001203001",
+      "nama": "Tabungan Berjangka Pendidikan Anak",
+      "jenis": "berjangka",
+      "saldo": 12500000,
+      "label": "Berjangka",
+      "keterangan": "Setoran rutin tgl 5"
+    },
+    {
+      "id": "rek-13",
+      "nomor": "3001203001",
+      "nama": "Deposito 12 Bulan",
+      "jenis": "deposito",
+      "saldo": 25000000,
+      "label": "Deposito",
+      "keterangan": "Jatuh tempo 15 Jan"
+    }
+  ]
+}

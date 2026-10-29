@@ -1,0 +1,21 @@
+{
+  "limit": 500000,
+  "terpakai_hari_ini": 15000,
+  "pilihan": [
+    {
+      "nominal": 250000,
+      "label": "Hemat"
+    },
+    {
+      "nominal": 500000,
+      "label": "Standar"
+    },
+    {
+      "nominal": 1000000,
+      "label": "Izin Wali",
+      "butuh_izin": true
+    }
+  ],
+  "pin_terakhir_diubah_hari": 92,
+  "biometrik_maks_tanpa_pin": 100000
+}
