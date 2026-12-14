@@ -2,7 +2,7 @@ import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-/// Judul seksi dengan aksi opsional ("Lihat Semua").
+/// Judul seksi dengan aksi opsional ("Lihat Semua"). [uppercase] → eyebrow `labelSm`.
 class SectionHeader extends StatelessWidget {
   const new({
     required this.title,
@@ -26,9 +26,7 @@ class SectionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             uppercase ? title.toUpperCase() : title,
-            style: uppercase
-                ? AppTypography.labelMd.copyWith(color: AppColors.muted, letterSpacing: 0.8)
-                : AppTypography.titleMd,
+            style: uppercase ? AppTypography.labelSm : AppTypography.titleMd,
           ),
         ),
         ?trailing,

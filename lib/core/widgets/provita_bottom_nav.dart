@@ -7,11 +7,13 @@ class ProvitaNavItem {
   final IconData icon;
   final String label;
 
-  /// Titik kuning (mis. notifikasi belum dibaca).
+  /// Titik merah (mis. notifikasi belum dibaca).
   final bool showDot;
 }
 
 /// Bottom nav 5 slot dengan tombol QRIS tengah 56×56 melayang −18 px.
+/// Gaya (design.md §5.8): latar `card`, garis atas `outline`, tab aktif
+/// berupa kapsul 56×32 `primarySoftStrong` dengan ikon & label `primary`.
 /// [items] berisi 4 tab (2 kiri, 2 kanan); [currentIndex] 0–3.
 class ProvitaBottomNav extends StatelessWidget {
   const new({
@@ -27,7 +29,7 @@ class ProvitaBottomNav extends StatelessWidget {
   final ValueChanged<int> onTap;
   final VoidCallback onQrisTap;
 
-  static const barHeight = 64.0;
+  static const barHeight = 68.0;
 
   @override
   Widget build(BuildContext context) {
@@ -42,9 +44,8 @@ class ProvitaBottomNav extends StatelessWidget {
             top: 18,
             child: DecoratedBox(
               decoration: const BoxDecoration(
-                color: AppColors.white,
+                color: AppColors.card,
                 border: Border(top: BorderSide(color: AppColors.outline)),
-                boxShadow: [BoxShadow(color: Color(0x0A0F172A), blurRadius: 12, offset: Offset(0, -2))],
               ),
               child: Padding(
                 padding: EdgeInsets.only(bottom: bottomInset),
@@ -55,13 +56,10 @@ class ProvitaBottomNav extends StatelessWidget {
                       child: Align(
                         alignment: Alignment.bottomCenter,
                         child: Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.only(bottom: 12),
                           child: Text(
                             'QRIS',
-                            style: AppTypography.labelSm.copyWith(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            style: AppTypography.labelMd.copyWith(color: AppColors.primary),
                           ),
                         ),
                       ),
@@ -85,7 +83,7 @@ class ProvitaBottomNav extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.primary,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.success, width: 3),
+                    border: Border.all(color: AppColors.card, width: 3),
                     boxShadow: AppShadows.raised,
                   ),
                   child: const Icon(Symbols.qr_code_scanner, color: AppColors.white, size: 28),
@@ -101,7 +99,7 @@ class ProvitaBottomNav extends StatelessWidget {
   Widget _tab(int i) {
     final item = items[i];
     final active = i == currentIndex;
-    final color = active ? AppColors.primary : AppColors.subtle;
+    final color = active ? AppColors.primary : AppColors.muted;
     return Expanded(
       child: InkResponse(
         onTap: () => onTap(i),
@@ -111,43 +109,42 @@ class ProvitaBottomNav extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Icon(item.icon, color: color, fill: active ? 1 : 0),
-                  if (item.showDot)
-                    Positioned(
-                      right: -2,
-                      top: -1,
-                      child: Container(
-                        width: 9,
-                        height: 9,
-                        decoration: BoxDecoration(
-                          color: AppColors.warning,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.white, width: 1.5),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                width: 56,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: active ? AppColors.primarySoftStrong : AppColors.transparent,
+                  borderRadius: AppRadius.brFull,
+                ),
+                alignment: Alignment.center,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Icon(item.icon, color: color, size: 22, fill: active ? 1 : 0),
+                    if (item.showDot)
+                      Positioned(
+                        right: -2,
+                        top: -1,
+                        child: Container(
+                          width: 9,
+                          height: 9,
+                          decoration: BoxDecoration(
+                            color: AppColors.danger,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: AppColors.card, width: 1.5),
+                          ),
                         ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Text(
                 item.label,
-                style: AppTypography.labelSm.copyWith(
-                  color: active ? AppColors.primary : AppColors.muted,
-                  fontWeight: active ? FontWeight.w700 : FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 2),
-              AnimatedOpacity(
-                opacity: active ? 1 : 0,
-                duration: const Duration(milliseconds: 200),
-                child: Container(
-                  width: 4,
-                  height: 4,
-                  decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
-                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.labelMd.copyWith(color: color, letterSpacing: 0),
               ),
             ],
           ),

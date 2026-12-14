@@ -317,7 +317,7 @@ class _AccountCard extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  InitialAvatar(initials: inisial(saved.nama), size: 40),
+                  InitialAvatar(initials: inisial(saved.nama)),
                   AppSpacing.gapGutter,
                   Expanded(
                     child: Column(

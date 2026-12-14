@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 /// Membuka bottom sheet bergaya Provita: handle 36×4, radius atas 24,
-/// scrim rgba(15,23,42,0.45).
+/// scrim ink 45 % (design.md §5.9).
 Future<T?> showProvitaBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -15,7 +15,7 @@ Future<T?> showProvitaBottomSheet<T>({
     context: context,
     useRootNavigator: true,
     isScrollControlled: isScrollControlled,
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.card,
     barrierColor: AppColors.scrim,
     useSafeArea: true,
     shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetTop),
@@ -35,7 +35,7 @@ class ProvitaBottomSheet extends StatelessWidget {
     // Latar & bayangan level 3 disediakan Material milik modal bottom sheet,
     // sehingga efek ink ListTile di dalamnya tetap terlihat.
     return Material(
-      color: AppColors.white,
+      color: AppColors.card,
       borderRadius: AppRadius.sheetTop,
       child: Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -48,7 +48,10 @@ class ProvitaBottomSheet extends StatelessWidget {
               child: Container(
                 width: 36,
                 height: 4,
-                decoration: const BoxDecoration(color: AppColors.outlineStrong, borderRadius: AppRadius.brFull),
+                decoration: const BoxDecoration(
+                  color: AppColors.outlineStrong,
+                  borderRadius: AppRadius.brFull,
+                ),
               ),
             ),
             if (title != null)

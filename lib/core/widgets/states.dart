@@ -5,7 +5,8 @@ import 'package:bank_provita/core/widgets/provita_card.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-/// Kondisi kosong dengan ikon, judul, pesan, dan aksi opsional.
+/// Kondisi kosong (design.md §5.13): ikon 48 px `subtle` di lingkaran
+/// `hairline`, judul `titleMd`, keterangan `bodyMd` `muted`.
 class EmptyState extends StatelessWidget {
   const new({
     required this.title,
@@ -35,13 +36,13 @@ class EmptyState extends StatelessWidget {
         children: [
           TintedIcon(
             icon: icon,
-            size: 72,
-            iconSize: 36,
+            size: 80,
+            iconSize: 48,
             background: AppColors.hairline,
             foreground: AppColors.subtle,
           ),
           AppSpacing.gapMd,
-          Text(title, style: AppTypography.headlineSm, textAlign: TextAlign.center),
+          Text(title, style: AppTypography.titleMd, textAlign: TextAlign.center),
           AppSpacing.gapSm,
           Text(message, style: AppTypography.bodyMd, textAlign: TextAlign.center),
           if (actionLabel != null) ...[
@@ -55,7 +56,7 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// Kondisi gagal memuat, dengan tombol "Coba Lagi".
+/// Kondisi gagal memuat: ikon `dangerInk`, pesan, tombol sekunder "Coba lagi".
 class ErrorState extends StatelessWidget {
   const new({required this.error, this.onRetry, this.compact = false, super.key});
 
@@ -80,18 +81,18 @@ class ErrorState extends StatelessWidget {
         AppSpacing.gapMd,
         Text(
           isNetwork ? 'Gagal Memuat Data' : 'Terjadi Kesalahan',
-          style: compact ? AppTypography.titleMd : AppTypography.headlineSm,
+          style: AppTypography.titleMd,
           textAlign: TextAlign.center,
         ),
         AppSpacing.gapSm,
         Text(failure.message, style: AppTypography.bodyMd, textAlign: TextAlign.center),
         if (failure.code != null) ...[
           AppSpacing.gapSm,
-          Text('Kode: ${failure.code}', style: AppTypography.labelSm.copyWith(color: AppColors.subtle)),
+          Text('Kode: ${failure.code}', style: AppTypography.bodySm.tnum),
         ],
         if (onRetry != null) ...[
           AppSpacing.gapMd,
-          SecondaryButton(label: 'Coba Lagi', icon: Symbols.refresh, onPressed: onRetry, expanded: false),
+          SecondaryButton(label: 'Coba lagi', icon: Symbols.refresh, onPressed: onRetry, expanded: false),
         ],
       ],
     );

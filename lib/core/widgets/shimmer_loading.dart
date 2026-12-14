@@ -2,14 +2,14 @@ import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
-/// Efek memuat.
+/// Skeleton memuat: `hairline` dengan kilau ke `canvas` (design.md §5.13).
 class ShimmerLoading extends StatelessWidget {
   const new({required this.child, super.key});
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Shimmer.fromColors(baseColor: AppColors.hairline, highlightColor: AppColors.white, child: child);
+    return Shimmer.fromColors(baseColor: AppColors.hairline, highlightColor: AppColors.canvas, child: child);
   }
 }
 
@@ -41,10 +41,10 @@ class ShimmerList extends StatelessWidget {
         children: [
           for (var i = 0; i < count; i++)
             const Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.gutter),
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
               child: Row(
                 children: [
-                  ShimmerBox(width: 44, height: 44, radius: AppRadius.brFull),
+                  ShimmerBox(width: 40, height: 40, radius: AppRadius.brFull),
                   AppSpacing.gapGutter,
                   Expanded(
                     child: Column(

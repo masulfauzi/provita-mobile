@@ -4,7 +4,7 @@ import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// 6 titik PIN 14 px. Terisi → Deep Teal dengan animasi pegas.
+/// 6 titik PIN 14 px. Terisi → `primary` dengan animasi pegas.
 /// [error] → merah + getar horizontal (ubah [errorTick] untuk memicu ulang).
 class PinDots extends StatefulWidget {
   const new({required this.filled, this.length = 6, this.error = false, this.errorTick = 0, super.key});

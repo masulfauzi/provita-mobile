@@ -22,10 +22,7 @@ abstract final class TransactionVisual {
   }
 
   static (Color, Color) colors(Transaksi t) {
-    if (t.kategori == KategoriTransaksi.kasir && t.masuk) {
-      return (AppColors.successSoft, AppColors.successInk);
-    }
-    if (t.kategori == KategoriTransaksi.kasir) return (AppColors.infoSoft, AppColors.infoInk);
+    // Warna mengikuti arah uang (design.md §1.2): masuk hijau, keluar merah.
     return t.masuk
         ? (AppColors.successSoft, AppColors.successInk)
         : (AppColors.dangerSoft, AppColors.dangerInk);

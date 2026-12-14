@@ -2,7 +2,8 @@ import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-/// Indikator langkah (alur QRIS 4 langkah, ubah PIN 3 langkah).
+/// Indikator langkah (design.md §5.11): lingkaran 32 px — aktif `primary`,
+/// selesai `success` + centang, belum bergaris `outlineStrong`.
 class StepIndicator extends StatelessWidget {
   const new({required this.steps, required this.current, super.key});
 
@@ -23,12 +24,16 @@ class StepIndicator extends StatelessWidget {
           children: [
             AnimatedContainer(
               duration: const Duration(milliseconds: 250),
-              width: 28,
-              height: 28,
+              width: 32,
+              height: 32,
               decoration: BoxDecoration(
-                color: done || active ? AppColors.primary : AppColors.hairline,
+                color: done
+                    ? AppColors.success
+                    : active
+                    ? AppColors.primary
+                    : AppColors.card,
                 shape: BoxShape.circle,
-                border: active ? Border.all(color: AppColors.primarySoftStrong, width: 3) : null,
+                border: done || active ? null : Border.all(color: AppColors.outlineStrong),
               ),
               alignment: Alignment.center,
               child: done
@@ -36,7 +41,7 @@ class StepIndicator extends StatelessWidget {
                   : Text(
                       '${i + 1}',
                       style: AppTypography.labelMd.copyWith(
-                        color: active ? AppColors.white : AppColors.subtle,
+                        color: active ? AppColors.white : AppColors.muted,
                       ),
                     ),
             ),
@@ -44,7 +49,7 @@ class StepIndicator extends StatelessWidget {
             Text(
               steps[i],
               style: AppTypography.labelSm.copyWith(
-                color: done || active ? AppColors.primary : AppColors.subtle,
+                color: active ? AppColors.primary : (done ? AppColors.ink : AppColors.muted),
               ),
             ),
           ],
@@ -54,9 +59,9 @@ class StepIndicator extends StatelessWidget {
         children.add(
           Expanded(
             child: Container(
-              height: 2,
-              margin: const EdgeInsets.only(bottom: 18, left: 4, right: 4),
-              color: i < current ? AppColors.primary : AppColors.outline,
+              height: 1,
+              margin: const EdgeInsets.only(top: 16, left: 4, right: 4),
+              color: AppColors.outline,
             ),
           ),
         );

@@ -1,13 +1,15 @@
 import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
-/// Kartu putih level 1: radius 16, bayangan bertint, garis tipis.
+/// Kartu standar (design.md §4.3): latar `card`, radius 16, border 1 px
+/// `outline`, bayangan halus. [accent] menambah garis 4 px di sisi atas.
 class ProvitaCard extends StatelessWidget {
   const new({
     required this.child,
-    this.padding = const EdgeInsets.all(AppSpacing.md),
+    this.padding = const EdgeInsets.all(AppSpacing.cardPadding),
     this.onTap,
-    this.color = AppColors.white,
+    this.color = AppColors.card,
+    this.accent,
     this.borderRadius = AppRadius.brLg,
     super.key,
   });
@@ -18,8 +20,12 @@ class ProvitaCard extends StatelessWidget {
   final Color color;
   final BorderRadius borderRadius;
 
+  /// Warna garis aksen atas (mis. warna produk rekening).
+  final Color? accent;
+
   @override
   Widget build(BuildContext context) {
+    final content = Padding(padding: padding, child: child);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: color,
@@ -32,7 +38,17 @@ class ProvitaCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: borderRadius,
-          child: Padding(padding: padding, child: child),
+          child: accent == null
+              ? content
+              : ClipRRect(
+                  borderRadius: borderRadius,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border(top: BorderSide(color: accent!, width: 4)),
+                    ),
+                    child: content,
+                  ),
+                ),
         ),
       ),
     );
@@ -74,9 +90,9 @@ class TintedIcon extends StatelessWidget {
   }
 }
 
-/// Avatar inisial nama.
+/// Avatar inisial nama: lingkaran `primary`, inisial putih, cincin 2 px.
 class InitialAvatar extends StatelessWidget {
-  const new({required this.initials, this.size = 44, super.key});
+  const new({required this.initials, this.size = 40, super.key});
   final String initials;
   final double size;
 
@@ -85,15 +101,15 @@ class InitialAvatar extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: const BoxDecoration(color: AppColors.successSoft, shape: BoxShape.circle),
+      decoration: BoxDecoration(
+        color: AppColors.primary,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.primarySoftStrong, width: 2),
+      ),
       alignment: Alignment.center,
       child: Text(
         initials,
-        style: AppTypography.titleMd.copyWith(
-          color: AppColors.successInk,
-          fontSize: size * 0.36,
-          fontWeight: FontWeight.w700,
-        ),
+        style: AppTypography.labelMd.copyWith(color: AppColors.onPrimary, fontSize: size * 0.33),
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:alchemist/alchemist.dart';
+import 'package:bank_provita/core/entities/rekening.dart';
 import 'package:bank_provita/core/entities/transaksi.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:bank_provita/core/widgets/widgets.dart';
@@ -60,6 +61,7 @@ void main() {
                 badge: 'SPP & Ujian',
                 chips: ['SPP Nov Tersedia'],
                 variant: SaldoCardVariant.soft,
+                jenis: JenisRekening.berjangka,
               ),
             ),
           ),

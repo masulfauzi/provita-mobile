@@ -5,6 +5,7 @@ export 'account_carousel.dart';
 export 'brand_header.dart';
 export 'buttons.dart';
 export 'coming_soon_page.dart';
+export 'message_banner.dart';
 export 'numeric_keypad.dart';
 export 'pin_dots.dart';
 export 'provita_bottom_nav.dart';

@@ -66,6 +66,7 @@ class _AccountCarouselState extends State<AccountCarousel> {
                   badge: rek.utama ? null : rek.label,
                   chips: [if (rek.keterangan != null) rek.keterangan!],
                   variant: rek.utama ? SaldoCardVariant.primary : SaldoCardVariant.soft,
+                  jenis: rek.jenis,
                   primaryActionLabel: rek.bisaBayar && widget.onDeposit != null ? 'Setor di Kasir' : null,
                   onPrimaryAction: widget.onDeposit == null ? null : () => widget.onDeposit!(rek),
                   onDetail: widget.onDetail == null ? null : () => widget.onDetail!(rek),

@@ -25,7 +25,7 @@ class ComingSoonPage extends StatelessWidget {
                 size: 96,
                 iconSize: 48,
                 background: AppColors.warningSoft,
-                foreground: AppColors.warning,
+                foreground: AppColors.warningInk,
               ),
               AppSpacing.gapLg,
               const Text('Segera Hadir', style: AppTypography.headlineMd),

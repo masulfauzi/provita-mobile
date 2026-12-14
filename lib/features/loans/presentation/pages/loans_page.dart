@@ -221,7 +221,7 @@ class _Content extends ConsumerWidget {
         AppSpacing.gapMd,
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: const InitialAvatar(initials: 'R', size: 40),
+          leading: const InitialAvatar(initials: 'R'),
           title: Text(kontak.nama, style: AppTypography.labelMd),
           subtitle: Text(kontak.jam),
         ),

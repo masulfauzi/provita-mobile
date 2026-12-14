@@ -7,7 +7,8 @@ import 'package:bank_provita/core/widgets/transaction_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-/// Baris transaksi: ikon masuk hijau / keluar merah, nominal rata kanan.
+/// Baris transaksi (design.md §5.6): ikon lingkaran 40 px, masuk hijau /
+/// keluar merah, nominal tabular rata kanan dengan tanda `+` / `−`.
 class TransactionTile extends StatelessWidget {
   const new({required this.transaksi, this.onTap, this.compact = false, super.key});
 
@@ -24,7 +25,7 @@ class TransactionTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.gutter),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -32,8 +33,8 @@ class TransactionTile extends StatelessWidget {
               icon: TransactionVisual.icon(t),
               background: bg,
               foreground: fg,
-              size: 44,
-              iconSize: 22,
+              size: 40,
+              iconSize: 20,
             ),
             AppSpacing.gapGutter,
             Expanded(
@@ -46,7 +47,7 @@ class TransactionTile extends StatelessWidget {
                       '${waktuSingkat(t.waktu)} • ${t.metode.isEmpty ? t.keterangan : t.metode}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTypography.bodySm.copyWith(color: AppColors.subtle),
+                      style: AppTypography.bodySm,
                     )
                   else ...[
                     if (t.keterangan.isNotEmpty)
@@ -59,13 +60,7 @@ class TransactionTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Row(
                       children: [
-                        Text(
-                          '${jam(t.waktu)} WIB',
-                          style: AppTypography.bodySm.copyWith(
-                            color: AppColors.subtle,
-                            fontFeatures: AppTypography.numericFeatures,
-                          ),
-                        ),
+                        Text('${jam(t.waktu)} WIB', style: AppTypography.bodySm.tnum),
                         if (t.label.isNotEmpty) ...[
                           AppSpacing.gapSm,
                           Flexible(
@@ -92,8 +87,7 @@ class TransactionTile extends StatelessWidget {
                 Text(
                   rupiahSigned(t.nominal, incoming: t.masuk),
                   style: AppTypography.amount.copyWith(
-                    fontSize: 15,
-                    color: t.masuk ? AppColors.successInk : AppColors.ink,
+                    color: t.masuk ? AppColors.successInk : AppColors.dangerInk,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -114,9 +108,9 @@ class _StatusLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (icon, color) = switch (status) {
-      StatusTransaksi.berhasil || StatusTransaksi.lunas => (Symbols.check_circle, AppColors.success),
+      StatusTransaksi.berhasil || StatusTransaksi.lunas => (Symbols.check_circle, AppColors.successInk),
       StatusTransaksi.terverifikasi => (Symbols.verified, AppColors.primary),
-      StatusTransaksi.diproses => (Symbols.schedule, AppColors.warning),
+      StatusTransaksi.diproses => (Symbols.schedule, AppColors.warningInk),
       StatusTransaksi.gagal => (Symbols.cancel, AppColors.dangerInk),
     };
     return Row(
@@ -143,8 +137,7 @@ class TransactionGroupHeader extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(title, style: AppTypography.labelMd)),
-          if (trailing != null)
-            Text(trailing!, style: AppTypography.labelSm.copyWith(color: AppColors.subtle)),
+          if (trailing != null) Text(trailing!, style: AppTypography.labelSm),
         ],
       ),
     );

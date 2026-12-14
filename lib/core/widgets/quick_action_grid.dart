@@ -84,12 +84,16 @@ class _QuickActionTile extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                       decoration: BoxDecoration(
-                        color: item.comingSoon ? AppColors.warning : AppColors.primary,
+                        color: item.comingSoon ? AppColors.warningSoft : AppColors.primary,
                         borderRadius: AppRadius.brFull,
+                        border: Border.all(color: AppColors.card, width: 1.5),
                       ),
                       child: Text(
                         tag,
-                        style: AppTypography.labelSm.copyWith(color: AppColors.white, fontSize: 9),
+                        style: AppTypography.labelSm.copyWith(
+                          color: item.comingSoon ? AppColors.warningInk : AppColors.white,
+                          fontSize: 9,
+                        ),
                       ),
                     ),
                   ),
@@ -108,7 +112,7 @@ class _QuickActionTile extends StatelessWidget {
                 item.sublabel!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypography.labelSm.copyWith(color: AppColors.subtle, fontWeight: FontWeight.w400),
+                style: AppTypography.bodySm.copyWith(fontSize: 11),
                 textAlign: TextAlign.center,
               ),
           ],

@@ -51,7 +51,7 @@ class NumericKeypad extends StatelessWidget {
           if (showLetters)
             Text(
               _letters[d] ?? (d == '0' ? '+' : ' '),
-              style: AppTypography.labelSm.copyWith(color: AppColors.subtle, fontSize: 9, height: 1),
+              style: AppTypography.labelSm.copyWith(color: AppColors.muted, fontSize: 9, height: 1),
             ),
         ],
       ),
