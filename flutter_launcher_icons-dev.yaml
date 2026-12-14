@@ -3,6 +3,6 @@ flutter_launcher_icons:
   ios: true
   image_path: assets/branding/icon_dev.png
   remove_alpha_ios: true
-  adaptive_icon_background: "#0F766E"
+  adaptive_icon_background: "#0369A1"
   adaptive_icon_foreground: assets/branding/logo.png
   adaptive_icon_foreground_inset: 20

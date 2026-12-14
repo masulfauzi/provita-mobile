@@ -34,8 +34,8 @@ import UIKit
     guard privacyOverlay == nil, let window = keyWindow else { return }
     let overlay = UIView(frame: window.bounds)
     overlay.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-    // Deep Teal #0F766E
-    overlay.backgroundColor = UIColor(red: 15 / 255, green: 118 / 255, blue: 110 / 255, alpha: 1)
+    // Primary #0369A1 (design.md)
+    overlay.backgroundColor = UIColor(red: 3 / 255, green: 105 / 255, blue: 161 / 255, alpha: 1)
     let label = UILabel()
     label.text = "Bank Provita"
     label.textColor = .white
