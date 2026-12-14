@@ -1,7 +1,8 @@
 # Bank Provita Mobile
 
 Aplikasi mobile nasabah **Bank Provita** — Bank Mini SMK Negeri 2 Semarang — untuk Android dan iOS,
-dibangun dengan Flutter berdasarkan template desain Stitch (`design/stitch/`).
+dibangun dengan Flutter. Tampilan mengikuti design system versi web yang didokumentasikan di
+[`design.md`](design.md); alur layar berasal dari template Stitch (`design/stitch/`).
 
 Karena backend produksi belum siap, aplikasi berjalan penuh dengan **data tiruan (mock)**. Semua
 layar bisa dinavigasi dan semua alur bisa dicoba. Sumber data bisa dipindah ke API Laravel
@@ -100,7 +101,8 @@ lib/core/       tema, komponen, network, storage, mock, keamanan, rekening bersa
 lib/features/   onboarding · auth · home · transactions · notifications · profile
                 qris · qr_receive · security · loans
 assets/mock/    data contoh per fitur
-design/stitch/  template Stitch (HTML, DESIGN.md, screenshot)
+design.md       design system (warna, tipografi, komponen) — acuan lib/core/theme
+design/stitch/  template Stitch (HTML, screenshot) — acuan alur layar
 ```
 
 Aturan utama: fitur tidak boleh meng-import fitur lain; yang dibagi diletakkan di `core/`, navigasi
@@ -145,7 +147,7 @@ versi mengikuti SemVer di `pubspec.yaml`.
   Signing: isi tim Apple Developer sekolah di Xcode (Runner › Signing & Capabilities) saat siap distribusi;
   untuk template cukup simulator / `--no-codesign`.
 - Ikon & splash: `dart run flutter_launcher_icons` (file `flutter_launcher_icons-<flavor>.yaml`) dan
-  `dart run flutter_native_splash:create`, warna Deep Teal `#0F766E`.
+  `dart run flutter_native_splash:create`, warna primary `#0369A1` (lihat `design.md`).
 - Font Plus Jakarta Sans dibundel di `assets/fonts/` (lisensi OFL) agar tampil tanpa internet.
 
 ## Disiapkan untuk produksi (belum dipasang)

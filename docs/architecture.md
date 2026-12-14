@@ -28,7 +28,7 @@ lib/
 │   ├── security/         # SessionGuard (auto-logout), SecureScreen, biometrik
 │   ├── session/          # sessionProvider, port badge notifikasi
 │   ├── storage/          # SecureStore (token), Preferences
-│   ├── theme/            # token DESIGN.md → ThemeData
+│   ├── theme/            # token design.md → ThemeData, ProductStyle
 │   ├── utils/            # formatter Rupiah & tanggal, validator
 │   └── widgets/          # komponen design system
 └── features/
