@@ -21,13 +21,13 @@ class NotificationCard extends StatelessWidget {
   final VoidCallback onDelete;
 
   (IconData, Color, Color) get _visual => switch (notifikasi.jenis) {
-    JenisNotifikasi.setoran => (Symbols.savings, AppColors.emeraldTint, AppColors.darkEmerald),
-    JenisNotifikasi.qris => (Symbols.qr_code_scanner, AppColors.lightTeal, AppColors.deepTeal),
-    JenisNotifikasi.transferMasuk => (Symbols.call_received, AppColors.emeraldTint, AppColors.darkEmerald),
-    JenisNotifikasi.spp => (Symbols.school, AppColors.indigoTint, AppColors.indigo),
-    JenisNotifikasi.pengumuman => (Symbols.campaign, AppColors.amberTint, AppColors.tertiary),
-    JenisNotifikasi.keamanan => (Symbols.verified_user, AppColors.dangerTint, AppColors.danger),
-    JenisNotifikasi.promo => (Symbols.redeem, AppColors.amberTint, AppColors.amber),
+    JenisNotifikasi.setoran => (Symbols.savings, AppColors.successSoft, AppColors.successInk),
+    JenisNotifikasi.qris => (Symbols.qr_code_scanner, AppColors.primarySoftStrong, AppColors.primary),
+    JenisNotifikasi.transferMasuk => (Symbols.call_received, AppColors.successSoft, AppColors.successInk),
+    JenisNotifikasi.spp => (Symbols.school, AppColors.infoSoft, AppColors.infoInk),
+    JenisNotifikasi.pengumuman => (Symbols.campaign, AppColors.warningSoft, AppColors.warningInk),
+    JenisNotifikasi.keamanan => (Symbols.verified_user, AppColors.dangerSoft, AppColors.dangerInk),
+    JenisNotifikasi.promo => (Symbols.redeem, AppColors.warningSoft, AppColors.warning),
   };
 
   @override
@@ -38,13 +38,13 @@ class NotificationCard extends StatelessWidget {
       key: ValueKey('notif-${n.id}'),
       background: _SwipeBackground(
         alignment: Alignment.centerLeft,
-        color: AppColors.deepTeal,
+        color: AppColors.primary,
         icon: n.dibaca ? Symbols.mark_email_unread : Symbols.mark_email_read,
         label: n.dibaca ? 'Belum Dibaca' : 'Dibaca',
       ),
       secondaryBackground: const _SwipeBackground(
         alignment: Alignment.centerRight,
-        color: AppColors.danger,
+        color: AppColors.dangerInk,
         icon: Symbols.delete,
         label: 'Hapus',
       ),
@@ -58,7 +58,7 @@ class NotificationCard extends StatelessWidget {
       onDismissed: (_) => onDelete(),
       child: ProvitaCard(
         onTap: onTap,
-        color: n.dibaca ? AppColors.white : AppColors.surfaceContainerLow,
+        color: n.dibaca ? AppColors.white : AppColors.canvas,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -78,7 +78,7 @@ class NotificationCard extends StatelessWidget {
                       ),
                       Text(
                         waktuLalu(n.waktu),
-                        style: AppTypography.labelSm.copyWith(color: AppColors.slate400),
+                        style: AppTypography.labelSm.copyWith(color: AppColors.subtle),
                       ),
                       if (!n.dibaca) ...[
                         AppSpacing.gapSm,
@@ -87,7 +87,7 @@ class NotificationCard extends StatelessWidget {
                           child: Container(
                             width: 10,
                             height: 10,
-                            decoration: const BoxDecoration(color: AppColors.emerald, shape: BoxShape.circle),
+                            decoration: const BoxDecoration(color: AppColors.success, shape: BoxShape.circle),
                           ),
                         ),
                       ],
@@ -96,7 +96,7 @@ class NotificationCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     n.judul,
-                    style: AppTypography.titleSm.copyWith(
+                    style: AppTypography.titleMd.copyWith(
                       fontSize: 15,
                       fontWeight: n.dibaca ? FontWeight.w600 : FontWeight.w700,
                     ),
@@ -107,8 +107,8 @@ class NotificationCard extends StatelessWidget {
                     AppSpacing.gapSm,
                     Row(
                       children: [
-                        Text(n.aksi!, style: AppTypography.labelMd.copyWith(color: AppColors.deepTeal)),
-                        const Icon(Symbols.chevron_right, size: 16, color: AppColors.deepTeal),
+                        Text(n.aksi!, style: AppTypography.labelMd.copyWith(color: AppColors.primary)),
+                        const Icon(Symbols.chevron_right, size: 16, color: AppColors.primary),
                       ],
                     ),
                   ],

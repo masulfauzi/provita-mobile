@@ -115,7 +115,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Riwayat Transaksi', style: AppTypography.headlineLg),
+                            const Text('Riwayat Transaksi', style: AppTypography.headlineMd),
                             AppSpacing.gapXs,
                             _RekeningPicker(
                               active: active,
@@ -129,7 +129,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                       TextButton.icon(
                         style: TextButton.styleFrom(
                           minimumSize: const Size(0, 36),
-                          backgroundColor: AppColors.lightTeal,
+                          backgroundColor: AppColors.primarySoftStrong,
                           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
                         ),
                         onPressed: () => context.push(AppRoutes.comingSoonFor('e-Koran / Unduh Mutasi')),
@@ -165,7 +165,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                       ),
                       AppSpacing.gapSm,
                       Material(
-                        color: AppColors.slate100,
+                        color: AppColors.hairline,
                         borderRadius: AppRadius.brMd,
                         child: InkWell(
                           key: const ValueKey('mutasi-bulan'),
@@ -175,7 +175,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter, vertical: 14),
                             child: Row(
                               children: [
-                                const Icon(Symbols.calendar_today, size: 18, color: AppColors.deepTeal),
+                                const Icon(Symbols.calendar_today, size: 18, color: AppColors.primary),
                                 AppSpacing.gapXs,
                                 Text(bulanTahun(filter.bulan), style: AppTypography.labelMd),
                                 const Icon(Symbols.arrow_drop_down, size: 20),
@@ -292,7 +292,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               title: Text(r.nama),
               subtitle: Text('${r.jenis.label} • ${samarkanNomor(r.nomor)}'),
               trailing: r.id == active?.id
-                  ? const Icon(Symbols.check_circle, color: AppColors.deepTeal, fill: 1)
+                  ? const Icon(Symbols.check_circle, color: AppColors.primary, fill: 1)
                   : null,
               onTap: () => Navigator.of(context).pop(r),
             ),
@@ -315,7 +315,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               contentPadding: EdgeInsets.zero,
               title: Text(DateFormat('MMMM y', 'id_ID').format(m)),
               trailing: m.year == current.year && m.month == current.month
-                  ? const Icon(Symbols.check, color: AppColors.deepTeal)
+                  ? const Icon(Symbols.check, color: AppColors.primary)
                   : null,
               onTap: () => Navigator.of(context).pop(m),
             ),
@@ -334,7 +334,7 @@ class _RekeningPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surfaceContainer,
+      color: AppColors.hairline,
       borderRadius: AppRadius.brFull,
       child: InkWell(
         key: const ValueKey('rekening-picker'),
@@ -345,7 +345,7 @@ class _RekeningPicker extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Symbols.account_balance_wallet, size: 16, color: AppColors.slate900),
+              const Icon(Symbols.account_balance_wallet, size: 16, color: AppColors.ink),
               AppSpacing.gapXs,
               Flexible(
                 child: Text(

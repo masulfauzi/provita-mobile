@@ -70,17 +70,17 @@ class _Content extends ConsumerWidget {
                 children: [
                   StatusBadge(label: 'Guru & Staf', tone: BadgeTone.warning, icon: Symbols.lock),
                   Spacer(),
-                  Icon(Symbols.auto_awesome, color: AppColors.gold),
+                  Icon(Symbols.auto_awesome, color: AppColors.warning),
                 ],
               ),
               AppSpacing.gapMd,
               Text(
                 'Segera Hadir di Bank Provita',
-                style: AppTypography.headlineLg.copyWith(color: AppColors.white),
+                style: AppTypography.headlineMd.copyWith(color: AppColors.white),
               ),
               Text(
                 'Pinjaman Khusus Pendidik & Tenaga Kependidikan',
-                style: AppTypography.labelMd.copyWith(color: AppColors.lightTeal),
+                style: AppTypography.labelMd.copyWith(color: AppColors.primarySoftStrong),
               ),
               AppSpacing.gapSm,
               Text(
@@ -119,11 +119,11 @@ class _Content extends ConsumerWidget {
                   icon: Symbols.lock,
                   size: 64,
                   iconSize: 32,
-                  background: AppColors.slate100,
-                  foreground: AppColors.slate400,
+                  background: AppColors.hairline,
+                  foreground: AppColors.subtle,
                 ),
                 AppSpacing.gapMd,
-                Text('Khusus Guru & Staf', style: AppTypography.titleSm),
+                Text('Khusus Guru & Staf', style: AppTypography.titleMd),
                 AppSpacing.gapXs,
                 Text(
                   'Layanan pinjaman hanya untuk pendidik dan tenaga kependidikan SMKN 2 Semarang. '
@@ -158,11 +158,11 @@ class _Content extends ConsumerWidget {
         AppSpacing.section,
         if (isGuru) ...[
           const ProvitaCard(
-            color: AppColors.amberTint,
+            color: AppColors.warningSoft,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Symbols.notifications_active, color: AppColors.tertiary),
+                Icon(Symbols.notifications_active, color: AppColors.warningInk),
                 AppSpacing.gapSm,
                 Expanded(
                   child: Column(

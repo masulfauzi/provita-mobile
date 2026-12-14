@@ -40,13 +40,13 @@ class TransactionTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(t.judul, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTypography.titleSm),
+                  Text(t.judul, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTypography.titleMd),
                   if (compact)
                     Text(
                       '${waktuSingkat(t.waktu)} • ${t.metode.isEmpty ? t.keterangan : t.metode}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTypography.bodySm.copyWith(color: AppColors.slate400),
+                      style: AppTypography.bodySm.copyWith(color: AppColors.subtle),
                     )
                   else ...[
                     if (t.keterangan.isNotEmpty)
@@ -62,7 +62,7 @@ class TransactionTile extends StatelessWidget {
                         Text(
                           '${jam(t.waktu)} WIB',
                           style: AppTypography.bodySm.copyWith(
-                            color: AppColors.slate400,
+                            color: AppColors.subtle,
                             fontFeatures: AppTypography.numericFeatures,
                           ),
                         ),
@@ -93,7 +93,7 @@ class TransactionTile extends StatelessWidget {
                   rupiahSigned(t.nominal, incoming: t.masuk),
                   style: AppTypography.amount.copyWith(
                     fontSize: 15,
-                    color: t.masuk ? AppColors.darkEmerald : AppColors.slate900,
+                    color: t.masuk ? AppColors.successInk : AppColors.ink,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -114,10 +114,10 @@ class _StatusLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (icon, color) = switch (status) {
-      StatusTransaksi.berhasil || StatusTransaksi.lunas => (Symbols.check_circle, AppColors.emerald),
-      StatusTransaksi.terverifikasi => (Symbols.verified, AppColors.deepTeal),
-      StatusTransaksi.diproses => (Symbols.schedule, AppColors.amber),
-      StatusTransaksi.gagal => (Symbols.cancel, AppColors.danger),
+      StatusTransaksi.berhasil || StatusTransaksi.lunas => (Symbols.check_circle, AppColors.success),
+      StatusTransaksi.terverifikasi => (Symbols.verified, AppColors.primary),
+      StatusTransaksi.diproses => (Symbols.schedule, AppColors.warning),
+      StatusTransaksi.gagal => (Symbols.cancel, AppColors.dangerInk),
     };
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -144,7 +144,7 @@ class TransactionGroupHeader extends StatelessWidget {
         children: [
           Expanded(child: Text(title, style: AppTypography.labelMd)),
           if (trailing != null)
-            Text(trailing!, style: AppTypography.labelSm.copyWith(color: AppColors.slate400)),
+            Text(trailing!, style: AppTypography.labelSm.copyWith(color: AppColors.subtle)),
         ],
       ),
     );

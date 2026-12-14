@@ -27,7 +27,7 @@ class FilterChips extends StatelessWidget {
         ),
         selected: selected,
         onSelected: (_) => onTap(),
-        labelStyle: AppTypography.labelMd.copyWith(color: selected ? AppColors.white : AppColors.slate900),
+        labelStyle: AppTypography.labelMd.copyWith(color: selected ? AppColors.white : AppColors.ink),
       ),
     );
 
@@ -48,14 +48,14 @@ class FilterChips extends StatelessWidget {
             'Masuk (+)',
             filter.arah == ArahTransaksi.masuk,
             () => onArah(filter.arah == ArahTransaksi.masuk ? null : ArahTransaksi.masuk),
-            leading: dot(AppColors.emerald),
+            leading: dot(AppColors.success),
           ),
           chip(
             'keluar',
             'Keluar (-)',
             filter.arah == ArahTransaksi.keluar,
             () => onArah(filter.arah == ArahTransaksi.keluar ? null : ArahTransaksi.keluar),
-            leading: dot(AppColors.danger),
+            leading: dot(AppColors.dangerInk),
           ),
           for (final k in KategoriTransaksi.values)
             chip(
@@ -70,7 +70,7 @@ class FilterChips extends StatelessWidget {
                   KategoriTransaksi.kasir => Symbols.school,
                 },
                 size: 16,
-                color: filter.kategori == k ? AppColors.white : AppColors.slate600,
+                color: filter.kategori == k ? AppColors.white : AppColors.muted,
               ),
             ),
         ],

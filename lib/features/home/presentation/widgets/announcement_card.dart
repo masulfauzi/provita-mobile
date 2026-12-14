@@ -19,8 +19,8 @@ class AnnouncementCard extends StatelessWidget {
         children: [
           const TintedIcon(
             icon: Symbols.campaign,
-            background: AppColors.amberTint,
-            foreground: AppColors.tertiary,
+            background: AppColors.warningSoft,
+            foreground: AppColors.warningInk,
             shape: BoxShape.rectangle,
             size: 40,
             iconSize: 22,
@@ -34,20 +34,20 @@ class AnnouncementCard extends StatelessWidget {
                   children: [
                     Text(
                       p.judul.toUpperCase(),
-                      style: AppTypography.labelSm.copyWith(color: AppColors.tertiary, letterSpacing: 0.5),
+                      style: AppTypography.labelSm.copyWith(color: AppColors.warningInk, letterSpacing: 0.5),
                     ),
                     AppSpacing.gapXs,
                     Container(
                       width: 6,
                       height: 6,
-                      decoration: const BoxDecoration(color: AppColors.amber, shape: BoxShape.circle),
+                      decoration: const BoxDecoration(color: AppColors.warning, shape: BoxShape.circle),
                     ),
                   ],
                 ),
                 const SizedBox(height: 2),
                 Text.rich(
                   TextSpan(
-                    style: AppTypography.bodyMd.copyWith(color: AppColors.slate900),
+                    style: AppTypography.bodyMd.copyWith(color: AppColors.ink),
                     children: [
                       TextSpan(text: parts.first),
                       if (parts.length > 1) ...[

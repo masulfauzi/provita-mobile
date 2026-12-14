@@ -19,7 +19,7 @@ class SourceFundCard extends StatelessWidget {
   Widget build(BuildContext context) => ProvitaCard(
     onTap: onTap,
     padding: const EdgeInsets.all(AppSpacing.gutter),
-    color: AppColors.surfaceContainerLow,
+    color: AppColors.canvas,
     child: Row(
       children: [
         const TintedIcon(icon: Symbols.account_balance_wallet, size: 40, iconSize: 20),
@@ -42,7 +42,7 @@ class SourceFundCard extends StatelessWidget {
               Text(rupiah(rekening!.saldo), style: AppTypography.amount.copyWith(fontSize: 14)),
             ],
           ),
-        if (onTap != null) const Icon(Symbols.expand_more, color: AppColors.slate400),
+        if (onTap != null) const Icon(Symbols.expand_more, color: AppColors.subtle),
       ],
     ),
   );
@@ -85,11 +85,11 @@ class AmountStep extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
-            Text('Rp ', style: AppTypography.headlineMd.copyWith(color: AppColors.slate400)),
+            Text('Rp ', style: AppTypography.headlineSm.copyWith(color: AppColors.subtle)),
             Text(
               angka(state.amount),
               key: const ValueKey('qris-amount'),
-              style: AppTypography.displayBalance.copyWith(fontSize: 40, height: 1.2),
+              style: AppTypography.balance.copyWith(fontSize: 40, height: 1.2),
             ),
           ],
         ),
@@ -97,7 +97,7 @@ class AmountStep extends StatelessWidget {
           Text(
             state.failure!.message,
             textAlign: TextAlign.center,
-            style: AppTypography.labelSm.copyWith(color: AppColors.danger),
+            style: AppTypography.labelSm.copyWith(color: AppColors.dangerInk),
           ),
         AppSpacing.gapGutter,
         Wrap(
@@ -110,7 +110,7 @@ class AmountStep extends StatelessWidget {
                 selected: state.amount == q,
                 onSelected: (_) => onQuick(q),
                 labelStyle: AppTypography.labelMd.copyWith(
-                  color: state.amount == q ? AppColors.white : AppColors.slate900,
+                  color: state.amount == q ? AppColors.white : AppColors.ink,
                 ),
               ),
           ],
@@ -181,16 +181,16 @@ class ReviewStep extends StatelessWidget {
         _Line(
           label: 'Sisa Saldo Nanti',
           value: rupiah(sisa < 0 ? 0 : sisa),
-          valueColor: sisa < 0 ? AppColors.danger : AppColors.darkEmerald,
+          valueColor: sisa < 0 ? AppColors.dangerInk : AppColors.successInk,
         ),
         if (state.note.isNotEmpty) ...[
           AppSpacing.gapSm,
           Container(
             padding: const EdgeInsets.all(AppSpacing.gutter),
-            decoration: const BoxDecoration(color: AppColors.amberTint, borderRadius: AppRadius.brMd),
+            decoration: const BoxDecoration(color: AppColors.warningSoft, borderRadius: AppRadius.brMd),
             child: Row(
               children: [
-                const Icon(Symbols.chat_bubble, size: 18, color: AppColors.tertiary),
+                const Icon(Symbols.chat_bubble, size: 18, color: AppColors.warningInk),
                 AppSpacing.gapSm,
                 Expanded(child: Text('Catatan Transaksi: ${state.note}', style: AppTypography.bodySm)),
               ],
@@ -200,7 +200,7 @@ class ReviewStep extends StatelessWidget {
         AppSpacing.gapMd,
         const Row(
           children: [
-            Icon(Symbols.verified_user, size: 18, color: AppColors.emerald),
+            Icon(Symbols.verified_user, size: 18, color: AppColors.success),
             AppSpacing.gapSm,
             Expanded(
               child: Text(
@@ -249,7 +249,7 @@ class PinStep extends StatelessWidget {
       children: [
         Container(
           padding: const EdgeInsets.all(AppSpacing.gutter),
-          decoration: const BoxDecoration(color: AppColors.surfaceContainerLow, borderRadius: AppRadius.brMd),
+          decoration: const BoxDecoration(color: AppColors.canvas, borderRadius: AppRadius.brMd),
           child: Row(
             children: [
               Expanded(
@@ -271,7 +271,7 @@ class PinStep extends StatelessWidget {
         AppSpacing.gapLg,
         const TintedIcon(icon: Symbols.key, size: 56, iconSize: 28),
         AppSpacing.gapSm,
-        const Text('Masukkan PIN Transaksi', style: AppTypography.headlineMd),
+        const Text('Masukkan PIN Transaksi', style: AppTypography.headlineSm),
         Text(
           'Masukkan 6 digit PIN Bank Provita Anda untuk mengotorisasi pembayaran ke ${state.merchant.nama}.',
           textAlign: TextAlign.center,
@@ -286,7 +286,7 @@ class PinStep extends StatelessWidget {
         SizedBox(
           height: 18,
           child: wrongPin
-              ? Text('PIN salah. Coba lagi.', style: AppTypography.labelSm.copyWith(color: AppColors.danger))
+              ? Text('PIN salah. Coba lagi.', style: AppTypography.labelSm.copyWith(color: AppColors.dangerInk))
               : null,
         ),
         AppSpacing.gapMd,
@@ -333,14 +333,14 @@ class ReceiptStep extends StatelessWidget {
             icon: Symbols.check,
             size: 80,
             iconSize: 44,
-            background: AppColors.emeraldTint,
-            foreground: AppColors.darkEmerald,
+            background: AppColors.successSoft,
+            foreground: AppColors.successInk,
           ),
         ),
         AppSpacing.gapMd,
         const Center(child: StatusBadge(label: 'Transaksi Berhasil')),
         AppSpacing.gapSm,
-        const Text('Pembayaran Sukses!', style: AppTypography.headlineLg, textAlign: TextAlign.center),
+        const Text('Pembayaran Sukses!', style: AppTypography.headlineMd, textAlign: TextAlign.center),
         Text(
           'Terima kasih, saldo tabungan Anda berhasil dibayarkan ke ${r.merchant.nama}.',
           style: AppTypography.bodyMd,
@@ -351,7 +351,7 @@ class ReceiptStep extends StatelessWidget {
           child: Column(
             children: [
               const Text('Total Pembayaran QRIS', style: AppTypography.bodySm),
-              Text(rupiah(r.nominal), style: AppTypography.displayBalance),
+              Text(rupiah(r.nominal), style: AppTypography.balance),
               const Divider(height: AppSpacing.lg),
               const Row(
                 children: [

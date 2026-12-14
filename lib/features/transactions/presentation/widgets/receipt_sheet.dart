@@ -43,8 +43,8 @@ class ReceiptSheet extends StatelessWidget {
           children: [
             const TintedIcon(
               icon: Symbols.check,
-              background: AppColors.emeraldTint,
-              foreground: AppColors.darkEmerald,
+              background: AppColors.successSoft,
+              foreground: AppColors.successInk,
               size: 40,
               iconSize: 22,
             ),
@@ -53,7 +53,7 @@ class ReceiptSheet extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Bukti Mutasi Transaksi', style: AppTypography.titleSm),
+                  const Text('Bukti Mutasi Transaksi', style: AppTypography.titleMd),
                   Text('Transaksi ${t.status.label} & Terverifikasi', style: AppTypography.bodySm),
                 ],
               ),
@@ -68,14 +68,14 @@ class ReceiptSheet extends StatelessWidget {
         AppSpacing.gapMd,
         Container(
           padding: const EdgeInsets.all(AppSpacing.md),
-          decoration: const BoxDecoration(color: AppColors.slate50, borderRadius: AppRadius.brLg),
+          decoration: const BoxDecoration(color: AppColors.canvas, borderRadius: AppRadius.brLg),
           child: Column(
             children: [
               const Text('Nominal Transaksi', style: AppTypography.bodySm),
               Text(
                 rupiahSigned(t.nominal, incoming: t.masuk),
-                style: AppTypography.displayBalance.copyWith(
-                  color: t.masuk ? AppColors.darkEmerald : AppColors.slate900,
+                style: AppTypography.balance.copyWith(
+                  color: t.masuk ? AppColors.successInk : AppColors.ink,
                   fontSize: 28,
                 ),
               ),
@@ -92,7 +92,7 @@ class ReceiptSheet extends StatelessWidget {
           trailing: IconButton(
             tooltip: 'Salin',
             visualDensity: VisualDensity.compact,
-            icon: const Icon(Symbols.content_copy, size: 18, color: AppColors.deepTeal),
+            icon: const Icon(Symbols.content_copy, size: 18, color: AppColors.primary),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: t.referensi));
               messenger.showSnackBar(const SnackBar(content: Text('Teks berhasil disalin')));
@@ -107,17 +107,17 @@ class ReceiptSheet extends StatelessWidget {
           AppSpacing.gapSm,
           Container(
             padding: const EdgeInsets.all(AppSpacing.gutter),
-            decoration: const BoxDecoration(color: AppColors.amberTint, borderRadius: AppRadius.brMd),
+            decoration: const BoxDecoration(color: AppColors.warningSoft, borderRadius: AppRadius.brMd),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Catatan / Keterangan:',
-                  style: AppTypography.labelSm.copyWith(color: AppColors.tertiary),
+                  style: AppTypography.labelSm.copyWith(color: AppColors.warningInk),
                 ),
                 Text(
                   t.catatan ?? t.keterangan,
-                  style: AppTypography.bodyMd.copyWith(color: AppColors.slate900),
+                  style: AppTypography.bodyMd.copyWith(color: AppColors.ink),
                 ),
               ],
             ),

@@ -54,7 +54,7 @@ class _QrisPayPageState extends ConsumerState<QrisPayPage> {
               title: Text(r.nama),
               subtitle: Text('${samarkanNomor(r.nomor)} • ${rupiah(r.saldo)}'),
               trailing: r.id == current?.id
-                  ? const Icon(Symbols.check_circle, color: AppColors.deepTeal)
+                  ? const Icon(Symbols.check_circle, color: AppColors.primary)
                   : null,
               onTap: () => Navigator.pop(context, r),
             ),
@@ -121,14 +121,14 @@ class _QrisPayPageState extends ConsumerState<QrisPayPage> {
               icon: Symbols.account_balance_wallet,
               size: 64,
               iconSize: 32,
-              background: AppColors.dangerTint,
-              foreground: AppColors.danger,
+              background: AppColors.dangerSoft,
+              foreground: AppColors.dangerInk,
             ),
           ),
           AppSpacing.gapMd,
           const Text(
             'Saldo Tabungan Tidak Cukup',
-            style: AppTypography.headlineMd,
+            style: AppTypography.headlineSm,
             textAlign: TextAlign.center,
           ),
           AppSpacing.gapSm,
@@ -141,17 +141,17 @@ class _QrisPayPageState extends ConsumerState<QrisPayPage> {
           AppSpacing.gapMd,
           Container(
             padding: const EdgeInsets.all(AppSpacing.gutter),
-            decoration: const BoxDecoration(color: AppColors.emeraldTint, borderRadius: AppRadius.brMd),
+            decoration: const BoxDecoration(color: AppColors.successSoft, borderRadius: AppRadius.brMd),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Symbols.savings, color: AppColors.darkEmerald),
+                const Icon(Symbols.savings, color: AppColors.successInk),
                 AppSpacing.gapSm,
                 Expanded(
                   child: Text(
                     'Solusi Pengisian Saldo: Lakukan setor tunai langsung di Teller Kasir Bank Mini SMKN 2 '
                     '(Gedung Akuntansi).',
-                    style: AppTypography.bodySm.copyWith(color: AppColors.darkEmerald),
+                    style: AppTypography.bodySm.copyWith(color: AppColors.successInk),
                   ),
                 ),
               ],
@@ -190,14 +190,14 @@ class _QrisPayPageState extends ConsumerState<QrisPayPage> {
               icon: Symbols.error,
               size: 64,
               iconSize: 32,
-              background: AppColors.dangerTint,
-              foreground: AppColors.danger,
+              background: AppColors.dangerSoft,
+              foreground: AppColors.dangerInk,
             ),
           ),
           AppSpacing.gapMd,
           const Text(
             'Transaksi Gagal Diproses',
-            style: AppTypography.headlineMd,
+            style: AppTypography.headlineSm,
             textAlign: TextAlign.center,
           ),
           AppSpacing.gapSm,

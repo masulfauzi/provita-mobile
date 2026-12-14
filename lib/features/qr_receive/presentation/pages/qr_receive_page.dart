@@ -58,7 +58,7 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
               title: Text('${r.nama} (${samarkanNomor(r.nomor)})'),
               subtitle: Text('${r.bisaBayar ? 'Saldo Aktif' : 'Saldo Terkunci'}: ${rupiah(r.saldo)}'),
               trailing: r.id == current?.id
-                  ? const Icon(Symbols.check_circle, color: AppColors.deepTeal, fill: 1)
+                  ? const Icon(Symbols.check_circle, color: AppColors.primary, fill: 1)
                   : (r.bisaBayar ? null : const StatusBadge(label: 'Khusus SPP', tone: BadgeTone.warning)),
               onTap: () => Navigator.pop(context, r),
             ),
@@ -120,7 +120,7 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
         // Tab Scan QR / QR Saya.
         Container(
           padding: const EdgeInsets.all(4),
-          decoration: const BoxDecoration(color: AppColors.surfaceContainer, borderRadius: AppRadius.brMd),
+          decoration: const BoxDecoration(color: AppColors.hairline, borderRadius: AppRadius.brMd),
           child: Row(
             children: [
               Expanded(
@@ -128,7 +128,7 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                   onPressed: () => context.pushReplacement(AppRoutes.scan),
                   icon: const Icon(Symbols.qr_code_scanner, size: 18),
                   label: const Text('Scan QR'),
-                  style: TextButton.styleFrom(foregroundColor: AppColors.slate600),
+                  style: TextButton.styleFrom(foregroundColor: AppColors.muted),
                 ),
               ),
               Expanded(
@@ -136,12 +136,12 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                   decoration: const BoxDecoration(
                     color: AppColors.white,
                     borderRadius: AppRadius.brBase,
-                    boxShadow: AppShadows.level1,
+                    boxShadow: AppShadows.card,
                   ),
                   child: TextButton.icon(
                     onPressed: null,
-                    icon: const Icon(Symbols.qr_code_2, size: 18, color: AppColors.deepTeal),
-                    label: Text('QR Saya', style: AppTypography.labelMd.copyWith(color: AppColors.deepTeal)),
+                    icon: const Icon(Symbols.qr_code_2, size: 18, color: AppColors.primary),
+                    label: Text('QR Saya', style: AppTypography.labelMd.copyWith(color: AppColors.primary)),
                   ),
                 ),
               ),
@@ -194,8 +194,8 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
             decoration: const BoxDecoration(
               color: AppColors.white,
               borderRadius: AppRadius.brXl,
-              boxShadow: AppShadows.level1,
-              border: AppShadows.hairlineBorder,
+              boxShadow: AppShadows.card,
+              border: AppShadows.cardBorder,
             ),
             child: Column(
               children: [
@@ -203,7 +203,7 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                   children: [
                     const ProvitaLogo(size: 28),
                     AppSpacing.gapSm,
-                    Text('Bank Provita', style: AppTypography.labelMd.copyWith(color: AppColors.deepTeal)),
+                    Text('Bank Provita', style: AppTypography.labelMd.copyWith(color: AppColors.primary)),
                     const Spacer(),
                     const StatusBadge(label: 'Antar-Nasabah', tone: BadgeTone.neutral),
                   ],
@@ -214,14 +214,14 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                   data: qr.toPayload(),
                   size: 220,
                   backgroundColor: AppColors.white,
-                  eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: AppColors.slate900),
+                  eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: AppColors.ink),
                   dataModuleStyle: const QrDataModuleStyle(
                     dataModuleShape: QrDataModuleShape.square,
-                    color: AppColors.slate900,
+                    color: AppColors.ink,
                   ),
                 ),
                 AppSpacing.gapMd,
-                Text(nasabah.nama, style: AppTypography.titleSm),
+                Text(nasabah.nama, style: AppTypography.titleMd),
                 Text(
                   '${nasabah.sekolah}${nasabah.kelas == null ? '' : ' • ${nasabah.peran == Peran.siswa ? 'Kelas ' : ''}${nasabah.kelas}'}',
                   style: AppTypography.bodySm,
@@ -244,13 +244,13 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                       children: [
                         Text(
                           '${rek.nomor.substring(0, 4)} •••• ${rek.nomor.substring(rek.nomor.length - 2)}',
-                          style: AppTypography.titleSm.copyWith(
+                          style: AppTypography.titleMd.copyWith(
                             letterSpacing: 1.5,
                             fontFeatures: AppTypography.numericFeatures,
                           ),
                         ),
                         AppSpacing.gapXs,
-                        const Icon(Symbols.content_copy, size: 16, color: AppColors.deepTeal),
+                        const Icon(Symbols.content_copy, size: 16, color: AppColors.primary),
                       ],
                     ),
                   ),
@@ -262,16 +262,16 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                       horizontal: AppSpacing.gutter,
                       vertical: AppSpacing.sm,
                     ),
-                    decoration: const BoxDecoration(color: AppColors.lightTeal, borderRadius: AppRadius.brMd),
+                    decoration: const BoxDecoration(color: AppColors.primarySoftStrong, borderRadius: AppRadius.brMd),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Symbols.payments, size: 18, color: AppColors.deepTeal),
+                        const Icon(Symbols.payments, size: 18, color: AppColors.primary),
                         AppSpacing.gapSm,
                         const Text('Nominal Terkunci ', style: AppTypography.bodySm),
                         Text(
                           rupiah(settings.nominal!),
-                          style: AppTypography.amount.copyWith(fontSize: 14, color: AppColors.deepTeal),
+                          style: AppTypography.amount.copyWith(fontSize: 14, color: AppColors.primary),
                         ),
                       ],
                     ),
@@ -339,11 +339,11 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
         ),
         AppSpacing.gapMd,
         ProvitaCard(
-          color: AppColors.emeraldTint,
+          color: AppColors.successSoft,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Symbols.verified_user, color: AppColors.darkEmerald),
+              const Icon(Symbols.verified_user, color: AppColors.successInk),
               AppSpacing.gapSm,
               Expanded(
                 child: Column(
@@ -351,7 +351,7 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                   children: [
                     Text(
                       'Bebas Biaya Admin',
-                      style: AppTypography.labelMd.copyWith(color: AppColors.darkEmerald),
+                      style: AppTypography.labelMd.copyWith(color: AppColors.successInk),
                     ),
                     const Text(
                       'Tunjukkan kode QR ini ke teman atau sesama nasabah Bank Provita untuk menerima transfer '
@@ -403,7 +403,7 @@ class _FixedAmountFormState extends State<_FixedAmountForm> {
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(8)],
           onChanged: (_) => setState(() {}),
-          style: AppTypography.headlineMd.copyWith(fontFeatures: AppTypography.numericFeatures),
+          style: AppTypography.headlineSm.copyWith(fontFeatures: AppTypography.numericFeatures),
           decoration: const InputDecoration(labelText: 'Nominal Transfer (Rp)', prefixText: 'Rp '),
         ),
         AppSpacing.gapSm,
@@ -415,7 +415,7 @@ class _FixedAmountFormState extends State<_FixedAmountForm> {
                 label: Text(label),
                 selected: value == n,
                 labelStyle: AppTypography.labelMd.copyWith(
-                  color: value == n ? AppColors.white : AppColors.slate900,
+                  color: value == n ? AppColors.white : AppColors.ink,
                 ),
                 onSelected: (_) => setState(() => _amount.text = '$n'),
               ),

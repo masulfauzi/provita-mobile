@@ -43,7 +43,7 @@ class ProvitaBottomNav extends StatelessWidget {
             child: DecoratedBox(
               decoration: const BoxDecoration(
                 color: AppColors.white,
-                border: Border(top: BorderSide(color: AppColors.hairline)),
+                border: Border(top: BorderSide(color: AppColors.outline)),
                 boxShadow: [BoxShadow(color: Color(0x0A0F172A), blurRadius: 12, offset: Offset(0, -2))],
               ),
               child: Padding(
@@ -59,7 +59,7 @@ class ProvitaBottomNav extends StatelessWidget {
                           child: Text(
                             'QRIS',
                             style: AppTypography.labelSm.copyWith(
-                              color: AppColors.deepTeal,
+                              color: AppColors.primary,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -83,10 +83,10 @@ class ProvitaBottomNav extends StatelessWidget {
                   width: 56,
                   height: 56,
                   decoration: BoxDecoration(
-                    color: AppColors.deepTeal,
+                    color: AppColors.primary,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.emerald, width: 3),
-                    boxShadow: AppShadows.level2,
+                    border: Border.all(color: AppColors.success, width: 3),
+                    boxShadow: AppShadows.raised,
                   ),
                   child: const Icon(Symbols.qr_code_scanner, color: AppColors.white, size: 28),
                 ),
@@ -101,7 +101,7 @@ class ProvitaBottomNav extends StatelessWidget {
   Widget _tab(int i) {
     final item = items[i];
     final active = i == currentIndex;
-    final color = active ? AppColors.deepTeal : AppColors.slate400;
+    final color = active ? AppColors.primary : AppColors.subtle;
     return Expanded(
       child: InkResponse(
         onTap: () => onTap(i),
@@ -123,7 +123,7 @@ class ProvitaBottomNav extends StatelessWidget {
                         width: 9,
                         height: 9,
                         decoration: BoxDecoration(
-                          color: AppColors.gold,
+                          color: AppColors.warning,
                           shape: BoxShape.circle,
                           border: Border.all(color: AppColors.white, width: 1.5),
                         ),
@@ -135,7 +135,7 @@ class ProvitaBottomNav extends StatelessWidget {
               Text(
                 item.label,
                 style: AppTypography.labelSm.copyWith(
-                  color: active ? AppColors.deepTeal : AppColors.slate600,
+                  color: active ? AppColors.primary : AppColors.muted,
                   fontWeight: active ? FontWeight.w700 : FontWeight.w600,
                 ),
               ),
@@ -146,7 +146,7 @@ class ProvitaBottomNav extends StatelessWidget {
                 child: Container(
                   width: 4,
                   height: 4,
-                  decoration: const BoxDecoration(color: AppColors.deepTeal, shape: BoxShape.circle),
+                  decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
                 ),
               ),
             ],

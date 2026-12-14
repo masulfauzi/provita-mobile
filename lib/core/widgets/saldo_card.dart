@@ -50,16 +50,16 @@ class SaldoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = _primary ? AppColors.white : AppColors.slate900;
-    final muted = _primary ? AppColors.whiteMuted : AppColors.slate600;
+    final fg = _primary ? AppColors.white : AppColors.ink;
+    final muted = _primary ? AppColors.whiteMuted : AppColors.muted;
 
     return Container(
       decoration: BoxDecoration(
         gradient: _primary ? AppColors.saldoGradient : null,
-        color: _primary ? null : AppColors.surfaceContainerLow,
+        color: _primary ? null : AppColors.canvas,
         borderRadius: AppRadius.brLg,
-        boxShadow: _primary ? AppShadows.level2 : AppShadows.level1,
-        border: _primary ? null : AppShadows.hairlineBorder,
+        boxShadow: _primary ? AppShadows.raised : AppShadows.card,
+        border: _primary ? null : AppShadows.cardBorder,
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
@@ -83,20 +83,20 @@ class SaldoCard extends StatelessWidget {
                         title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTypography.titleSm.copyWith(color: fg),
+                        style: AppTypography.titleMd.copyWith(color: fg),
                       ),
                     ),
                     if (badge != null)
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 4),
                         decoration: BoxDecoration(
-                          color: _primary ? AppColors.gold : AppColors.lightTeal,
+                          color: _primary ? AppColors.warning : AppColors.primarySoftStrong,
                           borderRadius: AppRadius.brBase,
                         ),
                         child: Text(
                           badge!,
                           style: AppTypography.labelSm.copyWith(
-                            color: _primary ? AppColors.onTertiaryContainer : AppColors.deepTeal,
+                            color: _primary ? AppColors.warningInk : AppColors.primary,
                           ),
                         ),
                       ),
@@ -121,7 +121,7 @@ class SaldoCard extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                         child: Text(
                           hidden ? 'Rp ••••••' : rupiah(saldo),
-                          style: AppTypography.displayBalance.copyWith(color: fg),
+                          style: AppTypography.balance.copyWith(color: fg),
                         ),
                       ),
                     ),
@@ -144,7 +144,7 @@ class SaldoCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: _primary ? AppColors.whiteGlass : AppColors.emeraldTint,
+                            color: _primary ? AppColors.whiteGlass : AppColors.successSoft,
                             borderRadius: AppRadius.brFull,
                           ),
                           child: Row(
@@ -153,13 +153,13 @@ class SaldoCard extends StatelessWidget {
                               Icon(
                                 Symbols.check_circle,
                                 size: 14,
-                                color: _primary ? AppColors.white : AppColors.darkEmerald,
+                                color: _primary ? AppColors.white : AppColors.successInk,
                               ),
                               const SizedBox(width: 4),
                               Text(
                                 chip,
                                 style: AppTypography.labelSm.copyWith(
-                                  color: _primary ? AppColors.white : AppColors.darkEmerald,
+                                  color: _primary ? AppColors.white : AppColors.successInk,
                                 ),
                               ),
                             ],
@@ -177,8 +177,8 @@ class SaldoCard extends StatelessWidget {
                           label: primaryActionLabel!,
                           icon: Symbols.add_circle,
                           onTap: onPrimaryAction,
-                          background: _primary ? AppColors.white : AppColors.deepTeal,
-                          foreground: _primary ? AppColors.deepTeal : AppColors.white,
+                          background: _primary ? AppColors.white : AppColors.primary,
+                          foreground: _primary ? AppColors.primary : AppColors.white,
                         ),
                       const Spacer(),
                       if (onDetail != null)
@@ -187,7 +187,7 @@ class SaldoCard extends StatelessWidget {
                           trailingIcon: Symbols.arrow_forward,
                           onTap: onDetail,
                           background: _primary ? AppColors.whiteGlass : AppColors.white,
-                          foreground: _primary ? AppColors.white : AppColors.deepTeal,
+                          foreground: _primary ? AppColors.white : AppColors.primary,
                         ),
                     ],
                   ),

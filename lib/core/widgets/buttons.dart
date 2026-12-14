@@ -29,7 +29,7 @@ class PrimaryButton extends StatelessWidget {
         icon: icon,
         trailingIcon: trailingIcon,
         loading: loading,
-        spinnerColor: AppColors.deepTeal,
+        spinnerColor: AppColors.primary,
       ),
     );
     return expanded ? SizedBox(width: double.infinity, child: button) : button;
@@ -58,16 +58,16 @@ class SecondaryButton extends StatelessWidget {
     final button = FilledButton(
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.disabled)) return AppColors.slate100;
-          if (states.contains(WidgetState.pressed)) return AppColors.primaryFixed;
-          return AppColors.lightTeal;
+          if (states.contains(WidgetState.disabled)) return AppColors.hairline;
+          if (states.contains(WidgetState.pressed)) return AppColors.primarySoftStrong;
+          return AppColors.primarySoftStrong;
         }),
         foregroundColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.disabled) ? AppColors.slate400 : AppColors.deepTeal,
+          (s) => s.contains(WidgetState.disabled) ? AppColors.subtle : AppColors.primary,
         ),
       ),
       onPressed: loading ? null : onPressed,
-      child: _ButtonContent(label: label, icon: icon, loading: loading, spinnerColor: AppColors.deepTeal),
+      child: _ButtonContent(label: label, icon: icon, loading: loading, spinnerColor: AppColors.primary),
     );
     return expanded ? SizedBox(width: double.infinity, child: button) : button;
   }

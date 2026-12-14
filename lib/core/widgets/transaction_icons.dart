@@ -23,11 +23,11 @@ abstract final class TransactionVisual {
 
   static (Color, Color) colors(Transaksi t) {
     if (t.kategori == KategoriTransaksi.kasir && t.masuk) {
-      return (AppColors.emeraldTint, AppColors.darkEmerald);
+      return (AppColors.successSoft, AppColors.successInk);
     }
-    if (t.kategori == KategoriTransaksi.kasir) return (AppColors.indigoTint, AppColors.indigo);
+    if (t.kategori == KategoriTransaksi.kasir) return (AppColors.infoSoft, AppColors.infoInk);
     return t.masuk
-        ? (AppColors.emeraldTint, AppColors.darkEmerald)
-        : (AppColors.dangerTint, AppColors.danger);
+        ? (AppColors.successSoft, AppColors.successInk)
+        : (AppColors.dangerSoft, AppColors.dangerInk);
   }
 }

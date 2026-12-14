@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 Widget _surface(Widget child, {double width = 360}) => ColoredBox(
-  color: AppColors.slate50,
+  color: AppColors.canvas,
   child: Padding(
     padding: const EdgeInsets.all(AppSpacing.md),
     child: SizedBox(width: width, child: child),

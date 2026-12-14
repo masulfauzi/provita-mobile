@@ -38,7 +38,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.deepTeal,
+      backgroundColor: AppColors.primary,
       body: DecoratedBox(
         decoration: const BoxDecoration(gradient: AppColors.saldoGradient),
         child: Center(
@@ -49,7 +49,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
               AppSpacing.gapLg,
               Text(
                 'Bank Provita',
-                style: AppTypography.headlineLg.copyWith(color: AppColors.white, fontSize: 30),
+                style: AppTypography.headlineMd.copyWith(color: AppColors.white, fontSize: 30),
               ),
               AppSpacing.gapXs,
               Text(
@@ -59,7 +59,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
               AppSpacing.gapMd,
               Text(
                 'Mandiri • Cerdas • Terpercaya',
-                style: AppTypography.labelMd.copyWith(color: AppColors.lightTeal),
+                style: AppTypography.labelMd.copyWith(color: AppColors.primarySoftStrong),
               ),
               AppSpacing.gapXl,
               const SizedBox.square(

@@ -13,17 +13,17 @@ class InvalidQrPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _Panel(
     icon: Symbols.warning,
-    iconBg: AppColors.dangerTint,
-    iconFg: AppColors.danger,
+    iconBg: AppColors.dangerSoft,
+    iconFg: AppColors.dangerInk,
     title: 'QR Tidak Dikenali',
     message:
         'Kode QR tidak valid, rusak, atau belum terdaftar di sistem merchant Bank Provita SMKN 2 Semarang.',
     detail: Container(
       padding: const EdgeInsets.all(AppSpacing.gutter),
-      decoration: const BoxDecoration(color: AppColors.slate100, borderRadius: AppRadius.brMd),
+      decoration: const BoxDecoration(color: AppColors.hairline, borderRadius: AppRadius.brMd),
       child: Row(
         children: [
-          const Icon(Symbols.qr_code_scanner, color: AppColors.slate600),
+          const Icon(Symbols.qr_code_scanner, color: AppColors.muted),
           AppSpacing.gapSm,
           Expanded(
             child: Column(
@@ -54,13 +54,13 @@ class CameraPermissionPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _Panel(
     icon: Symbols.no_photography,
-    iconBg: AppColors.amberTint,
-    iconFg: AppColors.tertiary,
+    iconBg: AppColors.warningSoft,
+    iconFg: AppColors.warningInk,
     title: 'Akses Kamera Diperlukan',
     message: 'Bank Provita memerlukan akses kamera perangkat untuk membaca kode pembayaran QRIS dengan aman dan cepat.',
     detail: const Row(
       children: [
-        Icon(Symbols.verified_user, size: 18, color: AppColors.emerald),
+        Icon(Symbols.verified_user, size: 18, color: AppColors.success),
         AppSpacing.gapSm,
         Expanded(
           child: Text(
@@ -116,7 +116,7 @@ class _Panel extends StatelessWidget {
           children: [
             TintedIcon(icon: icon, background: iconBg, foreground: iconFg, size: 72, iconSize: 36),
             AppSpacing.gapMd,
-            Text(title, style: AppTypography.headlineMd, textAlign: TextAlign.center),
+            Text(title, style: AppTypography.headlineSm, textAlign: TextAlign.center),
             AppSpacing.gapSm,
             Text(message, style: AppTypography.bodyMd, textAlign: TextAlign.center),
             AppSpacing.gapMd,

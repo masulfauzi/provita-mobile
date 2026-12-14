@@ -44,7 +44,7 @@ class _LoanSimulatorState extends State<LoanSimulator> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Simulasi Plafon Awal', style: AppTypography.titleSm),
+                    Text('Simulasi Plafon Awal', style: AppTypography.titleMd),
                     Text('Prakiraan cicilan bulanan ringan', style: AppTypography.bodySm),
                   ],
                 ),
@@ -62,10 +62,10 @@ class _LoanSimulatorState extends State<LoanSimulator> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 3),
                     child: Material(
-                      color: _tujuan == t.id ? AppColors.lightTeal : AppColors.slate50,
+                      color: _tujuan == t.id ? AppColors.primarySoftStrong : AppColors.canvas,
                       shape: RoundedRectangleBorder(
                         borderRadius: AppRadius.brMd,
-                        side: BorderSide(color: _tujuan == t.id ? AppColors.deepTeal : AppColors.slate200),
+                        side: BorderSide(color: _tujuan == t.id ? AppColors.primary : AppColors.outline),
                       ),
                       child: InkWell(
                         borderRadius: AppRadius.brMd,
@@ -74,9 +74,9 @@ class _LoanSimulatorState extends State<LoanSimulator> {
                           padding: const EdgeInsets.symmetric(vertical: AppSpacing.gutter),
                           child: Column(
                             children: [
-                              Icon(_icons[t.ikon] ?? Symbols.category, color: AppColors.deepTeal),
+                              Icon(_icons[t.ikon] ?? Symbols.category, color: AppColors.primary),
                               const SizedBox(height: 4),
-                              Text(t.label, style: AppTypography.labelSm.copyWith(color: AppColors.slate900)),
+                              Text(t.label, style: AppTypography.labelSm.copyWith(color: AppColors.ink)),
                             ],
                           ),
                         ),
@@ -91,7 +91,7 @@ class _LoanSimulatorState extends State<LoanSimulator> {
           Text(
             rupiah(_plafon),
             key: const ValueKey('loan-plafon'),
-            style: AppTypography.displayBalance.copyWith(fontSize: 28),
+            style: AppTypography.balance.copyWith(fontSize: 28),
           ),
           Slider(
             key: const ValueKey('loan-slider'),
@@ -120,7 +120,7 @@ class _LoanSimulatorState extends State<LoanSimulator> {
                   label: Text('$t bln'),
                   selected: _tenor == t,
                   labelStyle: AppTypography.labelMd.copyWith(
-                    color: _tenor == t ? AppColors.white : AppColors.slate900,
+                    color: _tenor == t ? AppColors.white : AppColors.ink,
                   ),
                   onSelected: (_) => setState(() => _tenor = t),
                 ),
@@ -144,13 +144,13 @@ class _LoanSimulatorState extends State<LoanSimulator> {
                     Text(
                       rupiah(sim.angsuran),
                       key: const ValueKey('loan-angsuran'),
-                      style: AppTypography.headlineLg.copyWith(
+                      style: AppTypography.headlineMd.copyWith(
                         color: AppColors.white,
                         fontFeatures: AppTypography.numericFeatures,
                       ),
                     ),
                     AppSpacing.gapSm,
-                    Text('x $_tenor bln', style: AppTypography.labelMd.copyWith(color: AppColors.lightTeal)),
+                    Text('x $_tenor bln', style: AppTypography.labelMd.copyWith(color: AppColors.primarySoftStrong)),
                   ],
                 ),
                 AppSpacing.gapXs,

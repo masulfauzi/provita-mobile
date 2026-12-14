@@ -112,7 +112,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
     final hidden = ref.watch(saldoHiddenProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.slate900,
+      backgroundColor: AppColors.ink,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final size = constraints.biggest;
@@ -159,7 +159,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
                     children: [
                       Text(
                         'Posisikan kode di tengah bingkai',
-                        style: AppTypography.titleSm.copyWith(color: AppColors.white),
+                        style: AppTypography.titleMd.copyWith(color: AppColors.white),
                       ),
                       Text(
                         'Arahkan kamera ke QRIS di Kantin Provita, Koperasi Siswa, atau pembayaran SPP sekolah.',
@@ -173,7 +173,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
               if (_view != _ScanView.camera)
                 Positioned.fill(
                   child: ColoredBox(
-                    color: AppColors.slate50,
+                    color: AppColors.canvas,
                     child: SafeArea(
                       child: Padding(
                         padding: const EdgeInsets.only(top: 56),
@@ -220,8 +220,8 @@ class _ScanPageState extends ConsumerState<ScanPage> {
                             children: [
                               Text(
                                 'QRIS',
-                                style: AppTypography.titleSm.copyWith(
-                                  color: _view == _ScanView.camera ? AppColors.white : AppColors.slate900,
+                                style: AppTypography.titleMd.copyWith(
+                                  color: _view == _ScanView.camera ? AppColors.white : AppColors.ink,
                                 ),
                               ),
                               Text(
@@ -229,7 +229,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
                                 style: AppTypography.labelSm.copyWith(
                                   color: _view == _ScanView.camera
                                       ? AppColors.whiteMuted
-                                      : AppColors.slate600,
+                                      : AppColors.muted,
                                 ),
                               ),
                             ],
@@ -298,7 +298,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(Symbols.account_balance_wallet, color: AppColors.deepTeal),
+                                  const Icon(Symbols.account_balance_wallet, color: AppColors.primary),
                                   AppSpacing.gapGutter,
                                   Expanded(
                                     child: Column(
@@ -349,7 +349,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         AppSpacing.gapMd,
         Text(
           'Catatan: pembayaran QRIS di aplikasi ini masih simulasi dengan data contoh.',
-          style: AppTypography.bodySm.copyWith(color: AppColors.tertiary),
+          style: AppTypography.bodySm.copyWith(color: AppColors.warningInk),
         ),
         AppSpacing.gapMd,
         PrimaryButton(label: 'Tutup', onPressed: () => Navigator.pop(context)),
@@ -364,7 +364,7 @@ class _CameraUnavailable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ColoredBox(
-    color: AppColors.slate900,
+    color: AppColors.ink,
     child: Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.xl),
@@ -390,7 +390,7 @@ class _RoundButton extends StatelessWidget {
     tooltip: tooltip,
     onPressed: onTap,
     style: IconButton.styleFrom(backgroundColor: dark ? AppColors.whiteGlass : AppColors.white),
-    icon: Icon(icon, color: dark ? AppColors.white : AppColors.slate900),
+    icon: Icon(icon, color: dark ? AppColors.white : AppColors.ink),
   );
 }
 
@@ -410,9 +410,9 @@ class _ModeTabs extends StatelessWidget {
           decoration: const BoxDecoration(color: AppColors.white, borderRadius: AppRadius.brFull),
           child: Row(
             children: [
-              const Icon(Symbols.qr_code_scanner, size: 18, color: AppColors.deepTeal),
+              const Icon(Symbols.qr_code_scanner, size: 18, color: AppColors.primary),
               AppSpacing.gapXs,
-              Text('Scan QRIS', style: AppTypography.labelMd.copyWith(color: AppColors.deepTeal)),
+              Text('Scan QRIS', style: AppTypography.labelMd.copyWith(color: AppColors.primary)),
             ],
           ),
         ),
@@ -453,7 +453,7 @@ class _ToolButton extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: const BoxDecoration(color: AppColors.whiteGlass, shape: BoxShape.circle),
-            child: Icon(icon, color: onTap == null ? AppColors.slate400 : AppColors.white),
+            child: Icon(icon, color: onTap == null ? AppColors.subtle : AppColors.white),
           ),
           const SizedBox(height: 4),
           Text(label, style: AppTypography.labelSm.copyWith(color: AppColors.white)),
@@ -476,7 +476,7 @@ class _SampleButton extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: TextButton.icon(
         key: const ValueKey('scan-sample'),
-        style: TextButton.styleFrom(foregroundColor: AppColors.gold),
+        style: TextButton.styleFrom(foregroundColor: AppColors.warning),
         icon: const Icon(Symbols.science, size: 18),
         label: const Text('Gunakan QR contoh (simulasi)'),
         onPressed: () async {
@@ -488,13 +488,13 @@ class _SampleButton extends ConsumerWidget {
                 for (final s in samples)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Symbols.qr_code_2, color: AppColors.deepTeal),
+                    leading: const Icon(Symbols.qr_code_2, color: AppColors.primary),
                     title: Text(s.label),
                     onTap: () => Navigator.pop(context, s.payload),
                   ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Symbols.broken_image, color: AppColors.danger),
+                  leading: const Icon(Symbols.broken_image, color: AppColors.dangerInk),
                   title: const Text('QR rusak (CRC salah)'),
                   onTap: () => Navigator.pop(
                     context,

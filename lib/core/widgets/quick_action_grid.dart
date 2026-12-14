@@ -7,8 +7,8 @@ class QuickActionItem {
     required this.label,
     required this.onTap,
     this.sublabel,
-    this.background = AppColors.lightTeal,
-    this.foreground = AppColors.deepTeal,
+    this.background = AppColors.primarySoftStrong,
+    this.foreground = AppColors.primary,
     this.badge,
     this.comingSoon = false,
   });
@@ -73,10 +73,10 @@ class _QuickActionTile extends StatelessWidget {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: item.comingSoon ? AppColors.slate100 : item.background,
+                    color: item.comingSoon ? AppColors.hairline : item.background,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(item.icon, color: item.comingSoon ? AppColors.slate400 : item.foreground),
+                  child: Icon(item.icon, color: item.comingSoon ? AppColors.subtle : item.foreground),
                 ),
                 if (tag != null)
                   Positioned(
@@ -84,7 +84,7 @@ class _QuickActionTile extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                       decoration: BoxDecoration(
-                        color: item.comingSoon ? AppColors.amber : AppColors.deepTeal,
+                        color: item.comingSoon ? AppColors.warning : AppColors.primary,
                         borderRadius: AppRadius.brFull,
                       ),
                       child: Text(
@@ -108,7 +108,7 @@ class _QuickActionTile extends StatelessWidget {
                 item.sublabel!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypography.labelSm.copyWith(color: AppColors.slate400, fontWeight: FontWeight.w400),
+                style: AppTypography.labelSm.copyWith(color: AppColors.subtle, fontWeight: FontWeight.w400),
                 textAlign: TextAlign.center,
               ),
           ],

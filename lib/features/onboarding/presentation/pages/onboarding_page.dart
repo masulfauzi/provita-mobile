@@ -78,12 +78,12 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             AppSpacing.gapMd,
             const ProvitaLogo(size: 64),
             AppSpacing.gapSm,
-            const Text('Bank Provita', style: AppTypography.headlineLg),
+            const Text('Bank Provita', style: AppTypography.headlineMd),
             const Text('Bank Mini SMK Negeri 2 Semarang', style: AppTypography.bodySm),
             AppSpacing.gapXs,
             Text(
               'Mandiri • Cerdas • Terpercaya',
-              style: AppTypography.labelSm.copyWith(color: AppColors.deepTeal),
+              style: AppTypography.labelSm.copyWith(color: AppColors.primary),
             ),
             AppSpacing.gapMd,
             Expanded(
@@ -131,11 +131,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     child: Text.rich(
                       TextSpan(
                         text: 'Sudah Punya Akun? ',
-                        style: AppTypography.labelMd.copyWith(color: AppColors.slate600),
+                        style: AppTypography.labelMd.copyWith(color: AppColors.muted),
                         children: [
                           TextSpan(
                             text: 'Masuk',
-                            style: AppTypography.labelMd.copyWith(color: AppColors.deepTeal),
+                            style: AppTypography.labelMd.copyWith(color: AppColors.primary),
                           ),
                         ],
                       ),
@@ -144,12 +144,12 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Symbols.shield, size: 14, color: AppColors.slate400),
+                      const Icon(Symbols.shield, size: 14, color: AppColors.subtle),
                       AppSpacing.gapXs,
                       Text(
                         'Terdaftar & diawasi oleh Manajemen SMKN 2 Semarang',
                         style: AppTypography.labelSm.copyWith(
-                          color: AppColors.slate400,
+                          color: AppColors.subtle,
                           fontWeight: FontWeight.w400,
                         ),
                       ),

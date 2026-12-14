@@ -12,12 +12,12 @@ class StatusBadge extends StatelessWidget {
   final IconData? icon;
 
   (Color, Color) get _colors => switch (tone) {
-    BadgeTone.success => (AppColors.emeraldTint, AppColors.darkEmerald),
-    BadgeTone.warning => (AppColors.amberTint, AppColors.tertiary),
-    BadgeTone.danger => (AppColors.dangerTint, AppColors.error),
-    BadgeTone.info => (AppColors.indigoTint, AppColors.indigo),
-    BadgeTone.neutral => (AppColors.slate100, AppColors.slate600),
-    BadgeTone.brand => (AppColors.lightTeal, AppColors.deepTeal),
+    BadgeTone.success => (AppColors.successSoft, AppColors.successInk),
+    BadgeTone.warning => (AppColors.warningSoft, AppColors.warningInk),
+    BadgeTone.danger => (AppColors.dangerSoft, AppColors.dangerInk),
+    BadgeTone.info => (AppColors.infoSoft, AppColors.infoInk),
+    BadgeTone.neutral => (AppColors.hairline, AppColors.muted),
+    BadgeTone.brand => (AppColors.primarySoftStrong, AppColors.primary),
   };
 
   @override

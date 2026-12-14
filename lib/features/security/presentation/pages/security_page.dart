@@ -82,13 +82,13 @@ class SecurityPage extends ConsumerWidget {
                       value: score / 100,
                       strokeWidth: 7,
                       backgroundColor: AppColors.whiteGlass,
-                      color: AppColors.secondaryFixedDim,
+                      color: AppColors.success,
                     ),
                     Center(
                       child: Text(
                         '$score%',
                         key: const ValueKey('security-score'),
-                        style: AppTypography.titleSm.copyWith(color: AppColors.white),
+                        style: AppTypography.titleMd.copyWith(color: AppColors.white),
                       ),
                     ),
                   ],
@@ -101,11 +101,11 @@ class SecurityPage extends ConsumerWidget {
                   children: [
                     Text(
                       'Status Perlindungan',
-                      style: AppTypography.labelSm.copyWith(color: AppColors.lightTeal),
+                      style: AppTypography.labelSm.copyWith(color: AppColors.primarySoftStrong),
                     ),
                     Text(
                       'Tingkat Keamanan: $level',
-                      style: AppTypography.titleSm.copyWith(color: AppColors.white),
+                      style: AppTypography.titleMd.copyWith(color: AppColors.white),
                     ),
                     Text(
                       biometric
@@ -197,8 +197,8 @@ class SecurityPage extends ConsumerWidget {
                 child: LinearProgressIndicator(
                   value: pemakaian,
                   minHeight: 8,
-                  backgroundColor: AppColors.slate100,
-                  color: pemakaian > 0.8 ? AppColors.danger : AppColors.emerald,
+                  backgroundColor: AppColors.hairline,
+                  color: pemakaian > 0.8 ? AppColors.dangerInk : AppColors.success,
                 ),
               ),
               AppSpacing.gapSm,
@@ -215,7 +215,7 @@ class SecurityPage extends ConsumerWidget {
                   const Expanded(child: Text('Sisa kuota harian', style: AppTypography.bodySm)),
                   Text(
                     rupiah(o.sisaKuota),
-                    style: AppTypography.labelMd.copyWith(color: AppColors.darkEmerald),
+                    style: AppTypography.labelMd.copyWith(color: AppColors.successInk),
                   ),
                 ],
               ),
@@ -265,13 +265,13 @@ class SecurityPage extends ConsumerWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Symbols.info, size: 14, color: AppColors.slate400),
+                  const Icon(Symbols.info, size: 14, color: AppColors.subtle),
                   AppSpacing.gapXs,
                   Expanded(
                     child: Text(
                       '*Limit di atas Rp 500.000 memerlukan verifikasi digital wali kelas atau orang tua siswa.',
                       style: AppTypography.labelSm.copyWith(
-                        color: AppColors.slate400,
+                        color: AppColors.subtle,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -298,8 +298,8 @@ class SecurityPage extends ConsumerWidget {
                     icon: d.jenis == JenisPerangkat.phone ? Symbols.smartphone : Symbols.tablet_android,
                     size: 40,
                     iconSize: 20,
-                    background: d.perangkatIni ? AppColors.lightTeal : AppColors.slate100,
-                    foreground: d.perangkatIni ? AppColors.deepTeal : AppColors.slate600,
+                    background: d.perangkatIni ? AppColors.primarySoftStrong : AppColors.hairline,
+                    foreground: d.perangkatIni ? AppColors.primary : AppColors.muted,
                   ),
                   title: Row(
                     children: [
@@ -326,7 +326,7 @@ class SecurityPage extends ConsumerWidget {
                       ? null
                       : IconButton(
                           tooltip: 'Keluarkan Perangkat',
-                          icon: const Icon(Symbols.logout, color: AppColors.danger),
+                          icon: const Icon(Symbols.logout, color: AppColors.dangerInk),
                           onPressed: () => _report(context, ctrl.revokeDevice(d.id), '${d.nama} dikeluarkan'),
                         ),
                 ),
@@ -336,8 +336,8 @@ class SecurityPage extends ConsumerWidget {
                   padding: const EdgeInsets.all(AppSpacing.md),
                   child: OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.danger,
-                      side: const BorderSide(color: AppColors.dangerTint),
+                      foregroundColor: AppColors.dangerInk,
+                      side: const BorderSide(color: AppColors.dangerSoft),
                       minimumSize: const Size.fromHeight(44),
                     ),
                     onPressed: () =>
@@ -351,11 +351,11 @@ class SecurityPage extends ConsumerWidget {
         ),
         AppSpacing.section,
         const ProvitaCard(
-          color: AppColors.surfaceContainerLow,
+          color: AppColors.canvas,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Symbols.timer, color: AppColors.deepTeal),
+              Icon(Symbols.timer, color: AppColors.primary),
               AppSpacing.gapGutter,
               Expanded(
                 child: Column(
@@ -387,10 +387,10 @@ class _LimitOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: selected ? AppColors.lightTeal : AppColors.slate50,
+    color: selected ? AppColors.primarySoftStrong : AppColors.canvas,
     shape: RoundedRectangleBorder(
       borderRadius: AppRadius.brMd,
-      side: BorderSide(color: selected ? AppColors.deepTeal : AppColors.slate200, width: selected ? 1.5 : 1),
+      side: BorderSide(color: selected ? AppColors.primary : AppColors.outline, width: selected ? 1.5 : 1),
     ),
     child: InkWell(
       borderRadius: AppRadius.brMd,
@@ -402,7 +402,7 @@ class _LimitOption extends StatelessWidget {
             Text(
               '${rupiahRingkas(option.nominal)}${option.butuhIzin ? '*' : ''}',
               style: AppTypography.labelMd.copyWith(
-                color: selected ? AppColors.deepTeal : AppColors.slate900,
+                color: selected ? AppColors.primary : AppColors.ink,
               ),
             ),
             Text(option.label, style: AppTypography.labelSm),

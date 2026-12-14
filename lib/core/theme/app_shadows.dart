@@ -1,23 +1,32 @@
+import 'package:bank_provita/core/theme/app_colors.dart';
 import 'package:flutter/painting.dart';
 
-/// Bayangan bertint (DESIGN.md › Elevation & Depth).
+/// Bayangan halus berbasis `ink` (design.md §4.3).
+/// Jangan memakai `elevation` Material pada kartu.
 abstract final class AppShadows {
-  /// Level 1 — kartu & item daftar.
-  static const level1 = [
-    BoxShadow(color: Color(0x0D0F172A), offset: Offset(0, 4), blurRadius: 16, spreadRadius: -2),
-    BoxShadow(color: Color(0x080F172A), offset: Offset(0, 2), blurRadius: 6, spreadRadius: -1),
+  /// Kartu standar.
+  static const card = [
+    BoxShadow(color: Color(0x0A0F172A), offset: Offset(0, 1), blurRadius: 3),
+    BoxShadow(color: Color(0x080F172A), offset: Offset(0, 4), blurRadius: 12),
   ];
 
-  /// Level 2 — tombol QRIS melayang & FAB, bayangan teal.
-  static const level2 = [
-    BoxShadow(color: Color(0x590F766E), offset: Offset(0, 8), blurRadius: 20, spreadRadius: -4),
+  /// Kartu ditekan, kartu saldo, tombol QRIS melayang.
+  static const raised = [
+    BoxShadow(color: Color(0x0F0F172A), offset: Offset(0, 4), blurRadius: 6, spreadRadius: -1),
+    BoxShadow(color: Color(0x0D0F172A), offset: Offset(0, 10), blurRadius: 20, spreadRadius: -3),
   ];
 
-  /// Level 3 — bottom sheet.
-  static const level3 = [
-    BoxShadow(color: Color(0x1F0F172A), offset: Offset(0, -8), blurRadius: 24, spreadRadius: -4),
+  /// Menu & popover.
+  static const pop = [
+    BoxShadow(color: Color(0x140F172A), offset: Offset(0, 10), blurRadius: 25, spreadRadius: -5),
+    BoxShadow(color: Color(0x0A0F172A), offset: Offset(0, 8), blurRadius: 10, spreadRadius: -6),
   ];
 
-  /// Garis tipis pendamping level 1: 1px rgba(15, 23, 42, 0.05).
-  static const hairlineBorder = Border.fromBorderSide(BorderSide(color: Color(0x0D0F172A)));
+  /// Dialog & bottom sheet.
+  static const modal = [
+    BoxShadow(color: Color(0x400F172A), offset: Offset(0, 25), blurRadius: 50, spreadRadius: -12),
+  ];
+
+  /// Garis kartu standar: 1 px `outline`.
+  static const cardBorder = Border.fromBorderSide(BorderSide(color: AppColors.outline));
 }

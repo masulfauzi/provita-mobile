@@ -73,10 +73,10 @@ class _Dot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = error
-        ? AppColors.danger
+        ? AppColors.dangerInk
         : filled
-        ? AppColors.deepTeal
-        : AppColors.slate200;
+        ? AppColors.primary
+        : AppColors.outline;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 1, end: filled ? 1 : 0.85),
       duration: const Duration(milliseconds: 260),

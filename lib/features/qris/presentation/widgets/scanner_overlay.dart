@@ -25,7 +25,7 @@ class _OverlayPainter extends CustomPainter {
 
     const len = 32.0;
     final paint = Paint()
-      ..color = AppColors.emerald
+      ..color = AppColors.success
       ..strokeWidth = 5
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;

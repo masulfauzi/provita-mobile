@@ -51,7 +51,7 @@ class ProfilePage extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(nasabah.nama, style: AppTypography.titleSm.copyWith(color: AppColors.white)),
+                            Text(nasabah.nama, style: AppTypography.titleMd.copyWith(color: AppColors.white)),
                             Text(
                               '${nasabah.peran.label} • ${nasabah.kelas ?? '-'}',
                               style: AppTypography.bodySm.copyWith(color: AppColors.whiteMuted),
@@ -59,7 +59,7 @@ class ProfilePage extends ConsumerWidget {
                             AppSpacing.gapXs,
                             Text(
                               '${nasabah.peran == Peran.siswa ? 'NIS' : 'NIP'} ${nasabah.nomorInduk} • ${nasabah.nomorNasabah}',
-                              style: AppTypography.labelSm.copyWith(color: AppColors.lightTeal),
+                              style: AppTypography.labelSm.copyWith(color: AppColors.primarySoftStrong),
                             ),
                           ],
                         ),
@@ -165,8 +165,8 @@ class ProfilePage extends ConsumerWidget {
                 child: OutlinedButton.icon(
                   key: const ValueKey('profile-logout'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.danger,
-                    side: const BorderSide(color: AppColors.dangerTint),
+                    foregroundColor: AppColors.dangerInk,
+                    side: const BorderSide(color: AppColors.dangerSoft),
                   ),
                   onPressed: () => _confirmLogout(context, ref),
                   icon: const Icon(Symbols.logout),
@@ -177,7 +177,7 @@ class ProfilePage extends ConsumerWidget {
               Center(
                 child: Text(
                   '${env.appName} v$version${env.useMock ? ' • data contoh' : ''}',
-                  style: AppTypography.labelSm.copyWith(color: AppColors.slate400),
+                  style: AppTypography.labelSm.copyWith(color: AppColors.subtle),
                 ),
               ),
             ],
@@ -245,7 +245,7 @@ class _MenuTile extends StatelessWidget {
     leading: TintedIcon(icon: icon, size: 40, iconSize: 20),
     title: Text(title, style: AppTypography.labelMd),
     subtitle: Text(subtitle),
-    trailing: const Icon(Symbols.chevron_right, color: AppColors.slate400),
+    trailing: const Icon(Symbols.chevron_right, color: AppColors.subtle),
     onTap: onTap,
   );
 }

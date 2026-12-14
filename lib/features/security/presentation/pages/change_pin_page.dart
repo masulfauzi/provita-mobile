@@ -39,11 +39,11 @@ class ChangePinPage extends ConsumerWidget {
                           icon: Symbols.check_circle,
                           size: 88,
                           iconSize: 48,
-                          background: AppColors.emeraldTint,
-                          foreground: AppColors.darkEmerald,
+                          background: AppColors.successSoft,
+                          foreground: AppColors.successInk,
                         ),
                         AppSpacing.gapLg,
-                        const Text('PIN Berhasil Diubah', style: AppTypography.headlineLg),
+                        const Text('PIN Berhasil Diubah', style: AppTypography.headlineMd),
                         AppSpacing.gapSm,
                         const Text(
                           'Gunakan PIN baru untuk masuk dan bertransaksi berikutnya.',
@@ -67,7 +67,7 @@ class ChangePinPage extends ConsumerWidget {
                       AppSpacing.gapLg,
                       Text('Langkah ${s.step.index + 1} dari 3', style: AppTypography.labelSm),
                       AppSpacing.gapXs,
-                      Text(_titles[s.step]!.$1, style: AppTypography.headlineMd),
+                      Text(_titles[s.step]!.$1, style: AppTypography.headlineSm),
                       Text(_titles[s.step]!.$2, style: AppTypography.bodySm, textAlign: TextAlign.center),
                       AppSpacing.gapLg,
                       if (s.loading)
@@ -83,23 +83,23 @@ class ChangePinPage extends ConsumerWidget {
                                 s.error!,
                                 key: const ValueKey('change-pin-error'),
                                 textAlign: TextAlign.center,
-                                style: AppTypography.labelSm.copyWith(color: AppColors.danger),
+                                style: AppTypography.labelSm.copyWith(color: AppColors.dangerInk),
                               ),
                       ),
                       Container(
                         padding: const EdgeInsets.all(AppSpacing.gutter),
                         decoration: const BoxDecoration(
-                          color: AppColors.amberTint,
+                          color: AppColors.warningSoft,
                           borderRadius: AppRadius.brMd,
                         ),
                         child: Row(
                           children: [
-                            const Icon(Symbols.lightbulb, size: 18, color: AppColors.tertiary),
+                            const Icon(Symbols.lightbulb, size: 18, color: AppColors.warningInk),
                             AppSpacing.gapSm,
                             Expanded(
                               child: Text(
                                 'Hindari kombinasi tanggal lahir (DDMMYY) atau angka berulang (111111).',
-                                style: AppTypography.bodySm.copyWith(color: AppColors.onTertiaryContainer),
+                                style: AppTypography.bodySm.copyWith(color: AppColors.warningInk),
                               ),
                             ),
                           ],

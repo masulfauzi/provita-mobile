@@ -30,7 +30,7 @@ class HomeHeader extends StatelessWidget {
                   width: 14,
                   height: 14,
                   decoration: BoxDecoration(
-                    color: AppColors.emerald,
+                    color: AppColors.success,
                     shape: BoxShape.circle,
                     border: Border.all(color: AppColors.white, width: 2),
                   ),
@@ -47,7 +47,7 @@ class HomeHeader extends StatelessWidget {
                   '$sapaan ${nasabah.nama} 👋',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTypography.titleSm.copyWith(fontSize: 17, fontWeight: FontWeight.w700),
+                  style: AppTypography.titleMd.copyWith(fontSize: 17, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 2),
                 Row(
@@ -72,7 +72,7 @@ class HomeHeader extends StatelessWidget {
                 tooltip: 'Notifikasi',
                 style: IconButton.styleFrom(backgroundColor: AppColors.white),
                 onPressed: onNotifications,
-                icon: const Icon(Symbols.notifications, color: AppColors.slate900),
+                icon: const Icon(Symbols.notifications, color: AppColors.ink),
               ),
               if (unread > 0)
                 Positioned(
@@ -82,7 +82,7 @@ class HomeHeader extends StatelessWidget {
                     constraints: const BoxConstraints(minWidth: 18),
                     padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
                     decoration: BoxDecoration(
-                      color: AppColors.danger,
+                      color: AppColors.dangerInk,
                       borderRadius: AppRadius.brFull,
                       border: Border.all(color: AppColors.white, width: 1.5),
                     ),

@@ -96,7 +96,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   },
                 ),
                 AppSpacing.gapLg,
-                const Text('Masukkan 6 Digit PIN Provita', style: AppTypography.titleSm),
+                const Text('Masukkan 6 Digit PIN Provita', style: AppTypography.titleMd),
                 const Text('Demi keamanan transaksi tabungan dan SPP Anda', style: AppTypography.bodySm),
                 AppSpacing.gapMd,
                 if (state.loading)
@@ -109,7 +109,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   key: const ValueKey('login-helper'),
                   textAlign: TextAlign.center,
                   style: AppTypography.labelSm.copyWith(
-                    color: state.error != null || state.isLocked ? AppColors.danger : AppColors.slate600,
+                    color: state.error != null || state.isLocked ? AppColors.dangerInk : AppColors.muted,
                   ),
                 ),
                 AppSpacing.gapMd,
@@ -143,12 +143,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Symbols.lock, size: 14, color: AppColors.slate400),
+                    const Icon(Symbols.lock, size: 14, color: AppColors.subtle),
                     AppSpacing.gapXs,
                     Flexible(
                       child: Text(
                         'Koneksi Terenkripsi 256-bit Bank Mini Sekolah',
-                        style: AppTypography.labelSm.copyWith(color: AppColors.slate400),
+                        style: AppTypography.labelSm.copyWith(color: AppColors.subtle),
                       ),
                     ),
                   ],
@@ -173,7 +173,7 @@ class _Header extends StatelessWidget {
         AppSpacing.gapSm,
         StatusBadge(label: 'SMK NEGERI 2 SEMARANG', tone: BadgeTone.brand, icon: Symbols.verified),
         AppSpacing.gapSm,
-        Text('Selamat Datang di Bank Provita', style: AppTypography.headlineMd, textAlign: TextAlign.center),
+        Text('Selamat Datang di Bank Provita', style: AppTypography.headlineSm, textAlign: TextAlign.center),
         Text(
           'Aplikasi perbankan resmi siswa & pendidik SMKN 2 Semarang',
           style: AppTypography.bodyMd,
@@ -193,7 +193,7 @@ class _RoleSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration: const BoxDecoration(color: AppColors.surfaceContainer, borderRadius: AppRadius.brMd),
+      decoration: const BoxDecoration(color: AppColors.hairline, borderRadius: AppRadius.brMd),
       child: Row(
         children: [
           for (final peran in Peran.values)
@@ -207,7 +207,7 @@ class _RoleSwitch extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: value == peran ? AppColors.white : AppColors.transparent,
                     borderRadius: AppRadius.brBase,
-                    boxShadow: value == peran ? AppShadows.level1 : null,
+                    boxShadow: value == peran ? AppShadows.card : null,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -215,13 +215,13 @@ class _RoleSwitch extends StatelessWidget {
                       Icon(
                         peran == Peran.siswa ? Symbols.school : Symbols.badge,
                         size: 18,
-                        color: value == peran ? AppColors.deepTeal : AppColors.slate600,
+                        color: value == peran ? AppColors.primary : AppColors.muted,
                       ),
                       AppSpacing.gapXs,
                       Text(
                         peran.label,
                         style: AppTypography.labelMd.copyWith(
-                          color: value == peran ? AppColors.deepTeal : AppColors.slate600,
+                          color: value == peran ? AppColors.primary : AppColors.muted,
                         ),
                       ),
                     ],
@@ -266,8 +266,8 @@ class _AccountCard extends StatelessWidget {
                   onTap: onSwitchAccount,
                   child: Row(
                     children: [
-                      Text('Ganti Akun', style: AppTypography.labelMd.copyWith(color: AppColors.deepTeal)),
-                      const Icon(Symbols.sync, size: 16, color: AppColors.deepTeal),
+                      Text('Ganti Akun', style: AppTypography.labelMd.copyWith(color: AppColors.primary)),
+                      const Icon(Symbols.sync, size: 16, color: AppColors.primary),
                     ],
                   ),
                 ),
@@ -281,7 +281,7 @@ class _AccountCard extends StatelessWidget {
               onChanged: onNomorChanged,
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(20)],
-              style: AppTypography.titleSm.copyWith(
+              style: AppTypography.titleMd.copyWith(
                 letterSpacing: 1,
                 fontFeatures: AppTypography.numericFeatures,
               ),
@@ -293,15 +293,15 @@ class _AccountCard extends StatelessWidget {
           else ...[
             Container(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 14),
-              decoration: const BoxDecoration(color: AppColors.slate100, borderRadius: AppRadius.brMd),
+              decoration: const BoxDecoration(color: AppColors.hairline, borderRadius: AppRadius.brMd),
               child: Row(
                 children: [
-                  const Icon(Symbols.person_pin, color: AppColors.slate400),
+                  const Icon(Symbols.person_pin, color: AppColors.subtle),
                   AppSpacing.gapGutter,
                   Expanded(
                     child: Text(
                       saved.nomorInduk,
-                      style: AppTypography.titleSm.copyWith(fontFeatures: AppTypography.numericFeatures),
+                      style: AppTypography.titleMd.copyWith(fontFeatures: AppTypography.numericFeatures),
                     ),
                   ),
                   const StatusBadge(label: 'Aktif'),
@@ -312,7 +312,7 @@ class _AccountCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(AppSpacing.gutter),
               decoration: const BoxDecoration(
-                color: AppColors.surfaceContainerLow,
+                color: AppColors.canvas,
                 borderRadius: AppRadius.brMd,
               ),
               child: Row(
@@ -323,7 +323,7 @@ class _AccountCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(saved.nama, style: AppTypography.titleSm),
+                        Text(saved.nama, style: AppTypography.titleMd),
                         Text(
                           '${saved.peran == Peran.siswa ? 'Kelas ' : ''}${saved.kelas ?? '-'} • SMKN 2 Semarang',
                           style: AppTypography.bodySm,
@@ -331,7 +331,7 @@ class _AccountCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Icon(Symbols.check_circle, color: AppColors.emerald, fill: 1),
+                  const Icon(Symbols.check_circle, color: AppColors.success, fill: 1),
                 ],
               ),
             ),

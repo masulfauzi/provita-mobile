@@ -98,7 +98,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
       children: [
         Text(
           title.toUpperCase(),
-          style: AppTypography.labelSm.copyWith(color: AppColors.deepTeal, letterSpacing: 1),
+          style: AppTypography.labelSm.copyWith(color: AppColors.primary, letterSpacing: 1),
         ),
         AppSpacing.gapSm,
         child,
@@ -136,18 +136,18 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                     runSpacing: AppSpacing.sm,
                     children: [
                       for (final c in [
-                        AppColors.deepTeal,
-                        AppColors.darkTeal,
-                        AppColors.lightTeal,
-                        AppColors.emerald,
-                        AppColors.gold,
-                        AppColors.amber,
-                        AppColors.danger,
-                        AppColors.slate900,
-                        AppColors.slate600,
-                        AppColors.slate400,
-                        AppColors.slate100,
-                        AppColors.slate50,
+                        AppColors.primary,
+                        AppColors.primaryHover,
+                        AppColors.primarySoftStrong,
+                        AppColors.success,
+                        AppColors.warning,
+                        AppColors.warning,
+                        AppColors.dangerInk,
+                        AppColors.ink,
+                        AppColors.muted,
+                        AppColors.subtle,
+                        AppColors.hairline,
+                        AppColors.canvas,
                       ])
                         Container(
                           width: 44,
@@ -155,7 +155,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                           decoration: BoxDecoration(
                             color: c,
                             borderRadius: AppRadius.brMd,
-                            border: AppShadows.hairlineBorder,
+                            border: AppShadows.cardBorder,
                           ),
                         ),
                     ],
@@ -166,10 +166,10 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                   const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Rp 1.485.000', style: AppTypography.displayBalance),
-                      Text('Headline Large', style: AppTypography.headlineLg),
-                      Text('Headline Medium', style: AppTypography.headlineMd),
-                      Text('Title Small', style: AppTypography.titleSm),
+                      Text('Rp 1.485.000', style: AppTypography.balance),
+                      Text('Headline Large', style: AppTypography.headlineMd),
+                      Text('Headline Medium', style: AppTypography.headlineSm),
+                      Text('Title Small', style: AppTypography.titleMd),
                       Text('Body Medium – teks isi', style: AppTypography.bodyMd),
                       Text('Body Small – metadata', style: AppTypography.bodySm),
                       Text('Label Medium', style: AppTypography.labelMd),

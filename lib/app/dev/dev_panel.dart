@@ -44,7 +44,7 @@ class _DevPanelOverlayState extends ConsumerState<DevPanelOverlay> {
             }),
             child: Material(
               key: const ValueKey('dev-panel-button'),
-              color: scenario == MockScenario.normal ? AppColors.slate900 : AppColors.amber,
+              color: scenario == MockScenario.normal ? AppColors.ink : AppColors.warning,
               shape: const CircleBorder(),
               elevation: 6,
               child: InkWell(
@@ -96,7 +96,7 @@ class _DevPanelSheet extends ConsumerWidget {
           ],
         ),
         AppSpacing.gapMd,
-        const Text('Skenario Mock', style: AppTypography.titleSm),
+        const Text('Skenario Mock', style: AppTypography.titleMd),
         if (!env.useMock)
           const Text('Skenario hanya berlaku saat DATA_SOURCE=mock.', style: AppTypography.bodySm),
         RadioGroup<MockScenario>(

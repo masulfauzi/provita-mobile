@@ -42,10 +42,10 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Notifikasi', style: AppTypography.headlineLg),
+                          const Text('Notifikasi', style: AppTypography.headlineMd),
                           Text(
                             unread == 0 ? 'Semua sudah dibaca' : '$unread Belum Dibaca',
-                            style: AppTypography.bodySm.copyWith(color: AppColors.deepTeal),
+                            style: AppTypography.bodySm.copyWith(color: AppColors.primary),
                           ),
                         ],
                       ),
@@ -73,15 +73,15 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                   padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
                   child: Container(
                     padding: const EdgeInsets.fromLTRB(AppSpacing.gutter, AppSpacing.xs, 0, AppSpacing.xs),
-                    decoration: const BoxDecoration(color: AppColors.amberTint, borderRadius: AppRadius.brMd),
+                    decoration: const BoxDecoration(color: AppColors.warningSoft, borderRadius: AppRadius.brMd),
                     child: Row(
                       children: [
-                        const Icon(Symbols.lightbulb, size: 18, color: AppColors.tertiary),
+                        const Icon(Symbols.lightbulb, size: 18, color: AppColors.warningInk),
                         AppSpacing.gapSm,
                         Expanded(
                           child: Text(
                             'Geser kartu ke kiri untuk hapus, ke kanan untuk tandai dibaca, atau ketuk dot hijau.',
-                            style: AppTypography.bodySm.copyWith(color: AppColors.onTertiaryContainer),
+                            style: AppTypography.bodySm.copyWith(color: AppColors.warningInk),
                           ),
                         ),
                         IconButton(
@@ -98,7 +98,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: const BoxDecoration(
-                    color: AppColors.surfaceContainer,
+                    color: AppColors.hairline,
                     borderRadius: AppRadius.brMd,
                   ),
                   child: TabBar(
@@ -148,7 +148,7 @@ class _TabLabel extends StatelessWidget {
           AppSpacing.gapXs,
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-            decoration: const BoxDecoration(color: AppColors.deepTeal, borderRadius: AppRadius.brFull),
+            decoration: const BoxDecoration(color: AppColors.primary, borderRadius: AppRadius.brFull),
             child: Text('$count', style: AppTypography.labelSm.copyWith(color: AppColors.white)),
           ),
         ],
@@ -214,10 +214,10 @@ class _HelpCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const ProvitaCard(
-    color: AppColors.slate100,
+    color: AppColors.hairline,
     child: Row(
       children: [
-        Icon(Symbols.help, color: AppColors.deepTeal),
+        Icon(Symbols.help, color: AppColors.primary),
         AppSpacing.gapGutter,
         Expanded(
           child: Column(

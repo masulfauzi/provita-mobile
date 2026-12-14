@@ -9,7 +9,7 @@ class ShimmerLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Shimmer.fromColors(baseColor: AppColors.slate100, highlightColor: AppColors.white, child: child);
+    return Shimmer.fromColors(baseColor: AppColors.hairline, highlightColor: AppColors.white, child: child);
   }
 }
 
@@ -24,7 +24,7 @@ class ShimmerBox extends StatelessWidget {
     return Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(color: AppColors.slate100, borderRadius: radius),
+      decoration: BoxDecoration(color: AppColors.hairline, borderRadius: radius),
     );
   }
 }

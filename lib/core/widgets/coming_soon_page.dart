@@ -24,11 +24,11 @@ class ComingSoonPage extends StatelessWidget {
                 icon: Symbols.construction,
                 size: 96,
                 iconSize: 48,
-                background: AppColors.amberTint,
-                foreground: AppColors.amber,
+                background: AppColors.warningSoft,
+                foreground: AppColors.warning,
               ),
               AppSpacing.gapLg,
-              const Text('Segera Hadir', style: AppTypography.headlineLg),
+              const Text('Segera Hadir', style: AppTypography.headlineMd),
               AppSpacing.gapSm,
               Text(
                 'Layanan $title sedang disiapkan oleh tim Bank Mini SMKN 2 Semarang. '

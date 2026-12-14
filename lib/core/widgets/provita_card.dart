@@ -24,8 +24,8 @@ class ProvitaCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         borderRadius: borderRadius,
-        boxShadow: AppShadows.level1,
-        border: AppShadows.hairlineBorder,
+        boxShadow: AppShadows.card,
+        border: AppShadows.cardBorder,
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -43,8 +43,8 @@ class ProvitaCard extends StatelessWidget {
 class TintedIcon extends StatelessWidget {
   const new({
     required this.icon,
-    this.background = AppColors.lightTeal,
-    this.foreground = AppColors.deepTeal,
+    this.background = AppColors.primarySoftStrong,
+    this.foreground = AppColors.primary,
     this.size = 48,
     this.iconSize = 24,
     this.shape = BoxShape.circle,
@@ -85,12 +85,12 @@ class InitialAvatar extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: const BoxDecoration(color: AppColors.secondaryContainer, shape: BoxShape.circle),
+      decoration: const BoxDecoration(color: AppColors.successSoft, shape: BoxShape.circle),
       alignment: Alignment.center,
       child: Text(
         initials,
-        style: AppTypography.titleSm.copyWith(
-          color: AppColors.onSecondaryContainer,
+        style: AppTypography.titleMd.copyWith(
+          color: AppColors.successInk,
           fontSize: size * 0.36,
           fontWeight: FontWeight.w700,
         ),

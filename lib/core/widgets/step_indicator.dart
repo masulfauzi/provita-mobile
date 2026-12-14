@@ -26,9 +26,9 @@ class StepIndicator extends StatelessWidget {
               width: 28,
               height: 28,
               decoration: BoxDecoration(
-                color: done || active ? AppColors.deepTeal : AppColors.slate100,
+                color: done || active ? AppColors.primary : AppColors.hairline,
                 shape: BoxShape.circle,
-                border: active ? Border.all(color: AppColors.lightTeal, width: 3) : null,
+                border: active ? Border.all(color: AppColors.primarySoftStrong, width: 3) : null,
               ),
               alignment: Alignment.center,
               child: done
@@ -36,7 +36,7 @@ class StepIndicator extends StatelessWidget {
                   : Text(
                       '${i + 1}',
                       style: AppTypography.labelMd.copyWith(
-                        color: active ? AppColors.white : AppColors.slate400,
+                        color: active ? AppColors.white : AppColors.subtle,
                       ),
                     ),
             ),
@@ -44,7 +44,7 @@ class StepIndicator extends StatelessWidget {
             Text(
               steps[i],
               style: AppTypography.labelSm.copyWith(
-                color: done || active ? AppColors.deepTeal : AppColors.slate400,
+                color: done || active ? AppColors.primary : AppColors.subtle,
               ),
             ),
           ],
@@ -56,7 +56,7 @@ class StepIndicator extends StatelessWidget {
             child: Container(
               height: 2,
               margin: const EdgeInsets.only(bottom: 18, left: 4, right: 4),
-              color: i < current ? AppColors.deepTeal : AppColors.slate200,
+              color: i < current ? AppColors.primary : AppColors.outline,
             ),
           ),
         );

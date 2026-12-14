@@ -48,7 +48,7 @@ class ProvitaBottomSheet extends StatelessWidget {
               child: Container(
                 width: 36,
                 height: 4,
-                decoration: const BoxDecoration(color: AppColors.slate300, borderRadius: AppRadius.brFull),
+                decoration: const BoxDecoration(color: AppColors.outlineStrong, borderRadius: AppRadius.brFull),
               ),
             ),
             if (title != null)
@@ -56,12 +56,12 @@ class ProvitaBottomSheet extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.xs, 0),
                 child: Row(
                   children: [
-                    Expanded(child: Text(title!, style: AppTypography.headlineMd)),
+                    Expanded(child: Text(title!, style: AppTypography.headlineSm)),
                     if (showClose)
                       IconButton(
                         tooltip: 'Tutup',
                         onPressed: () => Navigator.of(context).maybePop(),
-                        icon: const Icon(Symbols.close, color: AppColors.slate600),
+                        icon: const Icon(Symbols.close, color: AppColors.muted),
                       ),
                   ],
                 ),

@@ -36,8 +36,8 @@ class BrandHeader extends StatelessWidget {
                   children: [
                     Text(
                       'Bank Provita',
-                      style: AppTypography.titleSm.copyWith(
-                        color: AppColors.deepTeal,
+                      style: AppTypography.titleMd.copyWith(
+                        color: AppColors.primary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -45,12 +45,12 @@ class BrandHeader extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                       decoration: const BoxDecoration(
-                        color: AppColors.emeraldTint,
+                        color: AppColors.successSoft,
                         borderRadius: AppRadius.brFull,
                       ),
                       child: Text(
                         'Digital',
-                        style: AppTypography.labelSm.copyWith(color: AppColors.darkEmerald),
+                        style: AppTypography.labelSm.copyWith(color: AppColors.successInk),
                       ),
                     ),
                   ],

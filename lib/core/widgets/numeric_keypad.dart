@@ -51,7 +51,7 @@ class NumericKeypad extends StatelessWidget {
           if (showLetters)
             Text(
               _letters[d] ?? (d == '0' ? '+' : ' '),
-              style: AppTypography.labelSm.copyWith(color: AppColors.slate400, fontSize: 9, height: 1),
+              style: AppTypography.labelSm.copyWith(color: AppColors.subtle, fontSize: 9, height: 1),
             ),
         ],
       ),
@@ -68,7 +68,7 @@ class NumericKeypad extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Symbols.fingerprint, color: AppColors.deepTeal),
+            const Icon(Symbols.fingerprint, color: AppColors.primary),
             Text('Biometrik', style: AppTypography.labelSm.copyWith(fontSize: 9)),
           ],
         ),
@@ -100,7 +100,7 @@ class NumericKeypad extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Symbols.backspace, color: AppColors.slate600),
+                const Icon(Symbols.backspace, color: AppColors.muted),
                 if (showLetters) Text('Hapus', style: AppTypography.labelSm.copyWith(fontSize: 9)),
               ],
             ),
@@ -149,8 +149,8 @@ class _KeyCell extends StatelessWidget {
         borderRadius: AppRadius.brMd,
         child: InkWell(
           borderRadius: AppRadius.brMd,
-          highlightColor: AppColors.slate100,
-          splashColor: AppColors.slate100,
+          highlightColor: AppColors.hairline,
+          splashColor: AppColors.hairline,
           onTap: enabled
               ? () {
                   HapticFeedback.lightImpact();

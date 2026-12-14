@@ -18,7 +18,7 @@ class CashflowSummary extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Symbols.analytics, size: 18, color: AppColors.deepTeal),
+              const Icon(Symbols.analytics, size: 18, color: AppColors.primary),
               AppSpacing.gapXs,
               const Expanded(child: Text('Ringkasan Arus Kas', style: AppTypography.labelMd)),
               StatusBadge(label: periode, tone: BadgeTone.info),
@@ -32,8 +32,8 @@ class CashflowSummary extends StatelessWidget {
                   label: 'Pemasukan',
                   value: ringkasan == null ? '…' : rupiahSigned(ringkasan!.pemasukan, incoming: true),
                   icon: Symbols.arrow_downward,
-                  background: AppColors.emeraldTint,
-                  foreground: AppColors.darkEmerald,
+                  background: AppColors.successSoft,
+                  foreground: AppColors.successInk,
                 ),
               ),
               AppSpacing.gapSm,
@@ -42,8 +42,8 @@ class CashflowSummary extends StatelessWidget {
                   label: 'Pengeluaran',
                   value: ringkasan == null ? '…' : rupiahSigned(ringkasan!.pengeluaran, incoming: false),
                   icon: Symbols.arrow_upward,
-                  background: AppColors.dangerTint,
-                  foreground: AppColors.danger,
+                  background: AppColors.dangerSoft,
+                  foreground: AppColors.dangerInk,
                 ),
               ),
             ],
@@ -72,7 +72,7 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(AppSpacing.gutter),
-    decoration: const BoxDecoration(color: AppColors.surfaceContainerLow, borderRadius: AppRadius.brMd),
+    decoration: const BoxDecoration(color: AppColors.canvas, borderRadius: AppRadius.brMd),
     child: Row(
       children: [
         TintedIcon(icon: icon, background: background, foreground: foreground, size: 32, iconSize: 18),

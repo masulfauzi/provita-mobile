@@ -23,7 +23,7 @@ class MerchantCard extends StatelessWidget {
               Row(
                 children: [
                   Flexible(
-                    child: Text(merchant.nama, style: AppTypography.titleSm, overflow: TextOverflow.ellipsis),
+                    child: Text(merchant.nama, style: AppTypography.titleMd, overflow: TextOverflow.ellipsis),
                   ),
                   if (merchant.resmi) ...[
                     AppSpacing.gapXs,
@@ -35,11 +35,11 @@ class MerchantCard extends StatelessWidget {
               const SizedBox(height: 2),
               Row(
                 children: [
-                  const Icon(Symbols.qr_code_2, size: 14, color: AppColors.slate400),
+                  const Icon(Symbols.qr_code_2, size: 14, color: AppColors.subtle),
                   const SizedBox(width: 2),
                   Text(
                     'NMID: ${merchant.nmid}',
-                    style: AppTypography.labelSm.copyWith(color: AppColors.slate400),
+                    style: AppTypography.labelSm.copyWith(color: AppColors.subtle),
                   ),
                   AppSpacing.gapSm,
                   StatusBadge(

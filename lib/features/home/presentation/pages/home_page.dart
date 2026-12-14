@@ -172,16 +172,15 @@ class HomePage extends ConsumerWidget {
         label: 'Scan QRIS',
         sublabel: '& Toko',
         badge: 'Kantin',
-        background: AppColors.secondaryContainer,
-        foreground: AppColors.darkEmerald,
+        background: AppColors.successSoft,
+        foreground: AppColors.successInk,
         onTap: () => context.push(AppRoutes.scan),
       ),
       QuickActionItem(
         icon: Symbols.qr_code_2,
         label: 'QR Saya',
         sublabel: 'Terima Saldo',
-        background: AppColors.indigoTint,
-        foreground: AppColors.indigo,
+        background: AppColors.infoSoft,
         onTap: () => context.push(AppRoutes.qrReceive),
       ),
       QuickActionItem(
@@ -195,8 +194,7 @@ class HomePage extends ConsumerWidget {
         icon: Symbols.receipt_long,
         label: 'Mutasi',
         sublabel: 'Riwayat Buku',
-        background: AppColors.indigoTint,
-        foreground: AppColors.indigo,
+        background: AppColors.infoSoft,
         onTap: () => context.go(AppRoutes.transactions),
       ),
       QuickActionItem(
@@ -218,8 +216,8 @@ class HomePage extends ConsumerWidget {
         icon: Symbols.shield_lock,
         label: 'Keamanan',
         sublabel: 'PIN & Limit',
-        background: AppColors.amberTint,
-        foreground: AppColors.tertiary,
+        background: AppColors.warningSoft,
+        foreground: AppColors.warningInk,
         onTap: () => context.push(AppRoutes.security),
       ),
       if (flags.loans != FeatureState.disabled)
@@ -267,10 +265,10 @@ class _InfoRow extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
     child: Row(
       children: [
-        Icon(icon, size: 20, color: AppColors.deepTeal),
+        Icon(icon, size: 20, color: AppColors.primary),
         AppSpacing.gapSm,
         Expanded(
-          child: Text(text, style: AppTypography.bodyMd.copyWith(color: AppColors.slate900)),
+          child: Text(text, style: AppTypography.bodyMd.copyWith(color: AppColors.ink)),
         ),
       ],
     ),

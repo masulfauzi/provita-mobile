@@ -27,8 +27,8 @@ class SectionHeader extends StatelessWidget {
           child: Text(
             uppercase ? title.toUpperCase() : title,
             style: uppercase
-                ? AppTypography.labelMd.copyWith(color: AppColors.slate600, letterSpacing: 0.8)
-                : AppTypography.titleSm,
+                ? AppTypography.labelMd.copyWith(color: AppColors.muted, letterSpacing: 0.8)
+                : AppTypography.titleMd,
           ),
         ),
         ?trailing,
@@ -41,8 +41,8 @@ class SectionHeader extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(actionLabel, style: AppTypography.labelMd.copyWith(color: AppColors.deepTeal)),
-                  const Icon(Symbols.chevron_right, size: 18, color: AppColors.deepTeal),
+                  Text(actionLabel, style: AppTypography.labelMd.copyWith(color: AppColors.primary)),
+                  const Icon(Symbols.chevron_right, size: 18, color: AppColors.primary),
                 ],
               ),
             ),

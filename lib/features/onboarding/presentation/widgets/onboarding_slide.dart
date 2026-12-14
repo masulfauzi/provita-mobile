@@ -29,7 +29,7 @@ class OnboardingSlide extends StatelessWidget {
         decoration: const BoxDecoration(
           color: AppColors.white,
           borderRadius: AppRadius.brXl,
-          boxShadow: AppShadows.level1,
+          boxShadow: AppShadows.card,
         ),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
@@ -64,10 +64,10 @@ class OnboardingSlide extends StatelessWidget {
                               width: 32,
                               height: 32,
                               decoration: const BoxDecoration(
-                                color: AppColors.secondaryFixedDim,
+                                color: AppColors.success,
                                 shape: BoxShape.circle,
                               ),
-                              child: Icon(data.accentIcon, size: 18, color: AppColors.darkTeal),
+                              child: Icon(data.accentIcon, size: 18, color: AppColors.primaryHover),
                             ),
                           ),
                         ],
@@ -86,7 +86,7 @@ class OnboardingSlide extends StatelessWidget {
                 ),
               ),
               AppSpacing.gapLg,
-              Text(data.title, style: AppTypography.headlineLg, textAlign: TextAlign.center),
+              Text(data.title, style: AppTypography.headlineMd, textAlign: TextAlign.center),
               AppSpacing.gapSm,
               Text(
                 data.description,
