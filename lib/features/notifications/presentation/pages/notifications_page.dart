@@ -73,7 +73,10 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                   padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
                   child: Container(
                     padding: const EdgeInsets.fromLTRB(AppSpacing.gutter, AppSpacing.xs, 0, AppSpacing.xs),
-                    decoration: const BoxDecoration(color: AppColors.warningSoft, borderRadius: AppRadius.brMd),
+                    decoration: const BoxDecoration(
+                      color: AppColors.warningSoft,
+                      borderRadius: AppRadius.brMd,
+                    ),
                     child: Row(
                       children: [
                         const Icon(Symbols.lightbulb, size: 18, color: AppColors.warningInk),
@@ -97,10 +100,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                 padding: const EdgeInsets.all(AppSpacing.md),
                 child: Container(
                   padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(
-                    color: AppColors.hairline,
-                    borderRadius: AppRadius.brMd,
-                  ),
+                  decoration: const BoxDecoration(color: AppColors.hairline, borderRadius: AppRadius.brMd),
                   child: TabBar(
                     tabs: [
                       _TabLabel(label: 'Transaksi', count: unreadOf(KategoriNotifikasi.transaksi)),

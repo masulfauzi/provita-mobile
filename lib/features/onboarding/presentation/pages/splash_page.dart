@@ -40,34 +40,36 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     return Scaffold(
       backgroundColor: AppColors.primary,
       body: DecoratedBox(
-        decoration: const BoxDecoration(gradient: AppColors.saldoGradient),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const ProvitaLogo(size: 96),
-              AppSpacing.gapLg,
-              Text(
-                'Bank Provita',
-                style: AppTypography.headlineMd.copyWith(color: AppColors.white, fontSize: 30),
+        decoration: const BoxDecoration(gradient: AppColors.brandGradient),
+        child: Stack(
+          children: [
+            const SaldoGlow(size: 360, right: -120, top: -120),
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const ProvitaLogo(size: 96, onDark: true),
+                  AppSpacing.gapLg,
+                  Text('Bank Provita', style: AppTypography.display.copyWith(color: AppColors.white)),
+                  AppSpacing.gapXs,
+                  Text(
+                    'BANK MINI SMKN 2 SEMARANG',
+                    style: AppTypography.labelSm.copyWith(color: AppColors.onPrimaryContainer),
+                  ),
+                  AppSpacing.gapMd,
+                  Text(
+                    'Mandiri • Cerdas • Terpercaya',
+                    style: AppTypography.bodyMd.copyWith(color: AppColors.whiteMuted),
+                  ),
+                  AppSpacing.gapXl,
+                  const SizedBox.square(
+                    dimension: 24,
+                    child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.white),
+                  ),
+                ],
               ),
-              AppSpacing.gapXs,
-              Text(
-                'Bank Mini SMK Negeri 2 Semarang',
-                style: AppTypography.bodyMd.copyWith(color: AppColors.whiteMuted),
-              ),
-              AppSpacing.gapMd,
-              Text(
-                'Mandiri • Cerdas • Terpercaya',
-                style: AppTypography.labelMd.copyWith(color: AppColors.primarySoftStrong),
-              ),
-              AppSpacing.gapXl,
-              const SizedBox.square(
-                dimension: 24,
-                child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.white),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

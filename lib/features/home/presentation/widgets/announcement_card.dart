@@ -40,7 +40,7 @@ class AnnouncementCard extends StatelessWidget {
                     Container(
                       width: 6,
                       height: 6,
-                      decoration: const BoxDecoration(color: AppColors.warning, shape: BoxShape.circle),
+                      decoration: const BoxDecoration(color: AppColors.aksen, shape: BoxShape.circle),
                     ),
                   ],
                 ),

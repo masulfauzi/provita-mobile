@@ -77,83 +77,84 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
     return SecureScreen(
       child: Scaffold(
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.lg),
-            child: Column(
-              children: [
-                const _Header(),
-                AppSpacing.gapLg,
-                _RoleSwitch(value: state.peran, onChanged: controller.setPeran),
-                AppSpacing.gapMd,
-                _AccountCard(
-                  state: state,
-                  nomorController: _nomorController,
-                  onNomorChanged: controller.setNomor,
-                  onSwitchAccount: () {
-                    _nomorController.clear();
-                    controller.switchAccount();
-                  },
-                ),
-                AppSpacing.gapLg,
-                const Text('Masukkan 6 Digit PIN Provita', style: AppTypography.titleMd),
-                const Text('Demi keamanan transaksi tabungan dan SPP Anda', style: AppTypography.bodySm),
-                AppSpacing.gapMd,
-                if (state.loading)
-                  const SizedBox(height: 14, child: Center(child: LinearProgressIndicator(minHeight: 3)))
-                else
-                  PinDots(filled: state.pin.length, error: state.error != null, errorTick: state.errorTick),
-                AppSpacing.gapSm,
-                Text(
-                  helper,
-                  key: const ValueKey('login-helper'),
-                  textAlign: TextAlign.center,
-                  style: AppTypography.labelSm.copyWith(
-                    color: state.error != null || state.isLocked ? AppColors.dangerInk : AppColors.muted,
-                  ),
-                ),
-                AppSpacing.gapMd,
-                NumericKeypad(
-                  enabled: !state.loading && !state.isLocked,
-                  onDigit: controller.addDigit,
-                  onBackspace: controller.backspace,
-                  onBiometric: state.biometricReady ? controller.loginWithBiometric : null,
-                ),
-                if (state.biometricReady) ...[
+        body: DecoratedBox(
+          decoration: const BoxDecoration(gradient: AppColors.loginBackground),
+          child: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.lg),
+              child: Column(
+                children: [
+                  const _Header(),
+                  AppSpacing.gapLg,
+                  _RoleSwitch(value: state.peran, onChanged: controller.setPeran),
                   AppSpacing.gapMd,
-                  PrimaryButton(
-                    label: 'Masuk dengan Sidik Jari / Face ID',
-                    icon: Symbols.fingerprint,
-                    onPressed: controller.loginWithBiometric,
+                  _AccountCard(
+                    state: state,
+                    nomorController: _nomorController,
+                    onNomorChanged: controller.setNomor,
+                    onSwitchAccount: () {
+                      _nomorController.clear();
+                      controller.switchAccount();
+                    },
                   ),
-                ],
-                AppSpacing.gapMd,
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    TextButton(onPressed: () => showForgotPinSheet(context), child: const Text('Lupa PIN?')),
-                    const Text('•', style: AppTypography.bodySm),
-                    TextButton(
-                      onPressed: () => showActivationHelpSheet(context),
-                      child: const Text('Bantuan Aktivasi Akun'),
+                  AppSpacing.gapLg,
+                  const Text('Masukkan 6 Digit PIN Provita', style: AppTypography.titleMd),
+                  const Text('Demi keamanan transaksi tabungan dan SPP Anda', style: AppTypography.bodySm),
+                  AppSpacing.gapMd,
+                  if (state.loading)
+                    const SizedBox(height: 14, child: Center(child: LinearProgressIndicator(minHeight: 3)))
+                  else
+                    PinDots(filled: state.pin.length, error: state.error != null, errorTick: state.errorTick),
+                  AppSpacing.gapSm,
+                  Text(
+                    helper,
+                    key: const ValueKey('login-helper'),
+                    textAlign: TextAlign.center,
+                    style: AppTypography.labelSm.copyWith(
+                      color: state.error != null || state.isLocked ? AppColors.dangerInk : AppColors.muted,
+                    ),
+                  ),
+                  AppSpacing.gapMd,
+                  NumericKeypad(
+                    enabled: !state.loading && !state.isLocked,
+                    onDigit: controller.addDigit,
+                    onBackspace: controller.backspace,
+                    onBiometric: state.biometricReady ? controller.loginWithBiometric : null,
+                  ),
+                  if (state.biometricReady) ...[
+                    AppSpacing.gapMd,
+                    PrimaryButton(
+                      label: 'Masuk dengan Sidik Jari / Face ID',
+                      icon: Symbols.fingerprint,
+                      onPressed: controller.loginWithBiometric,
                     ),
                   ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Symbols.lock, size: 14, color: AppColors.subtle),
-                    AppSpacing.gapXs,
-                    Flexible(
-                      child: Text(
-                        'Koneksi Terenkripsi 256-bit Bank Mini Sekolah',
-                        style: AppTypography.labelSm.copyWith(color: AppColors.subtle),
+                  AppSpacing.gapMd,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      TextButton(
+                        onPressed: () => showForgotPinSheet(context),
+                        child: const Text('Lupa PIN?'),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      const Text('•', style: AppTypography.bodySm),
+                      TextButton(
+                        onPressed: () => showActivationHelpSheet(context),
+                        child: const Text('Bantuan Aktivasi Akun'),
+                      ),
+                    ],
+                  ),
+                  AppSpacing.gapSm,
+                  const SecurityTip(
+                    message:
+                        'Jangan berikan PIN kepada siapa pun, termasuk petugas Bank Provita. '
+                        'Petugas tidak pernah meminta PIN Anda.',
+                  ),
+                  AppSpacing.gapMd,
+                  const EncryptedBadge(),
+                ],
+              ),
             ),
           ),
         ),
@@ -170,10 +171,10 @@ class _Header extends StatelessWidget {
     return const Column(
       children: [
         ProvitaLogo(size: 64),
-        AppSpacing.gapSm,
-        StatusBadge(label: 'SMK NEGERI 2 SEMARANG', tone: BadgeTone.brand, icon: Symbols.verified),
-        AppSpacing.gapSm,
-        Text('Selamat Datang di Bank Provita', style: AppTypography.headlineSm, textAlign: TextAlign.center),
+        AppSpacing.gapGutter,
+        StatusBadge(label: 'BANK MINI SMKN 2 SEMARANG', tone: BadgeTone.brand, icon: Symbols.verified),
+        AppSpacing.gapGutter,
+        Text('Masuk ke akun Anda', style: AppTypography.headlineMd, textAlign: TextAlign.center),
         Text(
           'Aplikasi perbankan resmi siswa & pendidik SMKN 2 Semarang',
           style: AppTypography.bodyMd,
@@ -205,7 +206,7 @@ class _RoleSwitch extends StatelessWidget {
                   duration: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
-                    color: value == peran ? AppColors.white : AppColors.transparent,
+                    color: value == peran ? AppColors.card : AppColors.transparent,
                     borderRadius: AppRadius.brBase,
                     boxShadow: value == peran ? AppShadows.card : null,
                   ),
@@ -258,9 +259,7 @@ class _AccountCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(label.toUpperCase(), style: AppTypography.labelSm.copyWith(letterSpacing: 0.6)),
-              ),
+              Expanded(child: Text(label, style: AppTypography.labelMd)),
               if (saved != null)
                 InkWell(
                   onTap: onSwitchAccount,
@@ -273,7 +272,7 @@ class _AccountCard extends StatelessWidget {
                 ),
             ],
           ),
-          AppSpacing.gapSm,
+          const SizedBox(height: 6),
           if (saved == null)
             TextField(
               key: const ValueKey('login-nomor'),
@@ -281,10 +280,7 @@ class _AccountCard extends StatelessWidget {
               onChanged: onNomorChanged,
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(20)],
-              style: AppTypography.titleMd.copyWith(
-                letterSpacing: 1,
-                fontFeatures: AppTypography.numericFeatures,
-              ),
+              style: AppTypography.bodyLg.tnum.copyWith(letterSpacing: 1),
               decoration: const InputDecoration(
                 hintText: 'Contoh: 0075849201',
                 prefixIcon: Icon(Symbols.person_pin),
@@ -293,17 +289,16 @@ class _AccountCard extends StatelessWidget {
           else ...[
             Container(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 14),
-              decoration: const BoxDecoration(color: AppColors.hairline, borderRadius: AppRadius.brMd),
+              decoration: BoxDecoration(
+                color: AppColors.canvas,
+                borderRadius: AppRadius.brMd,
+                border: Border.all(color: AppColors.outline),
+              ),
               child: Row(
                 children: [
-                  const Icon(Symbols.person_pin, color: AppColors.subtle),
+                  const Icon(Symbols.person_pin, color: AppColors.muted),
                   AppSpacing.gapGutter,
-                  Expanded(
-                    child: Text(
-                      saved.nomorInduk,
-                      style: AppTypography.titleMd.copyWith(fontFeatures: AppTypography.numericFeatures),
-                    ),
-                  ),
+                  Expanded(child: Text(saved.nomorInduk, style: AppTypography.titleMd.tnum)),
                   const StatusBadge(label: 'Aktif'),
                 ],
               ),
@@ -311,10 +306,7 @@ class _AccountCard extends StatelessWidget {
             AppSpacing.gapSm,
             Container(
               padding: const EdgeInsets.all(AppSpacing.gutter),
-              decoration: const BoxDecoration(
-                color: AppColors.canvas,
-                borderRadius: AppRadius.brMd,
-              ),
+              decoration: const BoxDecoration(color: AppColors.canvas, borderRadius: AppRadius.brMd),
               child: Row(
                 children: [
                   InitialAvatar(initials: inisial(saved.nama)),
@@ -331,7 +323,7 @@ class _AccountCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Icon(Symbols.check_circle, color: AppColors.success, fill: 1),
+                  const Icon(Symbols.check_circle, color: AppColors.successInk, fill: 1),
                 ],
               ),
             ),

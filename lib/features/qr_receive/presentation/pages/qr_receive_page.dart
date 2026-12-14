@@ -262,7 +262,10 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                       horizontal: AppSpacing.gutter,
                       vertical: AppSpacing.sm,
                     ),
-                    decoration: const BoxDecoration(color: AppColors.primarySoftStrong, borderRadius: AppRadius.brMd),
+                    decoration: const BoxDecoration(
+                      color: AppColors.primarySoftStrong,
+                      borderRadius: AppRadius.brMd,
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [

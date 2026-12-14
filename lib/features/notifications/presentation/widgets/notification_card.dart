@@ -27,7 +27,7 @@ class NotificationCard extends StatelessWidget {
     JenisNotifikasi.spp => (Symbols.school, AppColors.infoSoft, AppColors.infoInk),
     JenisNotifikasi.pengumuman => (Symbols.campaign, AppColors.warningSoft, AppColors.warningInk),
     JenisNotifikasi.keamanan => (Symbols.verified_user, AppColors.dangerSoft, AppColors.dangerInk),
-    JenisNotifikasi.promo => (Symbols.redeem, AppColors.warningSoft, AppColors.warning),
+    JenisNotifikasi.promo => (Symbols.redeem, AppColors.warningSoft, AppColors.warningInk),
   };
 
   @override
@@ -76,10 +76,7 @@ class NotificationCard extends StatelessWidget {
                           style: AppTypography.labelSm.copyWith(color: fg, letterSpacing: 0.4),
                         ),
                       ),
-                      Text(
-                        waktuLalu(n.waktu),
-                        style: AppTypography.labelSm.copyWith(color: AppColors.subtle),
-                      ),
+                      Text(waktuLalu(n.waktu), style: AppTypography.labelSm.copyWith(color: AppColors.muted)),
                       if (!n.dibaca) ...[
                         AppSpacing.gapSm,
                         GestureDetector(
@@ -87,7 +84,7 @@ class NotificationCard extends StatelessWidget {
                           child: Container(
                             width: 10,
                             height: 10,
-                            decoration: const BoxDecoration(color: AppColors.success, shape: BoxShape.circle),
+                            decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
                           ),
                         ),
                       ],

@@ -115,10 +115,7 @@ class ReceiptSheet extends StatelessWidget {
                   'Catatan / Keterangan:',
                   style: AppTypography.labelSm.copyWith(color: AppColors.warningInk),
                 ),
-                Text(
-                  t.catatan ?? t.keterangan,
-                  style: AppTypography.bodyMd.copyWith(color: AppColors.ink),
-                ),
+                Text(t.catatan ?? t.keterangan, style: AppTypography.bodyMd.copyWith(color: AppColors.ink)),
               ],
             ),
           ),

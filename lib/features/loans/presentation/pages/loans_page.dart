@@ -70,7 +70,7 @@ class _Content extends ConsumerWidget {
                 children: [
                   StatusBadge(label: 'Guru & Staf', tone: BadgeTone.warning, icon: Symbols.lock),
                   Spacer(),
-                  Icon(Symbols.auto_awesome, color: AppColors.warning),
+                  Icon(Symbols.auto_awesome, color: AppColors.primary),
                 ],
               ),
               AppSpacing.gapMd,

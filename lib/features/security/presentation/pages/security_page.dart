@@ -271,7 +271,7 @@ class SecurityPage extends ConsumerWidget {
                     child: Text(
                       '*Limit di atas Rp 500.000 memerlukan verifikasi digital wali kelas atau orang tua siswa.',
                       style: AppTypography.labelSm.copyWith(
-                        color: AppColors.subtle,
+                        color: AppColors.muted,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -401,9 +401,7 @@ class _LimitOption extends StatelessWidget {
           children: [
             Text(
               '${rupiahRingkas(option.nominal)}${option.butuhIzin ? '*' : ''}',
-              style: AppTypography.labelMd.copyWith(
-                color: selected ? AppColors.primary : AppColors.ink,
-              ),
+              style: AppTypography.labelMd.copyWith(color: selected ? AppColors.primary : AppColors.ink),
             ),
             Text(option.label, style: AppTypography.labelSm),
           ],

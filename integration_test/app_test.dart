@@ -84,7 +84,7 @@ void main() {
     }
 
     // Login.
-    expect(find.text('Selamat Datang di Bank Provita'), findsOneWidget);
+    expect(find.text('Masuk ke akun Anda'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('login-nomor')), '0075849201');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();

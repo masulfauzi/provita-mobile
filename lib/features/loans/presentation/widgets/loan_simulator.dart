@@ -150,7 +150,10 @@ class _LoanSimulatorState extends State<LoanSimulator> {
                       ),
                     ),
                     AppSpacing.gapSm,
-                    Text('x $_tenor bln', style: AppTypography.labelMd.copyWith(color: AppColors.primarySoftStrong)),
+                    Text(
+                      'x $_tenor bln',
+                      style: AppTypography.labelMd.copyWith(color: AppColors.primarySoftStrong),
+                    ),
                   ],
                 ),
                 AppSpacing.gapXs,

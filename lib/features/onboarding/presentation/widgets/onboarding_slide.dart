@@ -38,8 +38,9 @@ class OnboardingSlide extends StatelessWidget {
               Expanded(
                 child: Container(
                   width: double.infinity,
+                  clipBehavior: Clip.antiAlias,
                   decoration: const BoxDecoration(
-                    gradient: AppColors.saldoGradient,
+                    gradient: AppColors.brandGradient,
                     borderRadius: AppRadius.brLg,
                   ),
                   child: Column(
@@ -63,11 +64,8 @@ class OnboardingSlide extends StatelessWidget {
                             child: Container(
                               width: 32,
                               height: 32,
-                              decoration: const BoxDecoration(
-                                color: AppColors.success,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(data.accentIcon, size: 18, color: AppColors.primaryHover),
+                              decoration: const BoxDecoration(color: AppColors.aksen, shape: BoxShape.circle),
+                              child: Icon(data.accentIcon, size: 18, color: AppColors.primaryContainer),
                             ),
                           ),
                         ],

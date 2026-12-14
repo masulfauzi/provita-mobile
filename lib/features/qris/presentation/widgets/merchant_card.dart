@@ -39,7 +39,7 @@ class MerchantCard extends StatelessWidget {
                   const SizedBox(width: 2),
                   Text(
                     'NMID: ${merchant.nmid}',
-                    style: AppTypography.labelSm.copyWith(color: AppColors.subtle),
+                    style: AppTypography.labelSm.copyWith(color: AppColors.muted),
                   ),
                   AppSpacing.gapSm,
                   StatusBadge(

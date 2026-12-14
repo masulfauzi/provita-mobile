@@ -85,7 +85,7 @@ class AmountStep extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
-            Text('Rp ', style: AppTypography.headlineSm.copyWith(color: AppColors.subtle)),
+            Text('Rp ', style: AppTypography.headlineSm.copyWith(color: AppColors.muted)),
             Text(
               angka(state.amount),
               key: const ValueKey('qris-amount'),
@@ -286,7 +286,10 @@ class PinStep extends StatelessWidget {
         SizedBox(
           height: 18,
           child: wrongPin
-              ? Text('PIN salah. Coba lagi.', style: AppTypography.labelSm.copyWith(color: AppColors.dangerInk))
+              ? Text(
+                  'PIN salah. Coba lagi.',
+                  style: AppTypography.labelSm.copyWith(color: AppColors.dangerInk),
+                )
               : null,
         ),
         AppSpacing.gapMd,

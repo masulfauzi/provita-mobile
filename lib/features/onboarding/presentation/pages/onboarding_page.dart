@@ -149,7 +149,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                       Text(
                         'Terdaftar & diawasi oleh Manajemen SMKN 2 Semarang',
                         style: AppTypography.labelSm.copyWith(
-                          color: AppColors.subtle,
+                          color: AppColors.muted,
                           fontWeight: FontWeight.w400,
                         ),
                       ),

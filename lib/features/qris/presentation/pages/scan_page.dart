@@ -227,9 +227,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
                               Text(
                                 'Standar Nasional Bank Indonesia',
                                 style: AppTypography.labelSm.copyWith(
-                                  color: _view == _ScanView.camera
-                                      ? AppColors.whiteMuted
-                                      : AppColors.muted,
+                                  color: _view == _ScanView.camera ? AppColors.whiteMuted : AppColors.muted,
                                 ),
                               ),
                             ],
@@ -476,7 +474,7 @@ class _SampleButton extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: TextButton.icon(
         key: const ValueKey('scan-sample'),
-        style: TextButton.styleFrom(foregroundColor: AppColors.warning),
+        style: TextButton.styleFrom(foregroundColor: AppColors.warningInk),
         icon: const Icon(Symbols.science, size: 18),
         label: const Text('Gunakan QR contoh (simulasi)'),
         onPressed: () async {

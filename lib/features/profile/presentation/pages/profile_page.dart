@@ -90,14 +90,17 @@ class ProfilePage extends ConsumerWidget {
                           if (i > 0) const Divider(indent: AppSpacing.md, endIndent: AppSpacing.md),
                           ListTile(
                             leading: TintedIcon(
-                              icon: r.bisaBayar ? Symbols.account_balance_wallet : Symbols.lock,
+                              icon: ProductStyle.of(r.jenis).icon,
+                              background: ProductStyle.of(r.jenis).iconBackground,
+                              foreground: ProductStyle.of(r.jenis).iconColor,
+                              shape: BoxShape.rectangle,
                               size: 40,
                               iconSize: 20,
                             ),
-                            title: Text(r.nama, style: AppTypography.labelMd),
-                            subtitle: Text('${r.jenis.label} • ${samarkanNomor(r.nomor)}'),
+                            title: Text(r.nama, style: AppTypography.titleMd),
+                            subtitle: Text('${r.jenis.label} • ${samarkanRekening(r.nomor)}'),
                             trailing: Text(
-                              hidden ? 'Rp ••••' : rupiah(r.saldo),
+                              hidden ? rupiahTersembunyi : rupiah(r.saldo),
                               style: AppTypography.amount.copyWith(fontSize: 14),
                             ),
                             onTap: () => context.go('${AppRoutes.transactions}?rekening=${r.id}'),
@@ -162,22 +165,18 @@ class ProfilePage extends ConsumerWidget {
               AppSpacing.section,
               Padding(
                 padding: AppSpacing.screen,
-                child: OutlinedButton.icon(
+                child: DangerButton(
                   key: const ValueKey('profile-logout'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.dangerInk,
-                    side: const BorderSide(color: AppColors.dangerSoft),
-                  ),
                   onPressed: () => _confirmLogout(context, ref),
-                  icon: const Icon(Symbols.logout),
-                  label: const Text('Keluar'),
+                  icon: Symbols.logout,
+                  label: 'Keluar',
                 ),
               ),
               AppSpacing.gapMd,
               Center(
                 child: Text(
                   '${env.appName} v$version${env.useMock ? ' • data contoh' : ''}',
-                  style: AppTypography.labelSm.copyWith(color: AppColors.subtle),
+                  style: AppTypography.labelSm.copyWith(color: AppColors.muted),
                 ),
               ),
             ],

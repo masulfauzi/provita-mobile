@@ -44,7 +44,7 @@ class _DevPanelOverlayState extends ConsumerState<DevPanelOverlay> {
             }),
             child: Material(
               key: const ValueKey('dev-panel-button'),
-              color: scenario == MockScenario.normal ? AppColors.ink : AppColors.warning,
+              color: scenario == MockScenario.normal ? AppColors.ink : AppColors.warningInk,
               shape: const CircleBorder(),
               elevation: 6,
               child: InkWell(

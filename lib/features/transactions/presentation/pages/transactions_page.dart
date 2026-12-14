@@ -288,7 +288,14 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           for (final r in list)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const TintedIcon(icon: Symbols.account_balance_wallet, size: 40, iconSize: 20),
+              leading: TintedIcon(
+                icon: ProductStyle.of(r.jenis).icon,
+                background: ProductStyle.of(r.jenis).iconBackground,
+                foreground: ProductStyle.of(r.jenis).iconColor,
+                shape: BoxShape.rectangle,
+                size: 40,
+                iconSize: 20,
+              ),
               title: Text(r.nama),
               subtitle: Text('${r.jenis.label} • ${samarkanNomor(r.nomor)}'),
               trailing: r.id == active?.id
