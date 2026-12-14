@@ -3,11 +3,33 @@ import 'package:intl/intl.dart';
 final _rupiah = NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
 final _angka = NumberFormat.decimalPattern('id_ID');
 
-/// `rupiah(1250000)` → `Rp 1.250.000`. Uang selalu `int` rupiah.
-String rupiah(int amount) => _rupiah.format(amount);
+/// Tanda minus tipografis (U+2212), bukan tanda hubung.
+const minus = '\u2212';
 
-/// Rupiah dengan tanda: `+Rp 50.000` / `-Rp 15.000`.
-String rupiahSigned(int amount, {required bool incoming}) => '${incoming ? '+' : '-'}${rupiah(amount.abs())}';
+/// Saldo yang disembunyikan.
+const rupiahTersembunyi = 'Rp ••••••';
+
+/// `rupiah(1250000)` → `Rp 1.250.000`; negatif → `−Rp 50.000`.
+/// Uang selalu `int` rupiah, tidak pernah `double`.
+String rupiah(int amount) => amount < 0 ? '$minus${_rupiah.format(-amount)}' : _rupiah.format(amount);
+
+/// Rupiah dengan tanda arah: `+Rp 50.000` / `−Rp 15.000` (U+2212).
+String rupiahSigned(int amount, {required bool incoming}) =>
+    '${incoming ? '+' : minus}${rupiah(amount.abs())}';
+
+/// Nominal desimal dari API (`"2563097.00"`) → `int` rupiah tanpa `double`.
+/// Sen dibulatkan setengah ke atas. Melempar [FormatException] bila tidak valid.
+int parseNominal(Object? value) {
+  if (value is int) return value;
+  final s = '$value'.trim();
+  final m = RegExp(r'^(-?)(\d+)(?:\.(\d+))?$').firstMatch(s);
+  if (m == null) throw FormatException('Nominal tidak valid', s);
+  final negatif = m[1] == '-';
+  var bulat = int.parse(m[2]!);
+  final desimal = m[3] ?? '';
+  if (desimal.isNotEmpty && int.parse(desimal[0]) >= 5) bulat += 1;
+  return negatif ? -bulat : bulat;
+}
 
 /// Angka tanpa simbol: `15000` → `15.000`.
 String angka(int value) => _angka.format(value);
@@ -32,6 +54,9 @@ String tanggalRelatif(DateTime date, {DateTime? now}) {
 
 /// "12 Okt 2024".
 String tanggal(DateTime date) => DateFormat('d MMM y', 'id_ID').format(date);
+
+/// "Senin, 16 November 2026".
+String tanggalPanjang(DateTime date) => DateFormat('EEEE, d MMMM y', 'id_ID').format(date);
 
 /// "Okt 2024".
 String bulanTahun(DateTime date) => DateFormat('MMM y', 'id_ID').format(date);
@@ -60,6 +85,20 @@ String waktuLalu(DateTime date, {DateTime? now}) {
   if (rel == 'Kemarin') return 'Kemarin, ${jam(date)}';
   if (diff.inDays < 7) return '${diff.inDays} hari lalu';
   return tanggal(date);
+}
+
+/// "1101025041" → "110 102 5041" (3-3-sisa).
+String formatRekening(String nomor) {
+  final s = nomor.replaceAll(RegExp(r'\s'), '');
+  final m = RegExp(r'^(\d{3})(\d{3})(\d+)$').firstMatch(s);
+  return m == null ? s : '${m[1]} ${m[2]} ${m[3]}';
+}
+
+/// "1101025041" → "•••041".
+String samarkanRekening(String nomor, [int tampil = 3]) {
+  if (nomor.isEmpty) return '';
+  final n = tampil.clamp(0, nomor.length);
+  return '•••${nomor.substring(nomor.length - n)}';
 }
 
 /// "0075849201" → "0075••••01".

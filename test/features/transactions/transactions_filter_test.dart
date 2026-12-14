@@ -27,7 +27,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('filter-masuk')));
     await tester.pumpAndSettle();
     expect(find.text('Bima Arya'), findsWidgets);
-    expect(find.text('-Rp 15.000'), findsNothing);
+    expect(find.text('\u2212Rp 15.000'), findsNothing);
   });
 
   testWidgets('filter kategori Transfer hanya menampilkan transfer', (tester) async {

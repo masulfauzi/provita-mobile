@@ -11,7 +11,21 @@ void main() {
 
     test('rupiahSigned memberi tanda + / -', () {
       expect(rupiahSigned(50000, incoming: true), '+Rp 50.000');
-      expect(rupiahSigned(15000, incoming: false), '-Rp 15.000');
+      expect(rupiahSigned(15000, incoming: false), '\u2212Rp 15.000');
+    });
+
+    test('nominal negatif memakai minus U+2212, bukan tanda hubung', () {
+      expect(rupiah(-50000), '−Rp 50.000');
+      expect(rupiah(-50000).contains('-'), isFalse);
+    });
+
+    test('parseNominal membaca string desimal API tanpa double', () {
+      expect(parseNominal('2563097.00'), 2563097);
+      expect(parseNominal('1250000'), 1250000);
+      expect(parseNominal('-15000.00'), -15000);
+      expect(parseNominal('100.50'), 101);
+      expect(parseNominal(7500), 7500);
+      expect(() => parseNominal('abc'), throwsFormatException);
     });
 
     test('rupiahRingkas', () {
@@ -45,5 +59,17 @@ void main() {
     expect(samarkanNomor('0075849201'), '0075••••01');
     expect(inisial('Ahmad Faiz Pratama'), 'AF');
     expect(inisial('Budi'), 'B');
+  });
+
+  group('rekening', () {
+    test('formatRekening 3-3-sisa', () {
+      expect(formatRekening('1100325041'), '110 032 5041');
+      expect(formatRekening('12'), '12');
+    });
+
+    test('samarkanRekening menampilkan 3 digit terakhir', () {
+      expect(samarkanRekening('25039'), '•••039');
+      expect(samarkanRekening(''), '');
+    });
   });
 }
