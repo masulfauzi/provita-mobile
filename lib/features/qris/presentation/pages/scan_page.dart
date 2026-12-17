@@ -10,13 +10,13 @@ import 'package:bank_provita/features/qris/presentation/widgets/scanner_overlay.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:permission_handler/permission_handler.dart';
 
-enum _ScanView { camera, invalid, permission }
+enum _ScanView { camera, invalid }
 
+/// Simulasi pemindai QRIS, tanpa kamera dan galeri: plugin-nya membawa izin kamera
+/// dan foto ke rilis toko, padahal fitur ini mati di sana (lihat docs/rilis.md).
+/// QR dipilih lewat QR contoh atau kode bayar.
 class ScanPage extends ConsumerStatefulWidget {
   const ScanPage({super.key});
 
@@ -25,27 +25,19 @@ class ScanPage extends ConsumerStatefulWidget {
 }
 
 class _ScanPageState extends ConsumerState<ScanPage> {
-  final _controller = MobileScannerController(formats: const [BarcodeFormat.qrCode]);
   _ScanView _view = _ScanView.camera;
   String _invalidReason = '';
   bool _busy = false;
 
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
   Future<void> _handle(String raw) async {
     if (_busy) return;
     setState(() => _busy = true);
-    await _controller.stop();
     final outcome = await evaluateQr(ref.read(qrisRepositoryProvider), raw);
     if (!mounted) return;
     switch (outcome) {
       case ScanValid():
         await context.push(AppRoutes.qrisPay, extra: outcome);
-        if (mounted) await _resume();
+        if (mounted) _resume();
       case ScanInvalid(:final reason):
         setState(() {
           _view = _ScanView.invalid;
@@ -54,36 +46,14 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         });
       case ScanFailed(:final failure):
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(failure.message)));
-        await _resume();
+        _resume();
     }
   }
 
-  Future<void> _resume() async {
-    setState(() {
-      _view = _ScanView.camera;
-      _busy = false;
-    });
-    try {
-      await _controller.start();
-    } on MobileScannerException {
-      // Ditangani errorBuilder.
-    }
-  }
-
-  Future<void> _pickFromGallery() async {
-    final file = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (file == null) return;
-    final capture = await _controller.analyzeImage(file.path);
-    final raw = capture?.barcodes.firstOrNull?.rawValue;
-    if (raw == null) {
-      setState(() {
-        _view = _ScanView.invalid;
-        _invalidReason = 'Tidak ada kode QR pada gambar';
-      });
-      return;
-    }
-    await _handle(raw);
-  }
+  void _resume() => setState(() {
+    _view = _ScanView.camera;
+    _busy = false;
+  });
 
   Future<void> _manualCode() async {
     final code = await showProvitaBottomSheet<String>(
@@ -126,28 +96,8 @@ class _ScanPageState extends ConsumerState<ScanPage> {
           return Stack(
             fit: StackFit.expand,
             children: [
-              if (_view == _ScanView.camera)
-                Positioned.fill(
-                  child: MobileScanner(
-                    controller: _controller,
-                    scanWindow: window,
-                    onDetect: (capture) {
-                      final raw = capture.barcodes.firstOrNull?.rawValue;
-                      if (raw != null) _handle(raw);
-                    },
-                    errorBuilder: (context, error) {
-                      if (error.errorCode == MobileScannerErrorCode.permissionDenied) {
-                        WidgetsBinding.instance.addPostFrameCallback((_) {
-                          if (mounted && _view != _ScanView.permission) {
-                            setState(() => _view = _ScanView.permission);
-                          }
-                        });
-                      }
-                      return _CameraUnavailable(message: error.errorDetails?.message);
-                    },
-                  ),
-                ),
               if (_view == _ScanView.camera) ...[
+                const Positioned.fill(child: ColoredBox(color: AppColors.ink)),
                 Positioned.fill(
                   child: IgnorePointer(child: ScannerOverlay(window: window)),
                 ),
@@ -158,11 +108,11 @@ class _ScanPageState extends ConsumerState<ScanPage> {
                   child: Column(
                     children: [
                       Text(
-                        'Posisikan kode di tengah bingkai',
+                        'Simulasi tanpa kamera',
                         style: AppTypography.titleMd.copyWith(color: AppColors.white),
                       ),
                       Text(
-                        'Arahkan kamera ke QRIS di Kantin Provita, Koperasi Siswa, atau pembayaran SPP sekolah.',
+                        'Gunakan Kode Bayar atau QR contoh di bawah.',
                         textAlign: TextAlign.center,
                         style: AppTypography.bodySm.copyWith(color: AppColors.whiteMuted),
                       ),
@@ -177,23 +127,11 @@ class _ScanPageState extends ConsumerState<ScanPage> {
                     child: SafeArea(
                       child: Padding(
                         padding: const EdgeInsets.only(top: 56),
-                        child: _view == _ScanView.invalid
-                            ? InvalidQrPanel(
-                                reason: _invalidReason,
-                                onRetry: _resume,
-                                onHelp: () => _showHelp(context),
-                              )
-                            : CameraPermissionPanel(
-                                onAllow: () async {
-                                  final status = await Permission.camera.request();
-                                  if (status.isGranted) {
-                                    await _resume();
-                                  } else if (status.isPermanentlyDenied) {
-                                    await openAppSettings();
-                                  }
-                                },
-                                onSettings: openAppSettings,
-                              ),
+                        child: InvalidQrPanel(
+                          reason: _invalidReason,
+                          onRetry: _resume,
+                          onHelp: () => _showHelp(context),
+                        ),
                       ),
                     ),
                   ),
@@ -261,23 +199,6 @@ class _ScanPageState extends ConsumerState<ScanPage> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-                              ValueListenableBuilder<MobileScannerState>(
-                                valueListenable: _controller,
-                                builder: (context, state, _) => _ToolButton(
-                                  icon: state.torchState == TorchState.on
-                                      ? Symbols.flashlight_on
-                                      : Symbols.flashlight_off,
-                                  label: 'Senter',
-                                  onTap: state.torchState == TorchState.unavailable
-                                      ? null
-                                      : _controller.toggleTorch,
-                                ),
-                              ),
-                              _ToolButton(
-                                icon: Symbols.photo_library,
-                                label: 'Galeri',
-                                onTap: _pickFromGallery,
-                              ),
                               _ToolButton(
                                 key: const ValueKey('scan-manual'),
                                 icon: Symbols.keyboard,
@@ -352,26 +273,6 @@ class _ScanPageState extends ConsumerState<ScanPage> {
         AppSpacing.gapMd,
         PrimaryButton(label: 'Tutup', onPressed: () => Navigator.pop(context)),
       ],
-    ),
-  );
-}
-
-class _CameraUnavailable extends StatelessWidget {
-  const _CameraUnavailable({this.message});
-  final String? message;
-
-  @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: AppColors.ink,
-    child: Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
-        child: Text(
-          'Kamera tidak tersedia${message == null ? '' : ' ($message)'}.\nGunakan Galeri, Kode Bayar, atau QR contoh.',
-          textAlign: TextAlign.center,
-          style: AppTypography.bodySm.copyWith(color: AppColors.whiteMuted),
-        ),
-      ),
     ),
   );
 }

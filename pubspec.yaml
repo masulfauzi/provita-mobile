@@ -31,12 +31,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   material_symbols_icons: ^4.2960.0
-  mobile_scanner: ^7.4.2
-  image_picker: ^1.2.4
   qr_flutter: ^4.1.0
-  permission_handler: ^13.0.2
   share_plus: ^13.3.1
-  gal: ^2.3.3
   path_provider: ^2.1.6
   url_launcher: ^6.3.3
   device_info_plus: ^13.3.0

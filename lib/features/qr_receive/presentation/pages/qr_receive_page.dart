@@ -314,14 +314,6 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
         Row(
           children: [
             Expanded(
-              child: SecondaryButton(
-                label: 'Simpan Gambar',
-                icon: Symbols.download,
-                onPressed: () => _run(() => saveQrToGallery(_qrKey), 'QR tersimpan di galeri'),
-              ),
-            ),
-            AppSpacing.gapSm,
-            Expanded(
               child: PrimaryButton(
                 label: 'Bagikan QR',
                 icon: Symbols.share,

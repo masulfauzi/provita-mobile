@@ -31,19 +31,15 @@
 		</array>
 		<key>FlutterDeepLinkingEnabled</key>
 		<true/>
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
 		<key>LSApplicationQueriesSchemes</key>
 		<array>
 			<string>https</string>
 			<string>tel</string>
 		</array>
-		<key>NSCameraUsageDescription</key>
-		<string>Bank Provita memerlukan kamera untuk memindai kode QRIS</string>
 		<key>NSFaceIDUsageDescription</key>
 		<string>Bank Provita memakai Face ID untuk membuka kunci aplikasi</string>
-		<key>NSPhotoLibraryAddUsageDescription</key>
-		<string>Bank Provita perlu izin untuk menyimpan gambar QR Saya ke galeri</string>
-		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Bank Provita perlu akses galeri untuk membaca gambar kode QRIS</string>
 		<key>CFBundleName</key>
 		<string>Bank Provita</string>
 		<key>CFBundlePackageType</key>

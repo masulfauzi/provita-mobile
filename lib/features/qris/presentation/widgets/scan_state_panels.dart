@@ -45,39 +45,6 @@ class InvalidQrPanel extends StatelessWidget {
   );
 }
 
-/// Panel "Akses Kamera Diperlukan".
-class CameraPermissionPanel extends StatelessWidget {
-  const CameraPermissionPanel({required this.onAllow, required this.onSettings, super.key});
-  final VoidCallback onAllow;
-  final VoidCallback onSettings;
-
-  @override
-  Widget build(BuildContext context) => _Panel(
-    icon: Symbols.no_photography,
-    iconBg: AppColors.warningSoft,
-    iconFg: AppColors.warningInk,
-    title: 'Akses Kamera Diperlukan',
-    message: 'Bank Provita memerlukan akses kamera perangkat untuk membaca kode pembayaran QRIS dengan aman dan cepat.',
-    detail: const Row(
-      children: [
-        Icon(Symbols.verified_user, size: 18, color: AppColors.success),
-        AppSpacing.gapSm,
-        Expanded(
-          child: Text(
-            'Privasi terlindungi: Kamera hanya aktif saat jendela pemindai QRIS terbuka.',
-            style: AppTypography.bodySm,
-          ),
-        ),
-      ],
-    ),
-    primaryLabel: 'Izinkan Kamera Sekarang',
-    primaryIcon: Symbols.videocam,
-    onPrimary: onAllow,
-    secondaryLabel: 'Buka Pengaturan HP',
-    onSecondary: onSettings,
-  );
-}
-
 class _Panel extends StatelessWidget {
   const _Panel({
     required this.icon,
