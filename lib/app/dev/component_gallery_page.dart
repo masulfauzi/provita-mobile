@@ -234,7 +234,11 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                   'MessageBanner',
                   const Column(
                     children: [
-                      MessageBanner(message: 'PIN salah', detail: 'Sisa 2 percobaan.', tone: BannerTone.error),
+                      MessageBanner(
+                        message: 'PIN salah',
+                        detail: 'Sisa 2 percobaan.',
+                        tone: BannerTone.error,
+                      ),
                       AppSpacing.gapSm,
                       MessageBanner(message: 'Data diperbarui setiap 5 menit.'),
                       AppSpacing.gapSm,

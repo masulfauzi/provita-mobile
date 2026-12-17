@@ -83,7 +83,9 @@ class _Mark extends StatelessWidget {
           top: 616,
           child: SizedBox.square(
             dimension: 96,
-            child: DecoratedBox(decoration: BoxDecoration(color: AppColors.aksen, shape: BoxShape.circle)),
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: AppColors.aksen, shape: BoxShape.circle),
+            ),
           ),
         ),
       ],
