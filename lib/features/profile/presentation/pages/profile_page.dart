@@ -155,6 +155,14 @@ class ProfilePage extends ConsumerWidget {
                       subtitle: 'Lupa password, data salah, setor dan tarik tunai',
                       onTap: () => _showHelp(context),
                     ),
+                    if (env.kebijakanPrivasiUrl.isNotEmpty)
+                      _MenuTile(
+                        key: const ValueKey('profile-privacy'),
+                        icon: Symbols.policy,
+                        title: 'Kebijakan Privasi',
+                        subtitle: 'Data yang dipakai dan cara menghapusnya',
+                        onTap: () => bukaKebijakanPrivasi(context, env.kebijakanPrivasiUrl),
+                      ),
                     _MenuTile(
                       key: const ValueKey('profile-delete-account'),
                       icon: Symbols.person_remove,

@@ -24,7 +24,10 @@ void main() {
       clock: () => clock.now(),
     );
     container = ProviderContainer(
-      overrides: await testOverrides(server: server),
+      overrides: await testOverrides(
+        env: testEnv.copyWith(kebijakanPrivasiUrl: 'https://contoh.test/privasi'),
+        server: server,
+      ),
       retry: (_, _) => null,
     );
   });
@@ -98,6 +101,7 @@ void main() {
     expect(find.text('X AKL 1'), findsOneWidget);
     await tap(tester, 'activation-confirm');
     expect(find.textContaining('Selesaikan dalam'), findsOneWidget);
+    expect(key('activation-privacy'), findsOneWidget);
     await isiData(tester);
     periksaKontrasChipTerpilih(tester);
     await tap(tester, 'activation-submit');

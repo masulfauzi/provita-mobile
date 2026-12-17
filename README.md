@@ -58,6 +58,7 @@ VS Code: konfigurasi per flavor sudah tersedia di `.vscode/launch.json` (menu Ru
 | `API_BASE_URL` | `http://10.0.2.2:8000/api/v1` | Base URL API Laravel (`10.0.2.2` = localhost dari emulator Android) |
 | `DATA_SOURCE` | `mock` / `api` | Sumber data |
 | `ENABLE_DEV_PANEL` | `true` / `false` | Tombol melayang "DEV" + galeri komponen |
+| `KEBIJAKAN_PRIVASI_URL` | `https://…` | Tautan kebijakan privasi di Profil dan aktivasi; tersembunyi bila kosong, wajib untuk rilis toko |
 | `ENABLE_SIMULASI` | `false` | Menyalakan fitur simulasi (QRIS, notifikasi, …); hanya berlaku dengan `mock` dan di luar prod |
 
 ## Akun mock

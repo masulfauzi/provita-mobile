@@ -3,5 +3,6 @@
   "API_BASE_URL": "http://10.0.2.2:8000/api/v1",
   "DATA_SOURCE": "mock",
   "ENABLE_DEV_PANEL": "true",
-  "ENABLE_SIMULASI": "false"
+  "ENABLE_SIMULASI": "false",
+  "KEBIJAKAN_PRIVASI_URL": ""
 }

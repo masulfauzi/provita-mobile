@@ -1,3 +1,4 @@
+import 'package:bank_provita/core/config/env_provider.dart';
 import 'package:bank_provita/core/forms/data_pribadi_form.dart';
 import 'package:bank_provita/core/router/app_routes.dart';
 import 'package:bank_provita/core/security/secure_screen.dart';
@@ -403,6 +404,12 @@ class _ActivationPageState extends ConsumerState<ActivationPage> with CountdownT
               style: AppTypography.bodyMd.copyWith(color: AppColors.ink),
             ),
           ),
+          if (ref.watch(envProvider).kebijakanPrivasiUrl case final url when url.isNotEmpty)
+            TextButton(
+              key: const ValueKey('activation-privacy'),
+              onPressed: () => bukaKebijakanPrivasi(context, url),
+              child: const Text('Baca kebijakan privasi'),
+            ),
           if (_akunErrors['persetujuan'] case final String error)
             Text(error, style: AppTypography.bodySm.copyWith(color: AppColors.dangerInk)),
         ],

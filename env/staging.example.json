@@ -2,5 +2,6 @@
   "APP_NAME": "Provita STG",
   "API_BASE_URL": "https://staging.bankprovita.smkn2semarang.sch.id/api/v1",
   "DATA_SOURCE": "mock",
-  "ENABLE_DEV_PANEL": "true"
+  "ENABLE_DEV_PANEL": "true",
+  "KEBIJAKAN_PRIVASI_URL": ""
 }
