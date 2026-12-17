@@ -1,5 +1,6 @@
 import 'package:bank_provita/core/entities/rekening.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
+import 'package:bank_provita/core/utils/formatters.dart';
 import 'package:bank_provita/core/widgets/saldo_card.dart';
 import 'package:flutter/material.dart';
 
@@ -59,15 +60,15 @@ class _AccountCarouselState extends State<AccountCarousel> {
                 child: SaldoCard(
                   title: rek.nama,
                   nomor: rek.nomor,
-                  saldo: rek.saldo,
+                  saldoSen: rek.saldoSen,
                   saldoLabel: rek.labelSaldo,
                   hidden: widget.hidden,
                   onToggleHidden: widget.onToggleHidden,
-                  badge: rek.utama ? null : rek.label,
-                  chips: [if (rek.keterangan != null) rek.keterangan!],
+                  badge: rek.status == StatusRekening.aktif ? null : rek.status.label,
+                  chips: [if (rek.sukuBunga != null) 'Bunga ${persen(rek.sukuBunga!)} p.a.'],
                   variant: rek.utama ? SaldoCardVariant.primary : SaldoCardVariant.soft,
                   jenis: rek.jenis,
-                  primaryActionLabel: rek.bisaBayar && widget.onDeposit != null ? 'Setor di Kasir' : null,
+                  primaryActionLabel: rek.aktif && widget.onDeposit != null ? 'Cara Setor' : null,
                   onPrimaryAction: widget.onDeposit == null ? null : () => widget.onDeposit!(rek),
                   onDetail: widget.onDetail == null ? null : () => widget.onDetail!(rek),
                 ),

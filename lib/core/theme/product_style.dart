@@ -54,6 +54,6 @@ class ProductStyle {
     JenisRekening.reguler => reguler,
     JenisRekening.berjangka => berjangka,
     JenisRekening.deposito => deposito,
-    null => lainnya,
+    JenisRekening.lainnya || null => lainnya,
   };
 }

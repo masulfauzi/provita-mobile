@@ -11,33 +11,18 @@ class HomeHeader extends StatelessWidget {
 
   final Nasabah nasabah;
   final int unread;
-  final VoidCallback onNotifications;
+
+  /// `null` → tanpa lonceng.
+  final VoidCallback? onNotifications;
 
   @override
   Widget build(BuildContext context) {
-    final sapaan = nasabah.peran == Peran.guru ? 'Selamat datang,' : 'Halo,';
+    final sapaan = nasabah.isSiswa ? 'Halo,' : 'Selamat datang,';
     return Padding(
       padding: AppSpacing.screen,
       child: Row(
         children: [
-          Stack(
-            children: [
-              InitialAvatar(initials: inisial(nasabah.nama), size: 48),
-              Positioned(
-                right: 0,
-                bottom: 0,
-                child: Container(
-                  width: 14,
-                  height: 14,
-                  decoration: BoxDecoration(
-                    color: AppColors.success,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.white, width: 2),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          InitialAvatar(initials: inisial(nasabah.nama), size: 48),
           AppSpacing.gapGutter,
           Expanded(
             child: Column(
@@ -58,43 +43,44 @@ class HomeHeader extends StatelessWidget {
                       ),
                       AppSpacing.gapSm,
                     ],
-                    Text(nasabah.nomorNasabah, style: AppTypography.labelSm),
+                    Text('${nasabah.labelNis} ${nasabah.nis}', style: AppTypography.labelSm),
                   ],
                 ),
               ],
             ),
           ),
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              IconButton.filledTonal(
-                key: const ValueKey('home-notifications'),
-                tooltip: 'Notifikasi',
-                style: IconButton.styleFrom(backgroundColor: AppColors.white),
-                onPressed: onNotifications,
-                icon: const Icon(Symbols.notifications, color: AppColors.ink),
-              ),
-              if (unread > 0)
-                Positioned(
-                  right: 4,
-                  top: 2,
-                  child: Container(
-                    constraints: const BoxConstraints(minWidth: 18),
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                    decoration: BoxDecoration(
-                      color: AppColors.dangerInk,
-                      borderRadius: AppRadius.brFull,
-                      border: Border.all(color: AppColors.white, width: 1.5),
-                    ),
-                    child: Text(
-                      '$unread',
-                      textAlign: TextAlign.center,
-                      style: AppTypography.labelSm.copyWith(color: AppColors.white, fontSize: 10),
+          if (onNotifications != null)
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                IconButton.filledTonal(
+                  key: const ValueKey('home-notifications'),
+                  tooltip: 'Notifikasi',
+                  style: IconButton.styleFrom(backgroundColor: AppColors.white),
+                  onPressed: onNotifications,
+                  icon: const Icon(Symbols.notifications, color: AppColors.ink),
+                ),
+                if (unread > 0)
+                  Positioned(
+                    right: 4,
+                    top: 2,
+                    child: Container(
+                      constraints: const BoxConstraints(minWidth: 18),
+                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                      decoration: BoxDecoration(
+                        color: AppColors.dangerInk,
+                        borderRadius: AppRadius.brFull,
+                        border: Border.all(color: AppColors.white, width: 1.5),
+                      ),
+                      child: Text(
+                        '$unread',
+                        textAlign: TextAlign.center,
+                        style: AppTypography.labelSm.copyWith(color: AppColors.white, fontSize: 10),
+                      ),
                     ),
                   ),
-                ),
-            ],
-          ),
+              ],
+            ),
         ],
       ),
     );

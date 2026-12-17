@@ -43,13 +43,3 @@ abstract class SecurityOverview with _$SecurityOverview {
 
   int get sisaKuota => (limitHarian - terpakaiHariIni).clamp(0, limitHarian);
 }
-
-/// Skor keamanan 0–100: PIN aktif 40, PIN < 90 hari 15, biometrik 25,
-/// perangkat terdaftar ≤ 2 sebesar 20.
-int securityScore(SecurityOverview o, {required bool biometricEnabled}) {
-  var score = 40;
-  if (o.pinTerakhirDiubahHari < 90) score += 15;
-  if (biometricEnabled) score += 25;
-  if (o.perangkat.length <= 2) score += 20;
-  return score;
-}

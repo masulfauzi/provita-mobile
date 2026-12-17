@@ -11,6 +11,7 @@ import 'package:bank_provita/features/security/data/sources/security_mock_source
 import 'package:bank_provita/features/security/data/sources/security_remote_source.dart';
 import 'package:bank_provita/features/security/domain/entities/security_overview.dart';
 import 'package:bank_provita/features/security/domain/security_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'security_providers.g.dart';
@@ -44,22 +45,27 @@ class SecurityOverviewController extends _$SecurityOverviewController {
   Future<Result<void>> revokeOthers() => _mutate((r) => r.revokeOtherDevices());
 }
 
-/// Status biometrik (disimpan di preferences).
+/// Kunci biometrik untuk nasabah yang sedang login (disimpan di preferences).
 @riverpod
 class BiometricSetting extends _$BiometricSetting {
   @override
-  bool build() => ref.watch(preferencesProvider).biometricEnabled;
+  bool build() {
+    final id = ref.watch(sessionProvider.select((s) => s?.nasabah.id));
+    return id != null && ref.watch(preferencesProvider).biometrikUntuk == id;
+  }
 
-  /// Mengaktifkan butuh verifikasi biometrik dulu. Mengembalikan pesan error.
+  /// Mengaktifkan maupun mematikan butuh verifikasi biometrik, agar orang yang
+  /// meminjam ponsel tidak bisa mengubahnya. Mengembalikan pesan error.
   Future<String?> set({required bool enabled}) async {
-    if (enabled) {
-      final bio = ref.read(biometricServiceProvider);
-      if (!await bio.isAvailable()) return 'Perangkat ini belum mendukung atau belum mendaftarkan biometrik.';
-      if (!await bio.authenticate('Aktifkan login biometrik Bank Provita')) {
-        return 'Verifikasi biometrik dibatalkan.';
-      }
+    final id = ref.read(sessionProvider)?.nasabah.id;
+    if (id == null) return 'Sesi berakhir.';
+    final bio = ref.read(biometricServiceProvider);
+    final tersedia = await bio.isAvailable();
+    if (enabled && !tersedia) return 'Daftarkan sidik jari atau wajah di pengaturan ponsel dulu.';
+    if (tersedia && !await bio.authenticate('Ubah kunci biometrik Bank Provita')) {
+      return 'Verifikasi biometrik dibatalkan.';
     }
-    await ref.read(preferencesProvider).setBiometricEnabled(value: enabled);
+    await ref.read(preferencesProvider).setBiometrikUntuk(enabled ? id : null);
     if (ref.mounted) state = enabled;
     return null;
   }
@@ -142,7 +148,7 @@ class ChangePinController extends _$ChangePinController {
           failure: (f) => _fail(f.type == FailureType.wrongPin ? 'PIN lama salah.' : f.message),
         );
       case ChangePinStep.newPin:
-        final weak = Validators.pinLemah(pin, tanggalLahir: ref.read(sessionProvider)?.nasabah.tanggalLahir);
+        final weak = Validators.pinLemah(pin);
         if (weak != null) return _fail(weak);
         if (pin == state.oldPin) return _fail('PIN baru harus berbeda dari PIN lama.');
         state = state.copyWith(step: ChangePinStep.confirm, newPin: pin, input: '');

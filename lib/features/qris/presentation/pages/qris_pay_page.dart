@@ -101,6 +101,9 @@ class _QrisPayPageState extends ConsumerState<QrisPayPage> {
       case FailureType.wrongPin || FailureType.validation:
         break;
       case FailureType.unauthorized ||
+          FailureType.forbidden ||
+          FailureType.conflict ||
+          FailureType.rateLimited ||
           FailureType.locked ||
           FailureType.invalidQr ||
           FailureType.notFound ||

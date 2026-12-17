@@ -66,18 +66,13 @@ class QrisMockSource implements QrisSource {
       transaksi: Transaksi(
         id: 'qris-${now.millisecondsSinceEpoch}',
         rekeningId: r.rekening.id,
-        judul: r.merchant.nama,
-        keterangan: r.catatan.isEmpty ? 'Pembayaran QRIS' : r.catatan,
-        waktu: now,
-        nominal: r.nominal,
+        keterangan: 'QRIS ${r.merchant.nama}${r.catatan.isEmpty ? '' : ' – ${r.catatan}'}',
+        waktu: accounts.sekarang,
+        nominalSen: r.nominal * 100,
         arah: ArahTransaksi.keluar,
-        kategori: KategoriTransaksi.qris,
+        // Backend belum punya kategori QRIS.
+        kategori: KategoriTransaksi.lainnya,
         referensi: referensi,
-        label: 'QRIS',
-        metode: 'QRIS Tabungan Siswa',
-        pihak: '${r.merchant.nama} (${r.merchant.lokasi})',
-        catatan: r.catatan.isEmpty ? null : r.catatan,
-        ikon: 'restaurant',
       ),
     );
     final saldo = (await accounts.rekening(userId)).firstWhere((x) => x.id == r.rekening.id).saldo;

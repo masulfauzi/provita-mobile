@@ -2,10 +2,8 @@ import 'package:bank_provita/core/entities/transaksi.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:bank_provita/core/utils/formatters.dart';
 import 'package:bank_provita/core/widgets/provita_card.dart';
-import 'package:bank_provita/core/widgets/status_badge.dart';
 import 'package:bank_provita/core/widgets/transaction_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 /// Baris transaksi (design.md §5.6): ikon lingkaran 40 px, masuk hijau /
 /// keluar merah, nominal tabular rata kanan dengan tanda `+` / `−`.
@@ -42,41 +40,16 @@ class TransactionTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(t.judul, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTypography.titleMd),
-                  if (compact)
-                    Text(
-                      '${waktuSingkat(t.waktu)} • ${t.metode.isEmpty ? t.keterangan : t.metode}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.bodySm,
-                    )
-                  else ...[
-                    if (t.keterangan.isNotEmpty)
-                      Text(
-                        t.keterangan,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.bodySm,
-                      ),
-                    const SizedBox(height: 2),
-                    Row(
-                      children: [
-                        Text('${jam(t.waktu)} WIB', style: AppTypography.bodySm.tnum),
-                        if (t.label.isNotEmpty) ...[
-                          AppSpacing.gapSm,
-                          Flexible(
-                            child: StatusBadge(
-                              label: t.label,
-                              tone: switch (t.kategori) {
-                                KategoriTransaksi.qris => BadgeTone.success,
-                                KategoriTransaksi.transfer => BadgeTone.brand,
-                                KategoriTransaksi.kasir => BadgeTone.info,
-                              },
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ],
+                  Text(
+                    [
+                      if (compact) waktuSingkat(t.waktu) else '${jam(t.waktu)} WIB',
+                      // Jangan mengulang judul yang sama dengan nama kategori.
+                      if (t.kategori.label.toLowerCase() != t.judul.toLowerCase()) t.kategori.label,
+                    ].join(' • '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.bodySm.tnum,
+                  ),
                 ],
               ),
             ),
@@ -85,41 +58,18 @@ class TransactionTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  rupiahSigned(t.nominal, incoming: t.masuk),
+                  rupiahSenSigned(t.nominalSen, incoming: t.masuk),
                   style: AppTypography.amount.copyWith(
                     color: t.masuk ? AppColors.successInk : AppColors.dangerInk,
                   ),
                 ),
-                const SizedBox(height: 4),
-                _StatusLine(status: t.status),
+                if (!compact && t.saldoSetelahSen != null)
+                  Text('Saldo ${rupiahSen(t.saldoSetelahSen!)}', style: AppTypography.bodySm.tnum),
               ],
             ),
           ],
         ),
       ),
-    );
-  }
-}
-
-class _StatusLine extends StatelessWidget {
-  const new({required this.status});
-  final StatusTransaksi status;
-
-  @override
-  Widget build(BuildContext context) {
-    final (icon, color) = switch (status) {
-      StatusTransaksi.berhasil || StatusTransaksi.lunas => (Symbols.check_circle, AppColors.successInk),
-      StatusTransaksi.terverifikasi => (Symbols.verified, AppColors.primary),
-      StatusTransaksi.diproses => (Symbols.schedule, AppColors.warningInk),
-      StatusTransaksi.gagal => (Symbols.cancel, AppColors.dangerInk),
-    };
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 14, color: color, fill: 1),
-        const SizedBox(width: 2),
-        Text(status.label, style: AppTypography.labelSm.copyWith(color: color)),
-      ],
     );
   }
 }

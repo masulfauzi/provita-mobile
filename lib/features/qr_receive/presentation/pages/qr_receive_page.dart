@@ -169,10 +169,6 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        if (rek.label != null) ...[
-                          AppSpacing.gapXs,
-                          StatusBadge(label: rek.label!, tone: BadgeTone.brand),
-                        ],
                       ],
                     ),
                     Text(
@@ -223,7 +219,7 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                 AppSpacing.gapMd,
                 Text(nasabah.nama, style: AppTypography.titleMd),
                 Text(
-                  '${nasabah.sekolah}${nasabah.kelas == null ? '' : ' • ${nasabah.peran == Peran.siswa ? 'Kelas ' : ''}${nasabah.kelas}'}',
+                  '${nasabah.sekolah}${nasabah.kelas == null ? '' : ' • ${nasabah.isSiswa ? 'Kelas ' : ''}${nasabah.kelas}'}',
                   style: AppTypography.bodySm,
                   textAlign: TextAlign.center,
                 ),
@@ -243,7 +239,7 @@ class _QrReceivePageState extends ConsumerState<QrReceivePage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          '${rek.nomor.substring(0, 4)} •••• ${rek.nomor.substring(rek.nomor.length - 2)}',
+                          samarkanNomor(rek.nomor),
                           style: AppTypography.titleMd.copyWith(
                             letterSpacing: 1.5,
                             fontFeatures: AppTypography.numericFeatures,

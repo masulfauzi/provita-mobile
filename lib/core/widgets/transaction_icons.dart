@@ -3,23 +3,20 @@ import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-/// Ikon & warna transaksi berdasarkan kategori / nama ikon dari data.
+/// Ikon kategori (design.md §5.6) & warna arah transaksi.
 abstract final class TransactionVisual {
-  static const _named = <String, IconData>{
-    'restaurant': Symbols.restaurant,
-    'print': Symbols.print,
-    'account_balance': Symbols.account_balance,
-    'school': Symbols.school,
-    'savings': Symbols.savings,
-    'percent': Symbols.percent,
-    'storefront': Symbols.storefront,
+  static IconData kategori(KategoriTransaksi k) => switch (k) {
+    KategoriTransaksi.setoranTunai => Symbols.south_west,
+    KategoriTransaksi.penarikanTunai => Symbols.north_east,
+    KategoriTransaksi.bunga => Symbols.percent,
+    KategoriTransaksi.biayaAdmin => Symbols.receipt_long,
+    KategoriTransaksi.pindahBuku => Symbols.swap_horiz,
+    KategoriTransaksi.penutupan => Symbols.lock,
+    KategoriTransaksi.koreksi => Symbols.replay,
+    KategoriTransaksi.lainnya => Symbols.payments,
   };
 
-  static IconData icon(Transaksi t) {
-    final named = _named[t.ikon];
-    if (named != null) return named;
-    return t.masuk ? Symbols.arrow_downward : Symbols.arrow_upward;
-  }
+  static IconData icon(Transaksi t) => kategori(t.kategori);
 
   static (Color, Color) colors(Transaksi t) {
     // Warna mengikuti arah uang (design.md §1.2): masuk hijau, keluar merah.

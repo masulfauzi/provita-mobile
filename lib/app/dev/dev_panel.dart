@@ -1,6 +1,5 @@
 import 'package:bank_provita/app/router.dart';
 import 'package:bank_provita/core/config/env_provider.dart';
-import 'package:bank_provita/core/entities/nasabah.dart';
 import 'package:bank_provita/core/entities/saved_account.dart';
 import 'package:bank_provita/core/mock/mock_providers.dart';
 import 'package:bank_provita/core/mock/mock_server.dart';
@@ -14,7 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 /// Tombol melayang "DEV" (hanya bila `ENABLE_DEV_PANEL=true`) untuk mengganti
-/// skenario mock, mereset data, dan berganti peran Siswa/Guru.
+/// skenario mock, mereset data, dan berpindah akun contoh.
 class DevPanelOverlay extends ConsumerStatefulWidget {
   const DevPanelOverlay({required this.child, super.key});
   final Widget child;
@@ -80,7 +79,6 @@ class _DevPanelSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final env = ref.watch(envProvider);
     final scenario = ref.watch(mockScenarioProvider);
-    final session = ref.watch(sessionProvider);
     final messenger = ScaffoldMessenger.of(context);
 
     void refreshData() => ref.read(dataRevisionProvider.notifier).bump();
@@ -125,32 +123,14 @@ class _DevPanelSheet extends ConsumerWidget {
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Symbols.restart_alt),
           title: const Text('Reset data mock'),
-          subtitle: const Text('Kembalikan saldo, notifikasi, PIN, dan perangkat ke data awal'),
+          subtitle: const Text('Kembalikan akun, rekening, dan mutasi ke data awal'),
           onTap: () {
             ref.read(mockServerProvider).reset();
             refreshData();
             messenger.showSnackBar(const SnackBar(content: Text('Data mock direset')));
           },
         ),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Symbols.switch_account),
-          title: const Text('Ganti peran'),
-          subtitle: Text(
-            session == null
-                ? 'Pilih akun contoh untuk layar login'
-                : 'Sekarang: ${session.nasabah.peran.label} — keluar & pilih akun lain',
-          ),
-          trailing: SegmentedButton<Peran>(
-            showSelectedIcon: false,
-            segments: const [
-              ButtonSegment(value: Peran.siswa, label: Text('Siswa')),
-              ButtonSegment(value: Peran.guru, label: Text('Guru')),
-            ],
-            selected: {session?.nasabah.peran ?? Peran.siswa},
-            onSelectionChanged: (s) => _switchRole(context, ref, s.first),
-          ),
-        ),
+        if (env.useMock) const _AkunContoh(),
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Symbols.widgets),
@@ -160,27 +140,47 @@ class _DevPanelSheet extends ConsumerWidget {
             ref.read(routerProvider).push(AppRoutes.devGallery);
           },
         ),
-        AppSpacing.gapSm,
-        const Text(
-          'Akun contoh: NIS 0075849201 (siswa), NIP 198703152010011004 (guru), PIN 123456.',
-          style: AppTypography.bodySm,
-        ),
       ],
     );
   }
+}
 
-  Future<void> _switchRole(BuildContext context, WidgetRef ref, Peran peran) async {
-    final users = await ref.read(mockServerProvider).loadList('auth/users.json');
-    final user = users.firstWhere((u) => u['peran'] == peran.name);
+/// Akun dari `assets/mock/auth/users.json`; mengetuk mengisi layar login.
+class _AkunContoh extends ConsumerWidget {
+  const _AkunContoh();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final aktif = ref.watch(sessionProvider)?.nasabah.id;
+    return FutureBuilder(
+      future: ref.read(mockServerProvider).loadList('auth/users.json'),
+      builder: (context, snapshot) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Akun Contoh (password Provita2026)', style: AppTypography.titleMd),
+          for (final u in snapshot.data ?? const <Map<String, dynamic>>[])
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              leading: Icon(u['id'] == aktif ? Symbols.check_circle : Symbols.switch_account),
+              title: Text('${u['nama']} (${u['jenis_nasabah']})'),
+              subtitle: Text(
+                u['no_hp'] == null
+                    ? 'Belum aktivasi: NISN ${u['nisn']}, rekening ${u['nis']}'
+                    : '${u['no_hp']}',
+              ),
+              onTap: u['no_hp'] == null ? null : () => _pakai(context, ref, u),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _pakai(BuildContext context, WidgetRef ref, Map<String, dynamic> u) async {
     await ref
         .read(secureStoreProvider)
         .writeSavedAccount(
-          SavedAccount(
-            nomorInduk: user['nomor_induk'] as String,
-            nama: user['nama'] as String,
-            peran: peran,
-            kelas: user['kelas'] as String?,
-          ),
+          SavedAccount(id: u['id'] as String, noHp: u['no_hp'] as String, nama: u['nama'] as String),
         );
     await ref.read(sessionProvider.notifier).end();
     if (context.mounted) Navigator.of(context).pop();

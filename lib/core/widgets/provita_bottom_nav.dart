@@ -11,86 +11,60 @@ class ProvitaNavItem {
   final bool showDot;
 }
 
-/// Bottom nav 5 slot dengan tombol QRIS tengah 56×56 melayang −18 px.
-/// Gaya (design.md §5.8): latar `card`, garis atas `outline`, tab aktif
+/// Bottom nav (design.md §5.8): latar `card`, garis atas `outline`, tab aktif
 /// berupa kapsul 56×32 `primarySoftStrong` dengan ikon & label `primary`.
-/// [items] berisi 4 tab (2 kiri, 2 kanan); [currentIndex] 0–3.
+///
+/// Dengan [onQrisTap], tombol QRIS 56×56 melayang −18 px di tengah [items].
 class ProvitaBottomNav extends StatelessWidget {
   const new({
     required this.items,
     required this.currentIndex,
     required this.onTap,
-    required this.onQrisTap,
+    this.onQrisTap,
     super.key,
-  }) : assert(items.length == 4, 'ProvitaBottomNav butuh 4 tab + QRIS');
+  });
 
   final List<ProvitaNavItem> items;
   final int currentIndex;
   final ValueChanged<int> onTap;
-  final VoidCallback onQrisTap;
+
+  /// `null` → tanpa tombol QRIS.
+  final VoidCallback? onQrisTap;
 
   static const barHeight = 68.0;
+  static const _menonjol = 18.0;
 
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final qris = onQrisTap != null;
+    final tengah = (items.length / 2).ceil();
+    final bar = DecoratedBox(
+      decoration: const BoxDecoration(
+        color: AppColors.card,
+        border: Border(top: BorderSide(color: AppColors.outline)),
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: Row(
+          children: [
+            for (var i = 0; i < items.length; i++) ...[
+              if (qris && i == tengah) const Expanded(child: _QrisLabel()),
+              _tab(i),
+            ],
+          ],
+        ),
+      ),
+    );
+    if (!qris) return SizedBox(height: barHeight + bottomInset, child: bar);
     return SizedBox(
-      height: barHeight + bottomInset + 18,
+      height: barHeight + bottomInset + _menonjol,
       child: Stack(
         clipBehavior: Clip.none,
         alignment: Alignment.bottomCenter,
         children: [
-          Positioned.fill(
-            top: 18,
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                color: AppColors.card,
-                border: Border(top: BorderSide(color: AppColors.outline)),
-              ),
-              child: Padding(
-                padding: EdgeInsets.only(bottom: bottomInset),
-                child: Row(
-                  children: [
-                    for (var i = 0; i < 2; i++) _tab(i),
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: Text(
-                            'QRIS',
-                            style: AppTypography.labelMd.copyWith(color: AppColors.primary),
-                          ),
-                        ),
-                      ),
-                    ),
-                    for (var i = 2; i < 4; i++) _tab(i),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 0,
-            child: Semantics(
-              button: true,
-              label: 'Scan QRIS',
-              child: GestureDetector(
-                onTap: onQrisTap,
-                child: Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.card, width: 3),
-                    boxShadow: AppShadows.raised,
-                  ),
-                  child: const Icon(Symbols.qr_code_scanner, color: AppColors.white, size: 28),
-                ),
-              ),
-            ),
-          ),
+          Positioned.fill(top: _menonjol, child: bar),
+          Positioned(top: 0, child: _QrisButton(onTap: onQrisTap!)),
         ],
       ),
     );
@@ -152,4 +126,42 @@ class ProvitaBottomNav extends StatelessWidget {
       ),
     );
   }
+}
+
+class _QrisLabel extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.bottomCenter,
+    child: Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Text('QRIS', style: AppTypography.labelMd.copyWith(color: AppColors.primary)),
+    ),
+  );
+}
+
+class _QrisButton extends StatelessWidget {
+  const new({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: 'Scan QRIS',
+    child: GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 56,
+        height: 56,
+        decoration: BoxDecoration(
+          color: AppColors.primary,
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.card, width: 3),
+          boxShadow: AppShadows.raised,
+        ),
+        child: const Icon(Symbols.qr_code_scanner, color: AppColors.white, size: 28),
+      ),
+    ),
+  );
 }

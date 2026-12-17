@@ -2,6 +2,7 @@ import 'package:bank_provita/core/entities/rekening.dart';
 import 'package:bank_provita/core/entities/transaksi.dart';
 import 'package:bank_provita/core/result/failure.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
+import 'package:bank_provita/core/utils/formatters.dart';
 import 'package:bank_provita/core/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -21,74 +22,46 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
   int _step = 1;
   int _nav = 0;
 
-  static final _rekening = [
-    const Rekening(
+  static const _rekening = [
+    Rekening(
       id: '1',
       nomor: '0075849201',
-      nama: 'Tabungan Siswa Utama',
+      nama: 'Tabungan Pelajar',
       jenis: JenisRekening.reguler,
-      saldo: 1485000,
+      saldoSen: 148500000,
       utama: true,
     ),
-    const Rekening(
+    Rekening(
       id: '2',
       nomor: '20075849201',
-      nama: 'Tabungan Pendidikan',
+      nama: 'Tabungan Berjangka',
       jenis: JenisRekening.berjangka,
-      saldo: 650000,
-      label: 'SPP & Ujian',
-      keterangan: 'SPP Nov Tersedia',
+      saldoSen: 65000000,
+      sukuBunga: '3.50',
     ),
-    const Rekening(
+    Rekening(
       id: '3',
       nomor: '3001203001',
       nama: 'Deposito 12 Bulan',
       jenis: JenisRekening.deposito,
-      saldo: 25000000,
-      label: 'Deposito',
+      saldoSen: 2500000050,
+      status: StatusRekening.ditutup,
     ),
   ];
 
-  static final _tx = [
-    Transaksi(
-      id: 'a',
-      rekeningId: '1',
-      judul: 'Kantin Bu Sri',
-      keterangan: 'Makan siang nasi rames',
-      waktu: DateTime.now(),
-      nominal: 15000,
-      arah: ArahTransaksi.keluar,
-      kategori: KategoriTransaksi.qris,
-      referensi: 'TRX-QRS-1',
-      label: 'QRIS',
-      ikon: 'restaurant',
-    ),
-    Transaksi(
-      id: 'b',
-      rekeningId: '1',
-      judul: 'Bima Arya',
-      keterangan: 'Uang kas panitia LKS RPL',
-      waktu: DateTime.now(),
-      nominal: 50000,
-      arah: ArahTransaksi.masuk,
-      kategori: KategoriTransaksi.transfer,
-      referensi: 'TRX-TRF-1',
-      label: 'Transfer',
-    ),
-    Transaksi(
-      id: 'c',
-      rekeningId: '2',
-      judul: 'Autodebet SPP Oktober',
-      keterangan: 'Iuran Komite SMKN 2',
-      waktu: DateTime.now(),
-      nominal: 150000,
-      arah: ArahTransaksi.keluar,
-      kategori: KategoriTransaksi.kasir,
-      referensi: 'TRX-KSR-1',
-      label: 'Lunas',
-      status: StatusTransaksi.terverifikasi,
-      ikon: 'school',
-    ),
+  static final List<Transaksi> _tx = [
+    for (final (i, k) in KategoriTransaksi.values.indexed)
+      Transaksi(
+        id: '$i',
+        rekeningId: '1',
+        keterangan: k == KategoriTransaksi.koreksi ? 'Koreksi penarikan tunai' : '',
+        waktu: sekarangWib(),
+        nominalSen: 1500000 * (i + 1),
+        saldoSetelahSen: 148500000,
+        arah: i.isEven ? ArahTransaksi.masuk : ArahTransaksi.keluar,
+        kategori: k,
+        referensi: 'REF$i',
+      ),
   ];
 
   Widget _section(String title, Widget child) => Padding(
@@ -186,7 +159,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                       SaldoCard(
                         title: 'Tabungan Siswa Utama',
                         nomor: '0075849201',
-                        saldo: 1485000,
+                        saldoSen: 148500000,
                         hidden: _hidden,
                         onToggleHidden: () => setState(() => _hidden = !_hidden),
                         primaryActionLabel: 'Setor di Kasir',
@@ -197,7 +170,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                       const SaldoCard(
                         title: 'Tabungan Pendidikan',
                         nomor: '20075849201',
-                        saldo: 650000,
+                        saldoSen: 65000000,
                         saldoLabel: 'Saldo Terkunci Aman',
                         badge: 'SPP & Ujian',
                         chips: ['SPP Nov Tersedia'],
@@ -208,7 +181,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                       const SaldoCard(
                         title: 'Deposito Pelajar',
                         nomor: '30075849201',
-                        saldo: 2000000,
+                        saldoSen: 200000000,
                         variant: SaldoCardVariant.soft,
                         jenis: JenisRekening.deposito,
                       ),

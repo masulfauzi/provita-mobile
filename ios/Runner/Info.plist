@@ -35,12 +35,11 @@
 		<array>
 			<string>https</string>
 			<string>tel</string>
-			<string>whatsapp</string>
 		</array>
 		<key>NSCameraUsageDescription</key>
 		<string>Bank Provita memerlukan kamera untuk memindai kode QRIS</string>
 		<key>NSFaceIDUsageDescription</key>
-		<string>Bank Provita memakai Face ID untuk masuk dan menyetujui transaksi dengan aman</string>
+		<string>Bank Provita memakai Face ID untuk membuka kunci aplikasi</string>
 		<key>NSPhotoLibraryAddUsageDescription</key>
 		<string>Bank Provita perlu izin untuk menyimpan gambar QR Saya ke galeri</string>
 		<key>NSPhotoLibraryUsageDescription</key>

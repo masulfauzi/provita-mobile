@@ -1,3 +1,4 @@
+import 'package:bank_provita/core/config/feature_flags.dart';
 import 'package:bank_provita/core/router/app_routes.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:bank_provita/core/widgets/widgets.dart';
@@ -11,28 +12,40 @@ import 'package:material_symbols_icons/symbols.dart';
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
 
-  static const slides = [
-    OnboardingSlideData(
-      icon: Symbols.savings,
-      accentIcon: Symbols.auto_graph,
-      chip: 'Target: Rp 20.000 / Hari',
-      title: 'Nabung Jadi Lebih Mudah',
-      description: 'Menabung praktis langsung dari uang saku sekolah tanpa harus antre panjang di loket kasir tata usaha.',
-    ),
-    OnboardingSlideData(
-      icon: Symbols.qr_code_scanner,
-      accentIcon: Symbols.lunch_dining,
-      chip: 'Semua Kantin & Koperasi SMKN 2',
-      title: 'Bayar Praktis di Kantin',
-      description: 'Transaksi jajan higienis, aman, dan super kilat menggunakan QRIS Bank Provita di setiap stand kantin.',
-    ),
-    OnboardingSlideData(
-      icon: Symbols.insights,
-      accentIcon: Symbols.history_toggle_off,
-      chip: 'Mutasi Real-Time 24 Jam',
-      title: 'Pantau Saldo Kapan Saja',
-      description: 'Cek rekening Tabungan Siswa dan Simpanan SPP berkala langsung dari genggaman ponselmu.',
-    ),
+  static const _pantau = OnboardingSlideData(
+    icon: Symbols.savings,
+    accentIcon: Symbols.visibility,
+    chip: 'Saldo & Mutasi',
+    title: 'Pantau Tabunganmu',
+    description: 'Lihat saldo dan mutasi semua rekening Bank Mini langsung dari ponsel.',
+  );
+  static const _qris = OnboardingSlideData(
+    icon: Symbols.qr_code_scanner,
+    accentIcon: Symbols.lunch_dining,
+    chip: 'Simulasi',
+    title: 'Coba Simulasi QRIS',
+    description: 'Simulasi pembayaran di kantin dan koperasi dengan data contoh, tanpa uang sungguhan.',
+  );
+  static const _koran = OnboardingSlideData(
+    icon: Symbols.picture_as_pdf,
+    accentIcon: Symbols.download,
+    chip: 'Rekening Koran PDF',
+    title: 'Unduh Rekening Koran',
+    description: 'Simpan atau bagikan catatan transaksi hingga 3 bulan dalam satu file PDF.',
+  );
+  static const _aktivasi = OnboardingSlideData(
+    icon: Symbols.person_add,
+    accentIcon: Symbols.check,
+    chip: 'Aktivasi Mandiri',
+    title: 'Aktifkan Sendiri',
+    description: 'Siapkan NISN atau No. nasabah dan nomor rekening, lalu buat password Anda sendiri.',
+  );
+
+  static List<OnboardingSlideData> slides(FeatureFlags flags) => [
+    _pantau,
+    if (flags.qris) _qris,
+    _koran,
+    _aktivasi,
   ];
 
   @override
@@ -41,6 +54,7 @@ class OnboardingPage extends ConsumerStatefulWidget {
 
 class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   final _controller = PageController();
+  late final List<OnboardingSlideData> _slides = OnboardingPage.slides(ref.read(featureFlagsProvider));
   int _page = 0;
 
   @override
@@ -55,7 +69,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   void _next() {
-    if (_page < OnboardingPage.slides.length - 1) {
+    if (_page < _slides.length - 1) {
       _controller.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeOutCubic);
     } else {
       _finish();
@@ -64,14 +78,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
-    final last = _page == OnboardingPage.slides.length - 1;
+    final last = _page == _slides.length - 1;
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
             AppSpacing.gapMd,
             const StatusBadge(
-              label: 'Aplikasi Resmi Perbankan Sekolah',
+              label: 'Internet Banking Bank Mini',
               tone: BadgeTone.brand,
               icon: Symbols.verified,
             ),
@@ -89,13 +103,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             Expanded(
               child: PageView.builder(
                 controller: _controller,
-                itemCount: OnboardingPage.slides.length,
+                itemCount: _slides.length,
                 onPageChanged: (i) => setState(() => _page = i),
-                itemBuilder: (context, i) => OnboardingSlide(data: OnboardingPage.slides[i]),
+                itemBuilder: (context, i) => OnboardingSlide(data: _slides[i]),
               ),
             ),
             AppSpacing.gapMd,
-            PageDots(count: OnboardingPage.slides.length, index: _page),
+            PageDots(count: _slides.length, index: _page),
             AppSpacing.gapMd,
             Padding(
               padding: AppSpacing.screen,
@@ -111,8 +125,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Keamanan Terjamin', style: AppTypography.labelMd),
-                              Text('PIN 6 digit & Enkripsi data sekolah', style: AppTypography.bodySm),
+                              Text('Dilindungi Password', style: AppTypography.labelMd),
+                              Text(
+                                'Bisa dikunci dengan sidik jari atau Face ID',
+                                style: AppTypography.bodySm,
+                              ),
                             ],
                           ),
                         ),
@@ -140,20 +157,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         ],
                       ),
                     ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Symbols.shield, size: 14, color: AppColors.subtle),
-                      AppSpacing.gapXs,
-                      Text(
-                        'Terdaftar & diawasi oleh Manajemen SMKN 2 Semarang',
-                        style: AppTypography.labelSm.copyWith(
-                          color: AppColors.muted,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ],
                   ),
                   AppSpacing.gapSm,
                 ],

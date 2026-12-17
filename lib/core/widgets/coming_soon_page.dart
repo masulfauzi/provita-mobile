@@ -1,6 +1,8 @@
+import 'package:bank_provita/core/router/app_routes.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:bank_provita/core/widgets/buttons.dart';
 import 'package:bank_provita/core/widgets/provita_card.dart';
+import 'package:bank_provita/core/widgets/states.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -31,8 +33,7 @@ class ComingSoonPage extends StatelessWidget {
               const Text('Segera Hadir', style: AppTypography.headlineMd),
               AppSpacing.gapSm,
               Text(
-                'Layanan $title sedang disiapkan oleh tim Bank Mini SMKN 2 Semarang. '
-                'Pantau notifikasi untuk informasi peluncurannya.',
+                'Layanan $title belum tersedia.',
                 style: AppTypography.bodyMd,
                 textAlign: TextAlign.center,
               ),
@@ -44,4 +45,27 @@ class ComingSoonPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Tujuan yang tidak ada, atau fitur yang dimatikan di rilis ini.
+class NotFoundPage extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          child: EmptyState(
+            key: const ValueKey('not-found'),
+            icon: Symbols.search_off,
+            title: 'Halaman Tidak Ditemukan',
+            message: 'Tautan yang Anda buka tidak tersedia di aplikasi ini.',
+            actionLabel: 'Ke Beranda',
+            onAction: () => context.go(AppRoutes.home),
+          ),
+        ),
+      ),
+    ),
+  );
 }

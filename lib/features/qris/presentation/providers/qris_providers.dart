@@ -195,7 +195,7 @@ class QrisPayment extends _$QrisPayment {
   }
 
   Future<bool> canUseBiometric() async {
-    if (!ref.read(preferencesProvider).biometricEnabled) return false;
+    if (ref.read(preferencesProvider).biometrikUntuk == null) return false;
     if (state.amount > await ref.read(qrisRepositoryProvider).biometricLimit()) return false;
     return await ref.read(biometricServiceProvider).isAvailable();
   }

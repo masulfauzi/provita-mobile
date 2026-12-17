@@ -90,14 +90,14 @@ abstract class _$SecurityOverviewController extends $AsyncNotifier<SecurityOverv
   }
 }
 
-/// Status biometrik (disimpan di preferences).
+/// Kunci biometrik untuk nasabah yang sedang login (disimpan di preferences).
 
 @ProviderFor(BiometricSetting)
 final biometricSettingProvider = BiometricSettingProvider._();
 
-/// Status biometrik (disimpan di preferences).
+/// Kunci biometrik untuk nasabah yang sedang login (disimpan di preferences).
 final class BiometricSettingProvider extends $NotifierProvider<BiometricSetting, bool> {
-  /// Status biometrik (disimpan di preferences).
+  /// Kunci biometrik untuk nasabah yang sedang login (disimpan di preferences).
   BiometricSettingProvider._()
     : super(
         from: null,
@@ -122,9 +122,9 @@ final class BiometricSettingProvider extends $NotifierProvider<BiometricSetting,
   }
 }
 
-String _$biometricSettingHash() => r'bdacc115a635a4c93cf4feb1f93651eeae2786b7';
+String _$biometricSettingHash() => r'566e6e085e0e38089935cd07fb2bbbe05cc24a00';
 
-/// Status biometrik (disimpan di preferences).
+/// Kunci biometrik untuk nasabah yang sedang login (disimpan di preferences).
 
 abstract class _$BiometricSetting extends $Notifier<bool> {
   bool build();
@@ -169,7 +169,7 @@ final class ChangePinControllerProvider extends $NotifierProvider<ChangePinContr
   }
 }
 
-String _$changePinControllerHash() => r'132e910f5c84e33765626969b9d5df68c357876f';
+String _$changePinControllerHash() => r'fb1a5bc87e13aed0e71b354c9ba5dd0282f6f824';
 
 /// Ubah PIN 3 langkah: PIN lama → PIN baru → konfirmasi.
 

@@ -20,8 +20,8 @@ class SaldoCard extends StatelessWidget {
   const new({
     required this.title,
     required this.nomor,
-    required this.saldo,
-    this.saldoLabel = 'Saldo Tersedia',
+    required this.saldoSen,
+    this.saldoLabel = 'Saldo',
     this.hidden = false,
     this.onToggleHidden,
     this.badge,
@@ -36,7 +36,9 @@ class SaldoCard extends StatelessWidget {
 
   final String title;
   final String nomor;
-  final int saldo;
+
+  /// Saldo dalam sen.
+  final int saldoSen;
   final String saldoLabel;
   final bool hidden;
   final VoidCallback? onToggleHidden;
@@ -153,7 +155,7 @@ class SaldoCard extends StatelessWidget {
                         fit: BoxFit.scaleDown,
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          hidden ? rupiahTersembunyi : rupiah(saldo),
+                          hidden ? rupiahTersembunyi : rupiahSen(saldoSen),
                           style: AppTypography.balance.copyWith(color: fg),
                         ),
                       ),

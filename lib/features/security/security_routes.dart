@@ -5,5 +5,9 @@ import 'package:go_router/go_router.dart';
 
 final securityRoutes = <RouteBase>[
   GoRoute(path: AppRoutes.security, builder: (context, state) => const SecurityPage()),
+];
+
+/// Hanya untuk simulasi (`FeatureFlags.pin`).
+final changePinRoutes = <RouteBase>[
   GoRoute(path: AppRoutes.changePin, builder: (context, state) => const ChangePinPage()),
 ];

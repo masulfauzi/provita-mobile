@@ -9,7 +9,7 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    // Sembunyikan konten (PIN, saldo) di app switcher saat aplikasi tidak aktif.
+    // Sembunyikan konten (password, saldo) di app switcher saat aplikasi tidak aktif.
     NotificationCenter.default.addObserver(
       self, selector: #selector(showPrivacyOverlay),
       name: UIApplication.willResignActiveNotification, object: nil)

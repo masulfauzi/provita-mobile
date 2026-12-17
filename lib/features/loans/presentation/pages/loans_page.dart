@@ -1,4 +1,3 @@
-import 'package:bank_provita/core/config/feature_flags.dart';
 import 'package:bank_provita/core/entities/nasabah.dart';
 import 'package:bank_provita/core/session/session_controller.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
@@ -16,8 +15,7 @@ class LoansPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final flag = ref.watch(featureFlagsProvider).loans;
-    final peran = ref.watch(sessionProvider)?.nasabah.peran ?? Peran.siswa;
+    final jenis = ref.watch(sessionProvider)?.nasabah.jenis ?? JenisNasabah.lainnya;
     final settings = ref.watch(loanSettingsProvider);
 
     return Scaffold(
@@ -30,33 +28,27 @@ class LoansPage extends ConsumerWidget {
           ],
         ),
       ),
-      body: flag == FeatureState.disabled
-          ? const EmptyState(
-              icon: Symbols.block,
-              title: 'Fitur Tidak Tersedia',
-              message: 'Layanan pinjaman sedang dinonaktifkan oleh pengelola Bank Mini.',
-            )
-          : switch (settings) {
-              AsyncData(:final value) => _Content(settings: value, peran: peran),
-              AsyncError(:final error) => ErrorState(
-                error: error,
-                onRetry: () => ref.invalidate(loanSettingsProvider),
-              ),
-              _ => const Center(child: CircularProgressIndicator()),
-            },
+      body: switch (settings) {
+        AsyncData(:final value) => _Content(settings: value, jenis: jenis),
+        AsyncError(:final error) => ErrorState(
+          error: error,
+          onRetry: () => ref.invalidate(loanSettingsProvider),
+        ),
+        _ => const Center(child: CircularProgressIndicator()),
+      },
     );
   }
 }
 
 class _Content extends ConsumerWidget {
-  const _Content({required this.settings, required this.peran});
+  const _Content({required this.settings, required this.jenis});
   final LoanSettings settings;
-  final Peran peran;
+  final JenisNasabah jenis;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notify = ref.watch(loansNotifyProvider);
-    final isGuru = peran == Peran.guru;
+    final isGuru = jenis == JenisNasabah.guru || jenis == JenisNasabah.karyawan;
     return ListView(
       padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.xl),
       children: [
