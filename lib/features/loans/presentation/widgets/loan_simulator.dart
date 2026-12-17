@@ -120,7 +120,7 @@ class _LoanSimulatorState extends State<LoanSimulator> {
                   label: Text('$t bln'),
                   selected: _tenor == t,
                   labelStyle: AppTypography.labelMd.copyWith(
-                    color: _tenor == t ? AppColors.white : AppColors.ink,
+                    color: _tenor == t ? AppColors.primaryHover : AppColors.ink,
                   ),
                   onSelected: (_) => setState(() => _tenor = t),
                 ),

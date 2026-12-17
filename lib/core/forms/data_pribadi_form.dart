@@ -230,7 +230,7 @@ class DataPribadiForm extends StatelessWidget {
               selected: controller.pilihan(field) == nilai,
               showCheckmark: false,
               labelStyle: AppTypography.labelMd.copyWith(
-                color: controller.pilihan(field) == nilai ? AppColors.white : AppColors.ink,
+                color: controller.pilihan(field) == nilai ? AppColors.primaryHover : AppColors.ink,
               ),
               onSelected: enabled ? (_) => controller.pilih(field, nilai) : null,
             ),
@@ -258,6 +258,8 @@ class DataPribadiForm extends StatelessWidget {
   }
 
   Future<void> _pilihTanggal(BuildContext context, DateTime? nilai) async {
+    // Tanpa ini keyboard isian sebelumnya muncul lagi setelah dialog ditutup.
+    FocusManager.instance.primaryFocus?.unfocus();
     final hariIni = sekarangWib();
     final kemarin = DateTime(hariIni.year, hariIni.month, hariIni.day - 1);
     final dipilih = await showDatePicker(

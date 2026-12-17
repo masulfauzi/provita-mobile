@@ -110,7 +110,7 @@ class AmountStep extends StatelessWidget {
                 selected: state.amount == q,
                 onSelected: (_) => onQuick(q),
                 labelStyle: AppTypography.labelMd.copyWith(
-                  color: state.amount == q ? AppColors.white : AppColors.ink,
+                  color: state.amount == q ? AppColors.primaryHover : AppColors.ink,
                 ),
               ),
           ],

@@ -92,6 +92,7 @@ void main() {
     await tap(tester, 'activation-confirm');
     expect(find.textContaining('Selesaikan dalam'), findsOneWidget);
     await isiData(tester);
+    periksaKontrasChipTerpilih(tester);
     await tap(tester, 'activation-submit');
     await tester.pumpAndSettle();
 

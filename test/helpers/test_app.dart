@@ -119,3 +119,18 @@ void layarPonsel(WidgetTester tester, {double tinggi = 2532}) {
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
 }
+
+/// Teks semua chip terpilih harus terbaca di atas warna pilihannya (WCAG AA 4,5:1).
+void periksaKontrasChipTerpilih(WidgetTester tester) {
+  final chips = find.byWidgetPredicate((w) => w is RawChip && w.selected);
+  expect(chips, findsWidgets);
+  for (final e in chips.evaluate()) {
+    final teks = tester.widget<RichText>(
+      find.descendant(of: find.byElementPredicate((x) => x == e), matching: find.byType(RichText)).last,
+    );
+    final a = teks.text.style!.color!.computeLuminance();
+    final b = ChipTheme.of(e).selectedColor!.computeLuminance();
+    final rasio = (a > b ? a + 0.05 : b + 0.05) / (a > b ? b + 0.05 : a + 0.05);
+    expect(rasio, greaterThanOrEqualTo(4.5), reason: '"${teks.text.toPlainText()}" sulit dibaca');
+  }
+}

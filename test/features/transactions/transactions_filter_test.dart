@@ -93,6 +93,7 @@ void main() {
     final awal = container.read(ringkasanMutasiProvider)!.totalMasukSen;
     await tapFilter(tester, 'masuk');
     await tapFilter(tester, 'koreksi');
+    periksaKontrasChipTerpilih(tester);
     expect(mata.query.last.arah, ArahTransaksi.masuk);
     expect(mata.query.last.kategori, KategoriTransaksi.koreksi);
     expect(tampil(tester).single.keterangan, 'Koreksi penarikan tunai');

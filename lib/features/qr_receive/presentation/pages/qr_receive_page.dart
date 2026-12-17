@@ -414,7 +414,7 @@ class _FixedAmountFormState extends State<_FixedAmountForm> {
                 label: Text(label),
                 selected: value == n,
                 labelStyle: AppTypography.labelMd.copyWith(
-                  color: value == n ? AppColors.white : AppColors.ink,
+                  color: value == n ? AppColors.primaryHover : AppColors.ink,
                 ),
                 onSelected: (_) => setState(() => _amount.text = '$n'),
               ),

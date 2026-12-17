@@ -35,7 +35,7 @@ class FilterChips extends StatelessWidget {
         ),
         selected: selected,
         onSelected: (_) => onTap(),
-        labelStyle: AppTypography.labelMd.copyWith(color: selected ? AppColors.white : AppColors.ink),
+        labelStyle: AppTypography.labelMd.copyWith(color: selected ? AppColors.primaryHover : AppColors.ink),
       ),
     );
 
@@ -74,7 +74,7 @@ class FilterChips extends StatelessWidget {
               leading: Icon(
                 TransactionVisual.kategori(k),
                 size: 16,
-                color: filter.kategori == k ? AppColors.white : AppColors.muted,
+                color: filter.kategori == k ? AppColors.primaryHover : AppColors.muted,
               ),
             ),
         ],
