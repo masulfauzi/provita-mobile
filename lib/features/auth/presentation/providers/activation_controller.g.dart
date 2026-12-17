@@ -40,7 +40,7 @@ final class ActivationControllerProvider extends $NotifierProvider<ActivationCon
   }
 }
 
-String _$activationControllerHash() => r'0f883d3a98e30f52965ae178ba528bbb389d0582';
+String _$activationControllerHash() => r'f5227dda6056738c876debf5bc672bf810c564c6';
 
 /// Aktivasi dua langkah. Token verifikasi hanya hidup di state ini.
 
