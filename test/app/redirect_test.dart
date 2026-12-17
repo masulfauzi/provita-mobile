@@ -54,6 +54,13 @@ void main() {
     expect(redirect(AppRoutes.activation, loggedIn: true), AppRoutes.home);
   });
 
+  test('deep link berskema: tujuan bertahan lewat layar kunci dan login', () {
+    const tautan = 'bankprovita://app/riwayat?rekening=a';
+    expect(redirect(tautan, locked: true), '/terkunci?from=%2Friwayat%3Frekening%3Da');
+    expect(redirect(tautan), '/login?from=%2Friwayat%3Frekening%3Da');
+    expect(redirect('/terkunci?from=%2Friwayat%3Frekening%3Da', loggedIn: true), '/riwayat?rekening=a');
+  });
+
   group('terkunci', () {
     test('semua tujuan ditahan dan diingat', () {
       expect(redirect('/riwayat?rekening=a', locked: true), '/terkunci?from=%2Friwayat%3Frekening%3Da');

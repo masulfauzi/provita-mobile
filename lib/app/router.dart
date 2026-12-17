@@ -106,7 +106,7 @@ String? resolveRedirect({
 
   String dengan(String path, String? tujuan) =>
       Uri(path: path, queryParameters: tujuan == null ? null : {'from': tujuan}).toString();
-  final from = isPublic || isLock ? _tujuan(uri) : uri.toString();
+  final from = isPublic || isLock ? _tujuan(uri) : _lokasi(uri);
 
   if (locked) return isLock ? null : dengan(AppRoutes.lock, from);
 
@@ -119,6 +119,10 @@ String? resolveRedirect({
 
   return isPublic || isLock ? from ?? AppRoutes.home : null;
 }
+
+/// Deep link datang lengkap dengan skema (`bankprovita://app/profil`); yang
+/// disimpan sebagai tujuan hanya path dan query-nya.
+String _lokasi(Uri uri) => Uri(path: uri.path, query: uri.hasQuery ? uri.query : null).toString();
 
 /// `from` yang aman: path di dalam aplikasi dan bukan halaman publik/kunci.
 String? _tujuan(Uri uri) {
