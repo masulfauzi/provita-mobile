@@ -164,14 +164,15 @@ class SessionController extends Notifier<Session?> {
   Future<void> end([LogoutReason reason = LogoutReason.manual]) async {
     if (state == null && !isLocked) return;
     final memori = state?.token;
-    ref.read(lastLogoutReasonProvider.notifier).set(reason);
-    state = null;
-    final token = memori ?? await _store.readToken();
-    await _store.deleteToken();
+    // Sebelum pindah layar, agar login tidak lagi mengisi No. HP yang dihapus.
     if (reason == LogoutReason.accountDeleted) {
       await _store.deleteSavedAccount();
       await _prefs.setBiometrikUntuk(null);
     }
+    ref.read(lastLogoutReasonProvider.notifier).set(reason);
+    state = null;
+    final token = memori ?? await _store.readToken();
+    await _store.deleteToken();
     _lock.set(null);
     await ref.read(privateFilesProvider).clear();
     final masihBerlaku = reason != LogoutReason.unauthorized && reason != LogoutReason.accountDeleted;

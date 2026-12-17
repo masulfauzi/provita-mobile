@@ -30,7 +30,13 @@ class SecurityPage extends ConsumerWidget {
 
     return SecureScreen(
       child: Scaffold(
-        appBar: AppBar(title: const Text('Keamanan Akun')),
+        appBar: AppBar(
+          title: const Text('Keamanan Akun'),
+          // Layar yang dibuka lewat deep link tidak punya halaman sebelumnya.
+          leading: BackButton(
+            onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.profile),
+          ),
+        ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xl),
           children: [

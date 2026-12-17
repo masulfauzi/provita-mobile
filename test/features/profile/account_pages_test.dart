@@ -78,6 +78,14 @@ void main() {
     expect((await server.profil(siswa.id))['kode_pos'], '50199');
   });
 
+  testWidgets('keamanan dari deep link: tombol kembali menuju profil', (tester) async {
+    await buka(tester, AppRoutes.security);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(key('security-password'), findsNothing);
+    expect(find.text('Data Pribadi'), findsOneWidget);
+  });
+
   testWidgets('hapus akun: butuh persetujuan dan password, lalu keluar', (tester) async {
     await container.read(preferencesProvider).setBiometrikUntuk(siswa.id);
     await buka(tester, AppRoutes.deleteAccount);
@@ -99,6 +107,7 @@ void main() {
     await hapus('Provita2026');
     expect(container.read(sessionProvider), isNull);
     expect(find.textContaining('Akun login sudah dihapus'), findsOneWidget);
+    expect(find.text(siswa.noHp), findsNothing, reason: 'No. HP yang dihapus tidak diisikan lagi');
     expect(container.read(preferencesProvider).biometrikUntuk, isNull);
     await expectLater(server.login(siswa.noHp, 'Provita2026'), throwsA(isA<Failure>()));
     // Data bank tetap ada: identitas yang sama bisa diaktivasi lagi.
