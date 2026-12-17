@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:share_plus/share_plus.dart';
 
-/// Bottom sheet "Bukti Mutasi Transaksi".
+/// Bottom sheet rincian satu mutasi.
 Future<void> showReceiptSheet(BuildContext context, Transaksi t, {Rekening? rekening}) =>
     showProvitaBottomSheet<void>(
       context: context,
@@ -23,12 +23,12 @@ class ReceiptSheet extends StatelessWidget {
   String _shareText() {
     final t = transaksi;
     return [
-      'Bukti Mutasi Bank Provita – SMKN 2 Semarang',
-      'Nominal: ${rupiahSigned(t.nominal, incoming: t.masuk)}',
-      '${t.masuk ? 'Pengirim' : 'Penerima'}: ${t.pihak ?? t.judul}',
+      'Rincian Mutasi Bank Provita – SMKN 2 Semarang',
+      'Nominal: ${rupiahSenSigned(t.nominalSen, incoming: t.masuk)}',
+      'Kategori: ${t.kategori.label}',
+      if (t.keterangan.isNotEmpty) 'Keterangan: ${t.keterangan}',
       'No. Referensi: ${t.referensi}',
       'Waktu: ${waktuLengkap(t.waktu)}',
-      'Status: ${t.status.label}',
     ].join('\n');
   }
 
@@ -41,10 +41,10 @@ class ReceiptSheet extends StatelessWidget {
       children: [
         Row(
           children: [
-            const TintedIcon(
-              icon: Symbols.check,
-              background: AppColors.successSoft,
-              foreground: AppColors.successInk,
+            TintedIcon(
+              icon: TransactionVisual.icon(t),
+              background: TransactionVisual.colors(t).$1,
+              foreground: TransactionVisual.colors(t).$2,
               size: 40,
               iconSize: 22,
             ),
@@ -53,8 +53,8 @@ class ReceiptSheet extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Bukti Mutasi Transaksi', style: AppTypography.titleMd),
-                  Text('Transaksi ${t.status.label} & Terverifikasi', style: AppTypography.bodySm),
+                  const Text('Rincian Mutasi', style: AppTypography.titleMd),
+                  Text(t.masuk ? 'Uang masuk' : 'Uang keluar', style: AppTypography.bodySm),
                 ],
               ),
             ),
@@ -73,19 +73,17 @@ class ReceiptSheet extends StatelessWidget {
             children: [
               const Text('Nominal Transaksi', style: AppTypography.bodySm),
               Text(
-                rupiahSigned(t.nominal, incoming: t.masuk),
+                rupiahSenSigned(t.nominalSen, incoming: t.masuk),
                 style: AppTypography.balance.copyWith(
-                  color: t.masuk ? AppColors.successInk : AppColors.ink,
+                  color: t.masuk ? AppColors.successInk : AppColors.dangerInk,
                   fontSize: 28,
                 ),
               ),
-              AppSpacing.gapXs,
-              const Text('Bank Mini SMKN 2 Semarang', style: AppTypography.labelSm),
             ],
           ),
         ),
         AppSpacing.gapMd,
-        _Row(label: t.masuk ? 'Pengirim' : 'Merchant / Penerima', value: t.pihak ?? t.judul),
+        _Row(label: 'Kategori', value: t.kategori.label),
         _Row(
           label: 'No. Referensi',
           value: t.referensi,
@@ -95,47 +93,30 @@ class ReceiptSheet extends StatelessWidget {
             icon: const Icon(Symbols.content_copy, size: 18, color: AppColors.primary),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: t.referensi));
-              messenger.showSnackBar(const SnackBar(content: Text('Teks berhasil disalin')));
+              messenger.showSnackBar(const SnackBar(content: Text('No. referensi disalin')));
             },
           ),
         ),
         _Row(label: 'Waktu Transaksi', value: waktuLengkap(t.waktu)),
-        _Row(label: 'Metode Transaksi', value: t.metode.isEmpty ? t.kategori.label : t.metode),
-        _Row(label: 'Sumber Dana', value: rekening?.nama ?? '-'),
-        _Row(label: 'Biaya Administrasi', value: t.biaya == 0 ? 'Gratis' : rupiah(t.biaya)),
-        if ((t.catatan ?? t.keterangan).isNotEmpty) ...[
-          AppSpacing.gapSm,
-          Container(
-            padding: const EdgeInsets.all(AppSpacing.gutter),
-            decoration: const BoxDecoration(color: AppColors.warningSoft, borderRadius: AppRadius.brMd),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Catatan / Keterangan:',
-                  style: AppTypography.labelSm.copyWith(color: AppColors.warningInk),
-                ),
-                Text(t.catatan ?? t.keterangan, style: AppTypography.bodyMd.copyWith(color: AppColors.ink)),
-              ],
-            ),
-          ),
-        ],
+        if (t.keterangan.isNotEmpty) _Row(label: 'Keterangan', value: t.keterangan),
+        _Row(
+          label: 'Rekening',
+          value: rekening == null ? '-' : '${rekening!.nama} ${samarkanRekening(rekening!.nomor)}',
+        ),
+        if (t.saldoSetelahSen != null)
+          _Row(label: 'Saldo setelah transaksi', value: rupiahSen(t.saldoSetelahSen!)),
+        if (t.petugas != null) _Row(label: 'Petugas', value: t.petugas!),
+        AppSpacing.gapMd,
+        const MessageBanner(
+          message: 'Ada yang tidak sesuai?',
+          detail: 'Sebutkan nomor referensi ini ke teller Bank Mini.',
+        ),
         AppSpacing.gapLg,
         PrimaryButton(
-          label: 'Bagikan Bukti Transaksi',
+          label: 'Bagikan Rincian',
           icon: Symbols.share,
-          onPressed: () => SharePlus.instance.share(ShareParams(text: _shareText(), subject: 'Bukti Mutasi')),
-        ),
-        AppSpacing.gapSm,
-        SecondaryButton(
-          label: 'Laporkan Masalah',
-          icon: Symbols.flag,
-          onPressed: () {
-            Navigator.of(context).pop();
-            messenger.showSnackBar(
-              SnackBar(content: Text('Laporan ${t.referensi} dikirim ke petugas Bank Mini.')),
-            );
-          },
+          onPressed: () =>
+              SharePlus.instance.share(ShareParams(text: _shareText(), subject: 'Rincian Mutasi')),
         ),
       ],
     );

@@ -3,26 +3,28 @@ import 'dart:async';
 import 'package:bank_provita/core/accounts/accounts_providers.dart';
 import 'package:bank_provita/core/entities/rekening.dart';
 import 'package:bank_provita/core/entities/transaksi.dart';
-import 'package:bank_provita/core/router/app_routes.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
 import 'package:bank_provita/core/utils/formatters.dart';
 import 'package:bank_provita/core/widgets/widgets.dart';
 import 'package:bank_provita/features/transactions/presentation/providers/transactions_providers.dart';
-import 'package:bank_provita/features/transactions/presentation/widgets/cashflow_summary.dart';
 import 'package:bank_provita/features/transactions/presentation/widgets/filter_bar.dart';
+import 'package:bank_provita/features/transactions/presentation/widgets/periode_sheet.dart';
 import 'package:bank_provita/features/transactions/presentation/widgets/receipt_sheet.dart';
-import 'package:clock/clock.dart';
+import 'package:bank_provita/features/transactions/presentation/widgets/rekening_koran_sheet.dart';
+import 'package:bank_provita/features/transactions/presentation/widgets/ringkasan_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 class TransactionsPage extends ConsumerStatefulWidget {
-  const TransactionsPage({this.initialRekeningId, super.key});
+  const TransactionsPage({this.initialRekeningId, this.bukaKoran = false, super.key});
 
   /// Dari query `?rekening=` (mis. tombol Rincian di beranda).
   final String? initialRekeningId;
+
+  /// Dari query `?koran=1`: langsung membuka unduh rekening koran.
+  final bool bukaKoran;
 
   @override
   ConsumerState<TransactionsPage> createState() => _TransactionsPageState();
@@ -37,6 +39,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   void initState() {
     super.initState();
     _applyInitialRekening();
+    if (widget.bukaKoran) _jadwalkanKoran();
     _scroll.addListener(_onScroll);
   }
 
@@ -44,6 +47,15 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   void didUpdateWidget(TransactionsPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.initialRekeningId != widget.initialRekeningId) _applyInitialRekening();
+    if (!oldWidget.bukaKoran && widget.bukaKoran) _jadwalkanKoran();
+  }
+
+  Future<void> _jadwalkanKoran() async {
+    await WidgetsBinding.instance.endOfFrame;
+    final rekening = mounted ? await ref.read(activeRekeningProvider.future).catchError((_) => null) : null;
+    if (mounted && rekening != null) {
+      await showRekeningKoranSheet(context, rekening, ref.read(mutasiFilterControllerProvider).periode);
+    }
   }
 
   void _applyInitialRekening() {
@@ -85,7 +97,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     final rekeningList = ref.watch(rekeningListProvider).value ?? const <Rekening>[];
     final active = ref.watch(activeRekeningProvider).value;
     final filter = ref.watch(mutasiFilterControllerProvider);
-    final ringkasan = ref.watch(ringkasanArusKasProvider).value;
+    final ringkasan = ref.watch(ringkasanMutasiProvider);
     final mutasi = ref.watch(mutasiListProvider);
     final filterCtrl = ref.read(mutasiFilterControllerProvider.notifier);
 
@@ -95,11 +107,13 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         child: RefreshIndicator(
           onRefresh: () async {
             ref
-              ..invalidate(mutasiListProvider)
-              ..invalidate(ringkasanArusKasProvider);
-            await ref
-                .read(mutasiListProvider.future)
-                .catchError((_) => const MutasiListState(items: [], page: 1, hasMore: false));
+              ..invalidate(rekeningListProvider)
+              ..invalidate(mutasiListProvider);
+            try {
+              await ref.read(mutasiListProvider.future);
+            } on Object {
+              // Error tampil lewat ErrorState.
+            }
           },
           child: CustomScrollView(
             controller: _scroll,
@@ -115,7 +129,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Riwayat Transaksi', style: AppTypography.headlineMd),
+                            const Text('Mutasi Rekening', style: AppTypography.headlineMd),
                             AppSpacing.gapXs,
                             _RekeningPicker(
                               active: active,
@@ -132,9 +146,12 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                           backgroundColor: AppColors.primarySoftStrong,
                           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
                         ),
-                        onPressed: () => context.push(AppRoutes.comingSoonFor('e-Koran / Unduh Mutasi')),
+                        key: const ValueKey('mutasi-koran'),
+                        onPressed: active == null
+                            ? null
+                            : () => showRekeningKoranSheet(context, active, filter.periode),
                         icon: const Icon(Symbols.download, size: 16),
-                        label: const Text('e-Koran'),
+                        label: const Text('PDF'),
                       ),
                     ],
                   ),
@@ -143,7 +160,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),
-                  child: CashflowSummary(ringkasan: ringkasan, periode: bulanTahun(filter.bulan)),
+                  child: RingkasanCard(ringkasan: ringkasan, rentang: filter.periode.rentang),
                 ),
               ),
               SliverToBoxAdapter(
@@ -158,26 +175,34 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                           onChanged: _onSearch,
                           textInputAction: TextInputAction.search,
                           decoration: const InputDecoration(
-                            hintText: 'Cari kantin, teman, nomor TRX...',
+                            hintText: 'Cari keterangan atau no. referensi',
                             prefixIcon: Icon(Symbols.search),
                           ),
                         ),
                       ),
-                      AppSpacing.gapSm,
+                    ],
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.gutter, AppSpacing.md, 0),
+                  child: Row(
+                    children: [
                       Material(
                         color: AppColors.hairline,
                         borderRadius: AppRadius.brMd,
                         child: InkWell(
-                          key: const ValueKey('mutasi-bulan'),
+                          key: const ValueKey('mutasi-periode'),
                           borderRadius: AppRadius.brMd,
-                          onTap: () => _pickBulan(context, filter.bulan),
+                          onTap: () => _pickPeriode(filter.periode),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter, vertical: 14),
                             child: Row(
                               children: [
                                 const Icon(Symbols.calendar_today, size: 18, color: AppColors.primary),
                                 AppSpacing.gapXs,
-                                Text(bulanTahun(filter.bulan), style: AppTypography.labelMd),
+                                Text(filter.periode.label, style: AppTypography.labelMd),
                                 const Icon(Symbols.arrow_drop_down, size: 20),
                               ],
                             ),
@@ -195,6 +220,11 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                     filter: filter,
                     onArah: filterCtrl.setArah,
                     onKategori: filterCtrl.setKategori,
+                    onSemua: () {
+                      filterCtrl
+                        ..setArah(null)
+                        ..setKategori(null);
+                    },
                   ),
                 ),
               ),
@@ -203,14 +233,14 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                   SliverToBoxAdapter(
                     child: EmptyState(
                       key: const ValueKey('mutasi-empty'),
-                      title: 'Belum Ada Transaksi',
-                      message:
-                          'Tidak ada catatan transaksi pada kategori atau filter tanggal ini. '
-                          'Mari gunakan Bank Provita di kantin atau koperasi SMKN 2!',
+                      title: filter.isDefault ? 'Belum Ada Transaksi' : 'Transaksi Tidak Ditemukan',
+                      message: value.query == null
+                          ? 'Anda belum punya rekening. Hubungi teller Bank Mini.'
+                          : filter.isDefault
+                          ? 'Tidak ada transaksi pada periode ini.'
+                          : 'Tidak ada transaksi yang cocok pada periode ini. Coba ubah filter atau pencarian.',
                       actionLabel: filter.isDefault ? null : 'Reset Filter',
                       onAction: _resetFilter,
-                      secondaryLabel: 'Scan QRIS Kantin',
-                      onSecondary: () => context.push(AppRoutes.scan),
                     ),
                   ),
                 ],
@@ -235,7 +265,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     for (final t in state.items) {
       groups.putIfAbsent(DateTime(t.waktu.year, t.waktu.month, t.waktu.day), () => []).add(t);
     }
-    final now = clock.now();
+    final now = sekarangWib();
     return [
       for (final MapEntry(key: day, value: items) in groups.entries) ...[
         SliverToBoxAdapter(
@@ -275,6 +305,14 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
             padding: EdgeInsets.all(AppSpacing.md),
             child: Center(child: CircularProgressIndicator()),
           ),
+        )
+      else if (state.loadMoreError != null)
+        SliverToBoxAdapter(
+          child: ErrorState(
+            error: state.loadMoreError!,
+            compact: true,
+            onRetry: () => ref.read(mutasiListProvider.notifier).loadMore(ulangi: true),
+          ),
         ),
     ];
   }
@@ -297,7 +335,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                 iconSize: 20,
               ),
               title: Text(r.nama),
-              subtitle: Text('${r.jenis.label} • ${samarkanNomor(r.nomor)}'),
+              subtitle: Text([formatRekening(r.nomor), if (r.ditutup) r.status.label].join(' • ')),
               trailing: r.id == active?.id
                   ? const Icon(Symbols.check_circle, color: AppColors.primary, fill: 1)
                   : null,
@@ -309,27 +347,9 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     if (picked != null) ref.read(selectedRekeningIdProvider.notifier).select(picked.id);
   }
 
-  Future<void> _pickBulan(BuildContext context, DateTime current) async {
-    final now = clock.now();
-    final months = [for (var i = 0; i < 6; i++) DateTime(now.year, now.month - i)];
-    final picked = await showProvitaBottomSheet<DateTime>(
-      context: context,
-      title: 'Pilih Periode',
-      builder: (context) => Column(
-        children: [
-          for (final m in months)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(DateFormat('MMMM y', 'id_ID').format(m)),
-              trailing: m.year == current.year && m.month == current.month
-                  ? const Icon(Symbols.check, color: AppColors.primary)
-                  : null,
-              onTap: () => Navigator.of(context).pop(m),
-            ),
-        ],
-      ),
-    );
-    if (picked != null) ref.read(mutasiFilterControllerProvider.notifier).setBulan(picked);
+  Future<void> _pickPeriode(Periode current) async {
+    final picked = await showPeriodeSheet(context, current);
+    if (picked != null) ref.read(mutasiFilterControllerProvider.notifier).setPeriode(picked);
   }
 }
 
@@ -356,7 +376,9 @@ class _RekeningPicker extends StatelessWidget {
               AppSpacing.gapXs,
               Flexible(
                 child: Text(
-                  active == null ? 'Memuat rekening…' : '${active!.nama} • ${samarkanNomor(active!.nomor)}',
+                  active == null
+                      ? 'Memuat rekening…'
+                      : '${active!.nama} • ${samarkanRekening(active!.nomor)}',
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelMd,
                 ),

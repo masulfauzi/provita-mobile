@@ -56,17 +56,17 @@ abstract class _$SelectedRekeningId extends $Notifier<String?> {
   }
 }
 
-/// Rekening aktif di layar riwayat.
+/// Rekening aktif di layar mutasi.
 
 @ProviderFor(activeRekening)
 final activeRekeningProvider = ActiveRekeningProvider._();
 
-/// Rekening aktif di layar riwayat.
+/// Rekening aktif di layar mutasi.
 
 final class ActiveRekeningProvider
     extends $FunctionalProvider<AsyncValue<Rekening?>, Rekening?, FutureOr<Rekening?>>
     with $FutureModifier<Rekening?>, $FutureProvider<Rekening?> {
-  /// Rekening aktif di layar riwayat.
+  /// Rekening aktif di layar mutasi.
   ActiveRekeningProvider._()
     : super(
         from: null,
@@ -92,7 +92,7 @@ final class ActiveRekeningProvider
   }
 }
 
-String _$activeRekeningHash() => r'8b6b0389fe49a5b470261fb593fac3ad744f249a';
+String _$activeRekeningHash() => r'0d1da0365800ec302d097ec912a59f687387668d';
 
 @ProviderFor(MutasiFilterController)
 final mutasiFilterControllerProvider = MutasiFilterControllerProvider._();
@@ -122,7 +122,7 @@ final class MutasiFilterControllerProvider extends $NotifierProvider<MutasiFilte
   }
 }
 
-String _$mutasiFilterControllerHash() => r'1ff57d73ea816b66aec89e63fe2defc095489a96';
+String _$mutasiFilterControllerHash() => r'524592dc082e40043b4b08bd3d1b78ee784e5eb6';
 
 abstract class _$MutasiFilterController extends $Notifier<MutasiFilter> {
   MutasiFilter build();
@@ -137,14 +137,14 @@ abstract class _$MutasiFilterController extends $Notifier<MutasiFilter> {
   }
 }
 
-/// Daftar mutasi berhalaman (infinite scroll).
+/// Daftar mutasi berhalaman (infinite scroll) beserta ringkasan periodenya.
 
 @ProviderFor(MutasiList)
 final mutasiListProvider = MutasiListProvider._();
 
-/// Daftar mutasi berhalaman (infinite scroll).
+/// Daftar mutasi berhalaman (infinite scroll) beserta ringkasan periodenya.
 final class MutasiListProvider extends $AsyncNotifierProvider<MutasiList, MutasiListState> {
-  /// Daftar mutasi berhalaman (infinite scroll).
+  /// Daftar mutasi berhalaman (infinite scroll) beserta ringkasan periodenya.
   MutasiListProvider._()
     : super(
         from: null,
@@ -164,9 +164,9 @@ final class MutasiListProvider extends $AsyncNotifierProvider<MutasiList, Mutasi
   MutasiList create() => MutasiList();
 }
 
-String _$mutasiListHash() => r'22cfed598587d5315396d5e53e43c27a45cbfa4d';
+String _$mutasiListHash() => r'c14f9b25a0497dd349cd3bb03da1e7535b003f65';
 
-/// Daftar mutasi berhalaman (infinite scroll).
+/// Daftar mutasi berhalaman (infinite scroll) beserta ringkasan periodenya.
 
 abstract class _$MutasiList extends $AsyncNotifier<MutasiListState> {
   FutureOr<MutasiListState> build();
@@ -186,35 +186,47 @@ abstract class _$MutasiList extends $AsyncNotifier<MutasiListState> {
   }
 }
 
-@ProviderFor(ringkasanArusKas)
-final ringkasanArusKasProvider = RingkasanArusKasProvider._();
+/// Ringkasan untuk rekening & periode yang sedang dipilih; `null` selama dimuat.
+/// Selama hanya filter yang berubah, nilai lama tetap benar dan tetap tampil.
 
-final class RingkasanArusKasProvider
-    extends $FunctionalProvider<AsyncValue<RingkasanArusKas>, RingkasanArusKas, FutureOr<RingkasanArusKas>>
-    with $FutureModifier<RingkasanArusKas>, $FutureProvider<RingkasanArusKas> {
-  RingkasanArusKasProvider._()
+@ProviderFor(ringkasanMutasi)
+final ringkasanMutasiProvider = RingkasanMutasiProvider._();
+
+/// Ringkasan untuk rekening & periode yang sedang dipilih; `null` selama dimuat.
+/// Selama hanya filter yang berubah, nilai lama tetap benar dan tetap tampil.
+
+final class RingkasanMutasiProvider
+    extends $FunctionalProvider<RingkasanMutasi?, RingkasanMutasi?, RingkasanMutasi?>
+    with $Provider<RingkasanMutasi?> {
+  /// Ringkasan untuk rekening & periode yang sedang dipilih; `null` selama dimuat.
+  /// Selama hanya filter yang berubah, nilai lama tetap benar dan tetap tampil.
+  RingkasanMutasiProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'ringkasanArusKasProvider',
+        name: r'ringkasanMutasiProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$ringkasanArusKasHash();
+  String debugGetCreateSourceHash() => _$ringkasanMutasiHash();
 
   @$internal
   @override
-  $FutureProviderElement<RingkasanArusKas> $createElement($ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
+  $ProviderElement<RingkasanMutasi?> $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
 
   @override
-  FutureOr<RingkasanArusKas> create(Ref ref) {
-    return ringkasanArusKas(ref);
+  RingkasanMutasi? create(Ref ref) {
+    return ringkasanMutasi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RingkasanMutasi? value) {
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<RingkasanMutasi?>(value));
   }
 }
 
-String _$ringkasanArusKasHash() => r'560402fa8d7a12aa8b1bfd3b7611afdf7831fd91';
+String _$ringkasanMutasiHash() => r'f0088d05a055673fa53a94d5608504dafee73ef9';

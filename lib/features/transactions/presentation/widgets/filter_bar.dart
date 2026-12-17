@@ -1,16 +1,24 @@
 import 'package:bank_provita/core/entities/transaksi.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
+import 'package:bank_provita/core/widgets/widgets.dart';
 import 'package:bank_provita/features/transactions/domain/entities/mutasi_filter.dart';
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
-/// Chip filter: Semua / Masuk / Keluar / kategori.
+/// Chip filter: Semua / Masuk / Keluar / kategori. Arah dan kategori bisa
+/// dipakai bersamaan.
 class FilterChips extends StatelessWidget {
-  const FilterChips({required this.filter, required this.onArah, required this.onKategori, super.key});
+  const FilterChips({
+    required this.filter,
+    required this.onArah,
+    required this.onKategori,
+    required this.onSemua,
+    super.key,
+  });
 
   final MutasiFilter filter;
   final ValueChanged<ArahTransaksi?> onArah;
   final ValueChanged<KategoriTransaksi?> onKategori;
+  final VoidCallback onSemua;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +50,7 @@ class FilterChips extends StatelessWidget {
       padding: AppSpacing.screen,
       child: Row(
         children: [
-          chip('semua', 'Semua', filter.arah == null && filter.kategori == null, () => onArah(null)),
+          chip('semua', 'Semua', filter.arah == null && filter.kategori == null, onSemua),
           chip(
             'masuk',
             'Masuk (+)',
@@ -52,23 +60,19 @@ class FilterChips extends StatelessWidget {
           ),
           chip(
             'keluar',
-            'Keluar (-)',
+            'Keluar (−)',
             filter.arah == ArahTransaksi.keluar,
             () => onArah(filter.arah == ArahTransaksi.keluar ? null : ArahTransaksi.keluar),
             leading: dot(AppColors.dangerInk),
           ),
-          for (final k in KategoriTransaksi.values)
+          for (final k in KategoriTransaksi.filter)
             chip(
               k.name,
               k.label,
               filter.kategori == k,
               () => onKategori(filter.kategori == k ? null : k),
               leading: Icon(
-                switch (k) {
-                  KategoriTransaksi.qris => Symbols.qr_code_2,
-                  KategoriTransaksi.transfer => Symbols.swap_horiz,
-                  KategoriTransaksi.kasir => Symbols.school,
-                },
+                TransactionVisual.kategori(k),
                 size: 16,
                 color: filter.kategori == k ? AppColors.white : AppColors.muted,
               ),

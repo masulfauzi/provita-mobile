@@ -2,8 +2,9 @@ import 'package:bank_provita/core/accounts/accounts_providers.dart';
 import 'package:bank_provita/core/entities/rekening.dart';
 import 'package:bank_provita/core/entities/transaksi.dart';
 import 'package:bank_provita/core/mock/mock_providers.dart';
+import 'package:bank_provita/core/result/result.dart';
+import 'package:bank_provita/core/utils/formatters.dart';
 import 'package:bank_provita/features/transactions/domain/entities/mutasi_filter.dart';
-import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -17,32 +18,27 @@ class SelectedRekeningId extends _$SelectedRekeningId {
   void select(String? id) => state = id;
 }
 
-/// Rekening aktif di layar riwayat.
+/// Rekening aktif di layar mutasi.
 @riverpod
 Future<Rekening?> activeRekening(Ref ref) async {
-  final list = await ref.watch(rekeningListProvider.future);
-  if (list.isEmpty) return null;
   final selected = ref.watch(selectedRekeningIdProvider);
-  return list.where((r) => r.id == selected).firstOrNull ??
-      list.where((r) => r.utama).firstOrNull ??
-      list.first;
+  final list = await ref.watch(rekeningListProvider.future);
+  return list.where((r) => r.id == selected).firstOrNull ?? list.pilihanAwal;
 }
 
 @riverpod
 class MutasiFilterController extends _$MutasiFilterController {
   @override
-  MutasiFilter build() {
-    final now = clock.now();
-    return MutasiFilter(bulan: DateTime(now.year, now.month));
+  MutasiFilter build() => MutasiFilter(periode: Periode.tigaBulanTerakhir(sekarangWib()));
+
+  void setArah(ArahTransaksi? arah) => state = state.copyWith(arah: () => arah);
+  void setKategori(KategoriTransaksi? kategori) => state = state.copyWith(kategori: () => kategori);
+  void setCari(String value) {
+    if (value.trim() != state.cari) state = state.copyWith(cari: value.trim());
   }
 
-  void setArah(ArahTransaksi? arah) =>
-      state = state.copyWith(arah: arah, clearArah: arah == null, clearKategori: true);
-  void setKategori(KategoriTransaksi? kategori) =>
-      state = state.copyWith(kategori: kategori, clearKategori: kategori == null, clearArah: true);
-  void setCari(String value) => state = state.copyWith(cari: value);
-  void setBulan(DateTime bulan) => state = state.copyWith(bulan: DateTime(bulan.year, bulan.month));
-  void reset() => state = MutasiFilter(bulan: state.bulan);
+  void setPeriode(Periode periode) => state = state.copyWith(periode: periode);
+  void reset() => state = MutasiFilter(periode: state.periode);
 }
 
 class MutasiListState {
@@ -50,73 +46,105 @@ class MutasiListState {
     required this.items,
     required this.page,
     required this.hasMore,
+    this.query,
+    this.ringkasan,
+    this.total = 0,
     this.loadingMore = false,
+    this.loadMoreError,
   });
 
   final List<Transaksi> items;
   final int page;
   final bool hasMore;
+
+  /// Filter yang menghasilkan [items]; `null` bila nasabah tidak punya rekening.
+  final MutasiQuery? query;
+  final RingkasanMutasi? ringkasan;
+  final int total;
   final bool loadingMore;
 
-  MutasiListState copyWith({List<Transaksi>? items, int? page, bool? hasMore, bool? loadingMore}) =>
-      MutasiListState(
-        items: items ?? this.items,
-        page: page ?? this.page,
-        hasMore: hasMore ?? this.hasMore,
-        loadingMore: loadingMore ?? this.loadingMore,
-      );
+  /// Gagal memuat halaman berikutnya; daftar yang sudah ada tetap tampil.
+  final Failure? loadMoreError;
+
+  MutasiListState _copy({
+    List<Transaksi>? items,
+    int? page,
+    bool? hasMore,
+    bool loadingMore = false,
+    Failure? loadMoreError,
+  }) => MutasiListState(
+    items: items ?? this.items,
+    page: page ?? this.page,
+    hasMore: hasMore ?? this.hasMore,
+    query: query,
+    ringkasan: ringkasan,
+    total: total,
+    loadingMore: loadingMore,
+    loadMoreError: loadMoreError,
+  );
 }
 
-/// Daftar mutasi berhalaman (infinite scroll).
+/// Daftar mutasi berhalaman (infinite scroll) beserta ringkasan periodenya.
 @riverpod
 class MutasiList extends _$MutasiList {
-  MutasiQuery? _query;
-
   @override
   Future<MutasiListState> build() async {
     ref.watch(dataRevisionProvider);
-    final rekening = await ref.watch(activeRekeningProvider.future);
     final filter = ref.watch(mutasiFilterControllerProvider);
+    final rekening = await ref.watch(activeRekeningProvider.future);
     if (rekening == null) return const MutasiListState(items: [], page: 1, hasMore: false);
-    _query = MutasiQuery(
+    final query = MutasiQuery(
       rekeningId: rekening.id,
-      bulan: filter.bulan,
+      periode: filter.periode,
       arah: filter.arah,
       kategori: filter.kategori,
       cari: filter.cari,
     );
-    final page = (await ref.read(accountsRepositoryProvider).getMutasi(_query!)).getOrThrow();
-    return MutasiListState(items: page.items, page: page.page, hasMore: page.hasMore);
+    final page = (await ref.read(accountsRepositoryProvider).getMutasi(query)).getOrThrow();
+    return MutasiListState(
+      items: page.items,
+      page: page.page,
+      hasMore: page.hasMore,
+      total: page.total,
+      query: query,
+      ringkasan: page.ringkasan,
+    );
   }
 
-  Future<void> loadMore() async {
+  /// [ulangi] memuat lagi halaman yang tadi gagal (hanya dari tombol, bukan gulir).
+  Future<void> loadMore({bool ulangi = false}) async {
     final current = state.value;
-    final query = _query;
-    if (current == null || query == null || !current.hasMore || current.loadingMore) return;
-    state = AsyncData(current.copyWith(loadingMore: true));
+    final query = current?.query;
+    if (state.isLoading || current == null || query == null || !current.hasMore || current.loadingMore) {
+      return;
+    }
+    if (current.loadMoreError != null && !ulangi) return;
+    state = AsyncData(current._copy(loadingMore: true));
     final result = await ref
         .read(accountsRepositoryProvider)
         .getMutasi(query.copyWith(page: current.page + 1));
-    if (!ref.mounted) return;
-    final page = result.valueOrNull;
-    state = AsyncData(
-      page == null
-          ? current.copyWith(loadingMore: false, hasMore: false)
-          : current.copyWith(
-              items: [...current.items, ...page.items],
-              page: page.page,
-              hasMore: page.hasMore,
-              loadingMore: false,
-            ),
-    );
+    // Filter atau rekening berganti selagi menunggu: hasil ini sudah basi.
+    if (!ref.mounted || state.isLoading || state.value?.query != query) return;
+    state = AsyncData(switch (result) {
+      Success(:final value) => current._copy(
+        // Transaksi baru bisa menggeser halaman, jadi buang yang sudah ada.
+        items: [...current.items, ...value.items.where((t) => !current.items.any((lama) => lama.id == t.id))],
+        page: value.page,
+        hasMore: value.hasMore,
+      ),
+      Err(:final failure) => current._copy(loadMoreError: failure),
+    });
   }
 }
 
+/// Ringkasan untuk rekening & periode yang sedang dipilih; `null` selama dimuat.
+/// Selama hanya filter yang berubah, nilai lama tetap benar dan tetap tampil.
 @riverpod
-Future<RingkasanArusKas> ringkasanArusKas(Ref ref) async {
-  ref.watch(dataRevisionProvider);
-  final rekening = await ref.watch(activeRekeningProvider.future);
-  final bulan = ref.watch(mutasiFilterControllerProvider.select((f) => f.bulan));
-  if (rekening == null) return const RingkasanArusKas(pemasukan: 0, pengeluaran: 0);
-  return (await ref.read(accountsRepositoryProvider).getRingkasan(rekening.id, bulan)).getOrThrow();
+RingkasanMutasi? ringkasanMutasi(Ref ref) {
+  final data = ref.watch(mutasiListProvider).value;
+  final rekening = ref.watch(activeRekeningProvider).value;
+  final periode = ref.watch(mutasiFilterControllerProvider.select((f) => f.periode));
+  final query = data?.query;
+  if (query == null || query.rekeningId != rekening?.id || query.periode != periode) return null;
+  return data!.ringkasan;
 }

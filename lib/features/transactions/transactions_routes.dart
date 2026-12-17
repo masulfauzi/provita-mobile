@@ -5,6 +5,9 @@ import 'package:go_router/go_router.dart';
 final transactionsRoutes = <RouteBase>[
   GoRoute(
     path: AppRoutes.transactions,
-    builder: (context, state) => TransactionsPage(initialRekeningId: state.uri.queryParameters['rekening']),
+    builder: (context, state) => TransactionsPage(
+      initialRekeningId: state.uri.queryParameters['rekening'],
+      bukaKoran: state.uri.queryParameters['koran'] == '1',
+    ),
   ),
 ];
