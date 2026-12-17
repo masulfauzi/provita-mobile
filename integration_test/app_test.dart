@@ -22,6 +22,9 @@ import '../test/helpers/test_app.dart';
 /// Jalankan:  `flutter test integration_test --flavor dev -d SIMULATOR_ID`
 /// Screenshot tiap layar disimpan di folder tmp aplikasi (`screens/`); di
 /// simulator iOS: `xcrun simctl get_app_container booted <bundle id> data`.
+///
+/// Emulator Android tanpa GPU bisa mati saat layar ditangkap; tambahkan
+/// `--dart-define=TANPA_SCREENSHOT=true` untuk melewatinya.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -29,6 +32,7 @@ void main() {
   /// (Di iOS, `binding.takeScreenshot` kadang menangkap launch screen,
   /// jadi layer render ditangkap langsung.)
   Future<void> shot(WidgetTester tester, String name) async {
+    if (const bool.fromEnvironment('TANPA_SCREENSHOT')) return;
     final view = tester.binding.renderViews.first;
     final layer = view.debugLayer;
     if (layer is! OffsetLayer) return;
