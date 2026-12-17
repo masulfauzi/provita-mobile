@@ -301,6 +301,8 @@ void main() {
 
   test('hapus akun: password salah ditolak, lalu akun hilang tetapi rekening bisa diaktivasi lagi', () async {
     final c = await masuk('081311112222', 'Ayu2026ok');
+    final token = c.read(sessionProvider)!.token;
+    final sebelum = (await rekening(c).getRekening()).getOrThrow();
     final salah = await profil(c).hapusAkun(password: 'salah');
     expect(gagal(salah).fieldErrors.keys, ['password']);
     (await profil(c).hapusAkun(password: 'Ayu2026ok')).getOrThrow();
@@ -308,5 +310,12 @@ void main() {
     expect((await auth(c).login(noHp: '081311112222', password: 'Ayu2026ok')).isSuccess, isFalse);
     final lagi = await auth(c).cekAktivasi(identitas: '0090025039', noRekening: '25039');
     expect(lagi.getOrThrow().nama, 'Ayu Lestari');
+
+    // Aktivasi ulang membuka rekening dan saldo yang sama; token lama tetap mati.
+    (await auth(c).aktivasi(token: lagi.getOrThrow().token, input: input())).getOrThrow();
+    final baru = await masuk('081311112222', 'Ayu2026ok');
+    final sesudah = (await rekening(baru).getRekening()).getOrThrow();
+    expect(sesudah.map((r) => (r.id, r.saldoSen)).toList(), sebelum.map((r) => (r.id, r.saldoSen)).toList());
+    await expectLater(c.read(sessionSourceProvider).me(token), throwsA(isA<Object>()));
   });
 }
