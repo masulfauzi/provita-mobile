@@ -12,5 +12,6 @@ abstract interface class ProfileRepository {
   Future<Result<String>> gantiNoHp({required String password, required String noHp, required String ulangi});
 
   /// Menghapus akun login saja; rekening dan transaksi tetap disimpan bank.
-  Future<Result<void>> hapusAkun({required String password});
+  /// Mengembalikan pesan server, karena langkah berikutnya bergantung pada saklar kode aktivasi.
+  Future<Result<String?>> hapusAkun({required String password});
 }

@@ -20,5 +20,6 @@ export 'shimmer_loading.dart';
 export 'states.dart';
 export 'status_badge.dart';
 export 'step_indicator.dart';
+export 'ticker.dart';
 export 'transaction_icons.dart';
 export 'transaction_tile.dart';

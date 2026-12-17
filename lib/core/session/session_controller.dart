@@ -56,6 +56,15 @@ class LastLogoutReason extends Notifier<LogoutReason?> {
   void set(LogoutReason? reason) => state = reason;
 }
 
+/// Pesan server tentang logout terakhir (hapus akun), pengganti teks bawaan di layar login.
+final pesanLogoutProvider = NotifierProvider<PesanLogout, String?>(PesanLogout.new);
+
+class PesanLogout extends Notifier<String?> {
+  @override
+  String? build() => null;
+  void set(String? pesan) => state = pesan;
+}
+
 class SessionController extends Notifier<Session?> {
   @override
   Session? build() => null;
@@ -160,7 +169,7 @@ class SessionController extends Notifier<Session?> {
 
   /// Mengakhiri sesi (juga dari keadaan terkunci): token lokal dihapus dan layar
   /// pindah ke login lebih dulu, lalu token dicabut di server.
-  Future<void> end([LogoutReason reason = LogoutReason.manual]) async {
+  Future<void> end([LogoutReason reason = LogoutReason.manual, String? pesan]) async {
     if (state == null && !_terkunci) return;
     final memori = state?.token;
     // Sebelum pindah layar, agar login tidak lagi mengisi No. HP yang dihapus.
@@ -169,6 +178,7 @@ class SessionController extends Notifier<Session?> {
       await _prefs.setBiometrikUntuk(null);
     }
     ref.read(lastLogoutReasonProvider.notifier).set(reason);
+    ref.read(pesanLogoutProvider.notifier).set(pesan);
     state = null;
     final token = memori ?? await _store.readToken();
     await _store.deleteToken();

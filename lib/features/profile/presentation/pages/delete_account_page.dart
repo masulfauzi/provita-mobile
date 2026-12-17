@@ -59,8 +59,8 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
     final session = ref.read(sessionProvider.notifier);
     final result = await ref.read(profileRepositoryProvider).hapusAkun(password: _password.text);
     switch (result) {
-      case Success():
-        await session.end(LogoutReason.accountDeleted);
+      case Success(:final value):
+        await session.end(LogoutReason.accountDeleted, value);
       case Err(:final failure):
         if (!mounted) return;
         setState(() {

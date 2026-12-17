@@ -7,7 +7,6 @@ import 'package:bank_provita/core/widgets/widgets.dart';
 import 'package:bank_provita/features/auth/presentation/providers/login_controller.dart';
 import 'package:bank_provita/features/auth/presentation/widgets/auth_help_sheets.dart';
 import 'package:bank_provita/features/auth/presentation/widgets/failure_banner.dart';
-import 'package:bank_provita/features/auth/presentation/widgets/ticker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -28,7 +27,9 @@ class _LoginPageState extends ConsumerState<LoginPage> with CountdownTicker {
   @override
   void initState() {
     super.initState();
+    final pesanServer = ref.read(pesanLogoutProvider);
     _info = switch (ref.read(lastLogoutReasonProvider)) {
+      _ when pesanServer != null => pesanServer,
       LogoutReason.timeout => 'Anda dikeluarkan otomatis karena tidak ada aktivitas selama 5 menit.',
       LogoutReason.unauthorized => 'Sesi berakhir. Silakan masuk kembali.',
       LogoutReason.accountDeleted =>
@@ -39,6 +40,7 @@ class _LoginPageState extends ConsumerState<LoginPage> with CountdownTicker {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       ref.read(lastLogoutReasonProvider.notifier).set(null);
+      ref.read(pesanLogoutProvider.notifier).set(null);
       _pakaiPrefill(ref.read(loginPrefillControllerProvider));
     });
   }
@@ -147,7 +149,7 @@ class _LoginPageState extends ConsumerState<LoginPage> with CountdownTicker {
                           AppSpacing.gapLg,
                           PrimaryButton(
                             key: const ValueKey('login-submit'),
-                            label: state.terkunci ? 'Tunggu ${state.lock!.sisaDetik} detik' : 'Masuk',
+                            label: state.terkunci ? 'Tunggu ${state.lock!.sisaTeks}' : 'Masuk',
                             loading: state.loading,
                             onPressed: state.terkunci ? null : _submit,
                           ),

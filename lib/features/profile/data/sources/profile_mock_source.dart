@@ -37,5 +37,6 @@ class ProfileMockSource implements ProfileSource {
       );
 
   @override
-  Future<void> hapusAkun({required String password}) => server.request(() => store.hapusAkun(_id, password));
+  Future<String?> hapusAkun({required String password}) =>
+      server.request(() => store.hapusAkun(_id, password));
 }

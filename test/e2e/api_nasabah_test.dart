@@ -22,12 +22,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/test_app.dart';
+import 'panel_teller.dart';
 
 /// Repository sungguhan terhadap backend `provita-web` lokal dengan seeder
 /// `APP_ENV=local` yang **baru** (data berubah selama test). Dilewati kecuali:
 ///
 /// `flutter test test/e2e --dart-define=E2E_API=http://127.0.0.1:8000/api/v1`
+///
+/// Bila server memakai `IB_KODE_AKTIVASI_WAJIB=true`, tambahkan
+/// `--dart-define=E2E_TELLER_PASSWORD=<SEED_TELLER_PASSWORD>`: kode diterbitkan lewat panel teller.
 const _api = String.fromEnvironment('E2E_API');
+const _passwordTeller = String.fromEnvironment('E2E_TELLER_PASSWORD');
+const _kodeWajib = _passwordTeller != '';
 
 void main() {
   if (_api.isEmpty) {
@@ -74,6 +80,9 @@ void main() {
     return c;
   }
 
+  Future<String?> kodeAyu({bool ganti = false}) async =>
+      _kodeWajib ? await PanelTeller(_api, _passwordTeller).terbitkanKode('Ayu Lestari', ganti: ganti) : null;
+
   const rizky = '081234567890';
   const awal = 'Provita2026';
   const data = DataPribadi({
@@ -96,11 +105,28 @@ void main() {
   test('aktivasi: cek gagal, cek berhasil, error per field, berhasil, tidak bisa diulang', () async {
     final c = await perangkat();
     final repo = auth(c);
-    final salah = gagal(await repo.cekAktivasi(identitas: '0090025039', noRekening: '999'));
+    Future<Result<HasilCekAktivasi>> cek(String? kode, [String rek = '25039']) =>
+        repo.cekAktivasi(identitas: '0090025039', noRekening: rek, kodeAktivasi: kode);
+    final kode = await kodeAyu();
+    if (_kodeWajib) {
+      final kosong = gagal(await cek(null));
+      expect(kosong.fieldErrors.keys, ['kode_aktivasi']);
+      expect(kosong.sisaPercobaan, isNull);
+    }
+    final salah = gagal(await cek(kode, '999'));
     expect(salah.fieldErrors.keys, ['identitas']);
     expect(salah.sisaPercobaan, 4);
 
-    final hasil = (await repo.cekAktivasi(identitas: '0090025039', noRekening: '25039')).getOrThrow();
+    var hasil = (await cek(kode)).getOrThrow();
+    if (_kodeWajib) {
+      // Teller menerbitkan kode baru di antara kedua langkah: token langkah 1 ikut gugur.
+      final pengganti = await kodeAyu(ganti: true);
+      final gugur = gagal(await repo.aktivasi(token: hasil.token, input: input()));
+      expect(gugur.kode, KodeError.verifikasiDiperlukan);
+      final lama = gagal(await cek(kode));
+      expect(lama.fieldErrors['identitas'], contains('dan kode aktivasi'));
+      hasil = (await cek(pengganti)).getOrThrow();
+    }
     expect(hasil.nama, 'Ayu Lestari');
     expect(hasil.wajibWali, isTrue);
     expect(hasil.sisaWaktu.inMinutes, inInclusiveRange(14, 15));
@@ -122,8 +148,7 @@ void main() {
 
     // Token tidak hangus karena validasi gagal.
     expect((await repo.aktivasi(token: hasil.token, input: input())).getOrThrow(), '081311112222');
-    final lagi = await repo.cekAktivasi(identitas: '0090025039', noRekening: '25039');
-    expect(gagal(lagi).kode, KodeError.sudahAktivasi);
+    expect(gagal(await cek(_kodeWajib ? 'ZZZZ2222' : null)).kode, KodeError.sudahAktivasi);
 
     final s = (await repo.login(noHp: '+62 813-1111-2222', password: 'Ayu2026ok')).getOrThrow();
     expect(s.nasabah.jenis, JenisNasabah.siswa);
@@ -305,10 +330,13 @@ void main() {
     final sebelum = (await rekening(c).getRekening()).getOrThrow();
     final salah = await profil(c).hapusAkun(password: 'salah');
     expect(gagal(salah).fieldErrors.keys, ['password']);
-    (await profil(c).hapusAkun(password: 'Ayu2026ok')).getOrThrow();
+    final pesan = (await profil(c).hapusAkun(password: 'Ayu2026ok')).getOrThrow();
+    expect(pesan, contains('sudah dihapus'));
+    expect(pesan, contains(_kodeWajib ? 'minta kode aktivasi baru ke teller' : 'aktivasi lagi kapan saja'));
     await c.read(sessionProvider.notifier).end(LogoutReason.accountDeleted);
     expect((await auth(c).login(noHp: '081311112222', password: 'Ayu2026ok')).isSuccess, isFalse);
-    final lagi = await auth(c).cekAktivasi(identitas: '0090025039', noRekening: '25039');
+    final lagi = await auth(c)
+        .cekAktivasi(identitas: '0090025039', noRekening: '25039', kodeAktivasi: await kodeAyu());
     expect(lagi.getOrThrow().nama, 'Ayu Lestari');
 
     // Aktivasi ulang membuka rekening dan saldo yang sama; token lama tetap mati.
@@ -318,4 +346,33 @@ void main() {
     expect(sesudah.map((r) => (r.id, r.saldoSen)).toList(), sebelum.map((r) => (r.id, r.saldoSen)).toList());
     await expectLater(c.read(sessionSourceProvider).me(token), throwsA(isA<Object>()));
   });
+
+  test('password saat ini salah 20 kali: 429 sampai satu jam untuk ketiga layar akun', () async {
+    final c = await masuk('081234567891', awal);
+    // Batas lain (10 permintaan per menit) bisa lebih dulu menjawab 429: tunggu lalu lanjutkan.
+    var salah = 0;
+    late Failure f;
+    while (true) {
+      f = gagal(await profil(c).hapusAkun(password: 'salah'));
+      if (f.type == FailureType.rateLimited) {
+        if (f.retryAfter! > const Duration(minutes: 1)) break;
+        await Future<void>.delayed(f.retryAfter! + const Duration(seconds: 1));
+        continue;
+      }
+      expect(f.fieldErrors.keys, ['password']);
+      salah++;
+      expect(salah, lessThanOrEqualTo(20));
+    }
+    expect(salah, 20);
+    expect(f.retryAfter!.inSeconds, inInclusiveRange(61, 3600));
+    await Future<void>.delayed(const Duration(seconds: 61));
+    final hp = await profil(c).gantiNoHp(password: awal, noHp: '085700002222', ulangi: '085700002222');
+    final pw = await profil(c).gantiPassword(lama: awal, baru: 'Baru2026x', ulangi: 'Baru2026x');
+    for (final r in <Result<Object?>>[hp, pw]) {
+      expect(gagal(r).type, FailureType.rateLimited);
+      expect(gagal(r).retryAfter!.inSeconds, inInclusiveRange(61, 3600));
+    }
+    // Sesi yang sudah ada tidak terganggu.
+    expect((await rekening(c).getRekening()).isSuccess, isTrue);
+  }, timeout: const Timeout(Duration(minutes: 6)));
 }

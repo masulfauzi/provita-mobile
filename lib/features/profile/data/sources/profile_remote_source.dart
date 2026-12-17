@@ -34,6 +34,12 @@ class ProfileRemoteSource implements ProfileSource {
   }
 
   @override
-  Future<void> hapusAkun({required String password}) =>
-      dio.post<dynamic>('/nasabah/akun/hapus', data: {'password': password});
+  Future<String?> hapusAkun({required String password}) async {
+    final res = await dio.post<dynamic>('/nasabah/akun/hapus', data: {'password': password});
+    // Akun sudah terhapus: pesan yang tidak terbaca tidak boleh dianggap gagal.
+    return switch (res.data) {
+      {'message': final String pesan} when pesan.isNotEmpty => pesan,
+      _ => null,
+    };
+  }
 }

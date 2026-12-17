@@ -12,7 +12,6 @@ import 'package:bank_provita/features/auth/presentation/providers/login_controll
 import 'package:bank_provita/features/auth/presentation/widgets/auth_help_sheets.dart';
 import 'package:bank_provita/features/auth/presentation/widgets/failure_banner.dart';
 import 'package:bank_provita/features/auth/presentation/widgets/kode_aktivasi_formatter.dart';
-import 'package:bank_provita/features/auth/presentation/widgets/ticker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -278,7 +277,7 @@ class _ActivationPageState extends ConsumerState<ActivationPage> with CountdownT
     AppSpacing.gapLg,
     PrimaryButton(
       key: const ValueKey('activation-check'),
-      label: state.terkunci ? 'Tunggu ${state.lock!.sisaDetik} detik' : 'Periksa Data',
+      label: state.terkunci ? 'Tunggu ${state.lock!.sisaTeks}' : 'Periksa Data',
       loading: state.loading,
       onPressed: state.terkunci ? null : _cek,
     ),
@@ -417,7 +416,7 @@ class _ActivationPageState extends ConsumerState<ActivationPage> with CountdownT
       AppSpacing.gapLg,
       PrimaryButton(
         key: const ValueKey('activation-submit'),
-        label: state.terkunci ? 'Tunggu ${state.lock!.sisaDetik} detik' : 'Aktifkan Akun',
+        label: state.terkunci ? 'Tunggu ${state.lock!.sisaTeks}' : 'Aktifkan Akun',
         loading: state.loading,
         onPressed: state.terkunci ? null : () => _kirim(hasil),
       ),

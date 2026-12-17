@@ -190,6 +190,21 @@ void main() {
       expect(find.text('Ayu Lestari'), findsOneWidget);
     });
 
+    testWidgets('kode tidak berlaku lagi di antara kedua langkah: ulang dari verifikasi', (tester) async {
+      await buka(tester);
+      await verifikasi(tester);
+      await tap(tester, 'activation-confirm');
+      await isiData(tester);
+      // Langkah 1 lolos tanpa kode, lalu sekolah menyalakan saklar.
+      server.kodeAktivasiWajib = true;
+      await tap(tester, 'activation-submit');
+      expect(find.textContaining('Ulangi verifikasi'), findsOneWidget);
+      expect(key('activation-kode'), findsOneWidget);
+      await verifikasi(tester, kode: 'AYU2-5K7M');
+      await tap(tester, 'activation-confirm');
+      expect(tester.widget<TextField>(key('field-alamat_jalan')).controller!.text, 'Jl. Contoh 1');
+    });
+
     testWidgets('kode salah ketik ditolak tanpa menghabiskan percobaan', (tester) async {
       server.kodeAktivasiWajib = true;
       await buka(tester);

@@ -1,9 +1,9 @@
 import 'package:bank_provita/core/result/result.dart';
 import 'package:bank_provita/core/utils/formatters.dart';
+import 'package:bank_provita/core/utils/retry_lock.dart';
 import 'package:bank_provita/core/utils/validators.dart';
 import 'package:bank_provita/features/auth/domain/entities/aktivasi.dart';
 import 'package:bank_provita/features/auth/presentation/providers/auth_providers.dart';
-import 'package:bank_provita/features/auth/presentation/providers/retry_lock.dart';
 import 'package:clock/clock.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

@@ -10,6 +10,7 @@ Future<void> bukaKebijakanPrivasi(BuildContext context, String url) async {
   } on Exception {
     // Ditangani di bawah, sama seperti perangkat tanpa browser.
   }
-  if (!terbuka)
+  if (!terbuka) {
     messenger.showSnackBar(SnackBar(content: Text('Tidak bisa membuka browser. Alamatnya: $url')));
+  }
 }

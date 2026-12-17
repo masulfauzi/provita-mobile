@@ -106,12 +106,46 @@ void main() {
 
     await hapus('Provita2026');
     expect(container.read(sessionProvider), isNull);
-    expect(find.textContaining('Akun login sudah dihapus'), findsOneWidget);
+    expect(find.textContaining('sudah dihapus'), findsOneWidget);
+    expect(find.textContaining('Anda bisa aktivasi lagi kapan saja.'), findsOneWidget);
     expect(find.text(siswa.noHp), findsNothing, reason: 'No. HP yang dihapus tidak diisikan lagi');
     expect(container.read(preferencesProvider).biometrikUntuk, isNull);
     await expectLater(server.login(siswa.noHp, 'Provita2026'), throwsA(isA<Failure>()));
     // Data bank tetap ada: identitas yang sama bisa diaktivasi lagi.
     expect((await server.cekAktivasi('0075849201', '25101'))['nama'], siswa.nama);
+  });
+
+  testWidgets('hapus akun saat kode wajib: login menampilkan pesan server tentang kode baru', (tester) async {
+    container.read(mockServerProvider).kodeAktivasiWajib = true;
+    await buka(tester, AppRoutes.deleteAccount);
+    await tester.tap(key('delete-paham'));
+    await tester.pumpAndSettle();
+    await kirim(tester, {'password': 'Provita2026'});
+    await tester.tap(key('delete-confirm'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('minta kode aktivasi baru ke teller'), findsOneWidget);
+    expect(container.read(pesanLogoutProvider), isNull, reason: 'hanya tampil sekali');
+  });
+
+  testWidgets('password salah 20 kali: 429 satu jam dengan hitung mundur yang berjalan', (tester) async {
+    for (var i = 0; i < 20; i++) {
+      await expectLater(server.hapusAkun(siswa.id, 'salah'), throwsA(isA<Failure>()));
+    }
+    // Dihitung bersama: ganti No. HP dan ganti password ikut tertahan.
+    await buka(tester, AppRoutes.changePhone);
+    await kirim(tester, {
+      'no_hp': '085700001111',
+      'no_hp_confirmation': '085700001111',
+      'password': 'Provita2026',
+    });
+    expect(find.textContaining('Terlalu banyak percobaan'), findsOneWidget);
+    String sisa() => tester.widget<Text>(find.textContaining('Coba lagi dalam')).data!;
+    expect(sisa(), matches(RegExp('^Coba lagi dalam (59|60) menit')));
+    await tester.pump(const Duration(minutes: 2));
+    expect(sisa(), matches(RegExp('^Coba lagi dalam (57|58) menit')));
+    expect(container.read(sessionProvider)!.nasabah.noHp, siswa.noHp);
+    await container.read(sessionProvider.notifier).end();
+    await tester.pumpAndSettle();
   });
 
   testWidgets('riwayat login menampilkan perangkat', (tester) async {

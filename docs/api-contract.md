@@ -9,10 +9,9 @@ Acuan utama ada di repo `provita-web`. Bila dokumen ini berbeda dengan acuan, ik
 - `docs/openapi/nasabah.yaml` (OpenAPI, dijaga test agar sinkron dengan route dan respons);
 - `docs/api-nasabah.md` (penjelasan alur dan aturan).
 
-Dokumen ini mengikuti `provita-web` commit `276feb7`. Semua endpoint di bawah sudah tersedia di sana
-dan dipakai aplikasi; `test/e2e` menjalankannya terhadap backend lokal (lihat README). Pengecualian:
-`kode_aktivasi` ditambahkan sesudah commit itu menurut kontrak yang disepakati 17 Des 2026, dan belum diuji
-aplikasi ini terhadap backend sungguhan.
+Dokumen ini mengikuti `provita-web` commit `b9227cd`. Semua endpoint di bawah sudah tersedia di sana
+dan dipakai aplikasi; `test/e2e` menjalankannya terhadap backend lokal (lihat README), dengan kode aktivasi
+wajib maupun tidak.
 
 ## Konvensi
 
@@ -79,7 +78,8 @@ dengan password lama. Ganti password mengeluarkan perangkat lain; perangkat ini 
 
 `POST /nasabah/akun/hapus` menghapus akun login, riwayat login, dan semua token. Data nasabah, rekening,
 dan transaksi tetap; nasabah bisa aktivasi lagi, juga dengan No. HP yang sama, dengan kode aktivasi baru bila diwajibkan. Password salah
-dijawab `422` dengan `errors.password`.
+dijawab `422` dengan `errors.password`. Aplikasi menampilkan `message` dari server di layar login, karena kalimat
+terakhirnya bergantung pada saklar kode aktivasi.
 
 Lupa password atau kehilangan No. HP: teller mereset akun, lalu nasabah aktivasi ulang. Tidak ada
 endpoint lupa password.
@@ -129,7 +129,8 @@ nilainya, jadi isian boleh dikosongkan dan server yang menolak.
 | `true` | Identitas + rekening cocok dan akun sudah ada | `409 SUDAH_AKTIVASI` |
 
 - Setelah akun direset teller atau dihapus nasabah, kode lama tidak berlaku; nasabah meminta kode baru.
-- Langkah 2 tidak berubah.
+- Kode baru dihabiskan saat langkah 2 berhasil. Bila di antaranya kode diganti teller, kedaluwarsa, atau saklar baru
+  dinyalakan, langkah 2 dijawab `403 VERIFIKASI_DIPERLUKAN` dan aplikasi kembali ke langkah 1; isian data pribadi tetap ada.
 - Kode yang jelas salah ketik (bukan 8 karakter, atau memuat I, L, O, 0, 1) ditolak aplikasi sebelum dikirim agar
   tidak menghabiskan percobaan.
 - Kode hanya hidup di isian layar aktivasi: tidak disimpan, dan disamarkan di log.
@@ -231,15 +232,18 @@ dikirim; No. HP diganti lewat `PUT /nasabah/no-hp`.
 | `5xx` | – | Pesan gangguan server |
 
 - Login dan `aktivasi/cek` yang gagal menambahkan `sisa_percobaan` pada `422`, dan `retry_after`
-  pada `429`. `429` dari endpoint lain hanya membawa header.
+  pada `429`. `sisa_percobaan` mengikuti batas yang paling dekat habis.
+- `429` karena terlalu sering salah password saat ini juga membawa `retry_after`; `429` dari batas permintaan umum
+  hanya membawa header. `retry_after` bisa sampai 3600 detik, jadi hitung mundur ditulis dalam menit dan detik.
 - Pesan gagal login dan cek aktivasi sengaja sama untuk semua penyebab.
 
 Batas permintaan:
 
 | Endpoint | Batas |
 | --- | --- |
-| Login | 5 gagal per menit per No. HP + IP |
-| `aktivasi/cek` | 5 gagal per menit per identitas + IP |
+| Login | 5 gagal per menit per No. HP + IP, dan 20 gagal per 60 menit per No. HP dari semua IP |
+| `aktivasi/cek` | 5 gagal per menit per identitas + IP; saat kode wajib juga 15 gagal per 5 menit per identitas |
+| Salah password saat ini (`password`, `no-hp`, `akun/hapus`, dihitung bersama) | 20 per 60 menit per akun |
 | `aktivasi`, `password`, `no-hp`, `akun/hapus`, `mutasi.pdf` | 10 per menit |
 | Semua endpoint yang membutuhkan login | 60 per menit per akun |
 

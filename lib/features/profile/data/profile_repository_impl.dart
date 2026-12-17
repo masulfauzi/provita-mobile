@@ -26,7 +26,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }) => guardCall(() => source.gantiNoHp(password: password, noHp: noHp, ulangi: ulangi));
 
   @override
-  Future<Result<void>> hapusAkun({required String password}) async {
+  Future<Result<String?>> hapusAkun({required String password}) async {
     final result = await guardCall(() => source.hapusAkun(password: password));
     return switch (result) {
       // Server versi lama belum punya endpoint ini.

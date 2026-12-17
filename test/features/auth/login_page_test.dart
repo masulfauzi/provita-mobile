@@ -69,10 +69,10 @@ void main() {
     await masuk(tester, '081234567801', 'Provita2026');
     expect(container.read(sessionProvider), isNull);
     expect(find.textContaining('Terlalu banyak percobaan'), findsOneWidget);
-    expect(find.textContaining(RegExp(r'^Tunggu \d+ detik$')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^Tunggu (1 menit|\d+ detik)')), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 61));
-    expect(find.textContaining(RegExp(r'Tunggu \d+ detik')), findsNothing);
+    expect(find.textContaining(RegExp(r'^Tunggu \d')), findsNothing);
     expect(find.text('Silakan coba lagi sekarang.'), findsOneWidget);
     await masuk(tester, '081234567801', 'Provita2026');
     expect(container.read(sessionProvider), isNotNull);

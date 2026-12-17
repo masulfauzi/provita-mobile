@@ -23,8 +23,10 @@ class MockNasabahStore {
 
   Map<String, String> get _token => server.state('nasabah.token', () => <String, String>{});
   Set<String> get _dicabut => server.state('nasabah.dicabut', () => <String>{});
-  Map<String, (String, DateTime)> get _aktivasi =>
-      server.state('nasabah.aktivasi', () => <String, (String, DateTime)>{});
+
+  /// Token → pemilik, batas waktu, dan kode yang dipakai di langkah 1.
+  Map<String, (String, DateTime, String?)> get _aktivasi =>
+      server.state('nasabah.aktivasi', () => <String, (String, DateTime, String?)>{});
   Map<String, List<DateTime>> get _gagal => server.state('nasabah.gagal', () => <String, List<DateTime>>{});
 
   Future<List<Map<String, dynamic>>> _users() async {
@@ -52,13 +54,12 @@ class MockNasabahStore {
     ...tambahan,
   });
 
-  /// 5 kali gagal per menit per kunci, seperti rate limiter server.
-  void _cekBatas(String kunci) {
+  /// Bawaan 5 kali gagal per menit per kunci, seperti rate limiter server.
+  void _cekBatas(String kunci, {int maks = _maksGagal, Duration jendela = const Duration(minutes: 1)}) {
     final now = server.now();
-    final gagal = _gagal.putIfAbsent(kunci, () => [])
-      ..removeWhere((t) => now.difference(t) >= const Duration(minutes: 1));
-    if (gagal.length >= _maksGagal) {
-      final sisa = const Duration(minutes: 1) - now.difference(gagal.first);
+    final gagal = _gagal.putIfAbsent(kunci, () => [])..removeWhere((t) => now.difference(t) >= jendela);
+    if (gagal.length >= maks) {
+      final sisa = jendela - now.difference(gagal.first);
       _tolak(429, {'retry_after': sisa.inSeconds + 1});
     }
   }
@@ -66,6 +67,19 @@ class MockNasabahStore {
   Never _catatGagal(String kunci, String field, String pesan) {
     final gagal = _gagal.putIfAbsent(kunci, () => [])..add(server.now());
     _validasi({field: pesan}, {'sisa_percobaan': _maksGagal - gagal.length});
+  }
+
+  /// Password saat ini untuk ganti password, ganti No. HP, dan hapus akun:
+  /// 20 kali salah per jam, dihitung bersama.
+  bool _passwordCocok(Map<String, dynamic> u, Object? password) {
+    final kunci = 'konfirmasi:${u['id']}';
+    _cekBatas(kunci, maks: 20, jendela: const Duration(hours: 1));
+    if (password != u['password']) {
+      _gagal[kunci]!.add(server.now());
+      return false;
+    }
+    _gagal.remove(kunci);
+    return true;
   }
 
   Future<Map<String, dynamic>> _me(Map<String, dynamic> u) async => {
@@ -137,7 +151,7 @@ class MockNasabahStore {
     if (wajibKode && cocok['kode_aktivasi'] != kode) _catatGagal('cek:$kunci', 'identitas', pesan);
     final token = server.issueToken('aktivasi');
     final sampai = server.now().add(_masaAktivasi);
-    _aktivasi[token] = (cocok['id'] as String, sampai);
+    _aktivasi[token] = (cocok['id'] as String, sampai, wajibKode ? kode : null);
     return {
       'nama': cocok['nama'],
       'kelas': cocok['kelas'],
@@ -155,18 +169,20 @@ class MockNasabahStore {
     'kode': 'SUDAH_AKTIVASI',
   });
 
+  Never _verifikasiUlang() => _tolak(403, {
+    'message':
+        'Sesi aktivasi tidak ditemukan atau sudah kedaluwarsa. '
+        'Ulangi verifikasi NISN/No. nasabah dan nomor rekening.',
+    'kode': 'VERIFIKASI_DIPERLUKAN',
+  });
+
   Future<String> aktivasi(Map<String, dynamic> body) async {
-    final (id, sampai) = _aktivasi[body['aktivasi_token']] ?? ('', DateTime(0));
-    if (id.isEmpty || !server.now().isBefore(sampai)) {
-      _tolak(403, {
-        'message':
-            'Sesi aktivasi tidak ditemukan atau sudah kedaluwarsa. '
-            'Ulangi verifikasi NISN/No. nasabah dan nomor rekening.',
-        'kode': 'VERIFIKASI_DIPERLUKAN',
-      });
-    }
+    final (id, sampai, kode) = _aktivasi[body['aktivasi_token']] ?? ('', DateTime(0), null);
+    if (id.isEmpty || !server.now().isBefore(sampai)) _verifikasiUlang();
     final user = (await _users()).firstWhere((u) => u['id'] == id);
     if (user['password'] != null) _sudahAktivasi();
+    // Kode diganti teller, atau saklar baru dinyalakan, di antara kedua langkah.
+    if (server.kodeAktivasiWajib && (kode == null || user['kode_aktivasi'] != kode)) _verifikasiUlang();
     final hp = normalisasiHp('${body['no_hp'] ?? ''}');
     final errors = {
       ..._cekProfil(body, wajibWali: user['jenis_nasabah'] == 'siswa'),
@@ -277,7 +293,7 @@ class MockNasabahStore {
   Future<void> gantiPassword(String? id, Map<String, dynamic> body, {String? tokenIni}) async {
     final u = await _pemilik(id);
     final errors = {
-      if (body['password_lama'] != u['password']) 'password_lama': 'Password saat ini salah.',
+      if (!_passwordCocok(u, body['password_lama'])) 'password_lama': 'Password saat ini salah.',
       if (body['password'] == u['password'])
         'password': 'Password baru tidak boleh sama dengan password lama.'
       else
@@ -292,7 +308,7 @@ class MockNasabahStore {
     final u = await _pemilik(id);
     final hp = normalisasiHp('${body['no_hp'] ?? ''}');
     final errors = {
-      if (body['password'] != u['password']) 'password': 'Password saat ini salah.',
+      if (!_passwordCocok(u, body['password'])) 'password': 'Password saat ini salah.',
       if (hp == u['no_hp'])
         'no_hp': 'No. HP baru sama dengan No. HP sekarang.'
       else
@@ -304,13 +320,19 @@ class MockNasabahStore {
   }
 
   /// Hanya akun login yang dihapus; rekening tetap ada dan bisa diaktivasi lagi.
-  Future<void> hapusAkun(String? id, String password) async {
+  /// Mengembalikan pesan untuk nasabah, sama seperti server.
+  Future<String> hapusAkun(String? id, String password) async {
     final u = await _pemilik(id);
-    if (password != u['password']) _validasi({'password': 'Password saat ini salah.'});
+    if (!_passwordCocok(u, password)) _validasi({'password': 'Password saat ini salah.'});
     u
       ..['password'] = null
       ..['no_hp'] = null
       ..['kode_aktivasi'] = kodeSetelahHapus;
     _cabut((_, pemilik) => pemilik == id);
+    final lanjut = server.kodeAktivasiWajib
+        ? 'Untuk aktivasi lagi, minta kode aktivasi baru ke teller Bank Mini.'
+        : 'Anda bisa aktivasi lagi kapan saja.';
+    return 'Akun login Internet Banking Anda sudah dihapus. Rekening tabungan dan data transaksi Anda '
+        'tetap tersimpan di bank. $lanjut';
   }
 }

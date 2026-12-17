@@ -112,6 +112,10 @@ baru di-seed; alamat selain localhost ditolak:
 flutter test test/e2e --dart-define=E2E_API=http://127.0.0.1:8000/api/v1
 ```
 
+Bila backend memakai `IB_KODE_AKTIVASI_WAJIB=true`, tambahkan `--dart-define=E2E_TELLER_PASSWORD=…` (nilai
+`SEED_TELLER_PASSWORD`, dengan `PERANGKAT_WAJIB=false`); kode diterbitkan test lewat panel teller. Test memakan sekitar
+tiga menit karena menunggu batas permintaan per menit.
+
 ## Struktur modul
 
 Ringkasnya (detail di [`docs/architecture.md`](docs/architecture.md)):
