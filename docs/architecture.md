@@ -14,19 +14,21 @@ lib/
 │   ├── bootstrap.dart    # init env, locale, storage, error handler, override provider
 │   ├── env.dart          # baca --dart-define (DATA_SOURCE, API_BASE_URL, …)
 │   ├── router.dart       # menggabungkan route semua fitur + aturan redirect
-│   ├── shell.dart        # bottom nav 5 slot (StatefulShellRoute)
+│   ├── shell.dart        # bottom nav Beranda, Mutasi, Profil (StatefulShellRoute)
 │   └── dev/              # dev panel & galeri komponen (hanya ENABLE_DEV_PANEL)
 ├── core/
 │   ├── accounts/         # rekening & mutasi (dibagi beranda, riwayat, QRIS, profil)
 │   ├── config/           # envProvider, FeatureFlags
 │   ├── crash/  logging/  push/   # antarmuka yang disiapkan untuk produksi
+│   ├── dto/              # JSON API → entity, dipakai sumber API dan mock
 │   ├── entities/         # entity bersama: Nasabah, Rekening, Transaksi, Session
-│   ├── mock/             # MockServer, skenario mock, MockPinStore
-│   ├── network/          # Dio, interceptor Bearer/401/error, guardCall
+│   ├── files/  forms/    # simpan/bagikan PDF; formulir data pribadi (aktivasi & profil)
+│   ├── mock/             # MockServer, skenario mock, MockNasabahStore, MockPinStore
+│   ├── network/          # Dio, interceptor Bearer/401/error/log aman, guardCall
 │   ├── result/           # Result<T> & Failure (pesan bahasa Indonesia)
 │   ├── router/           # AppRoutes: nama path untuk navigasi antarfitur
-│   ├── security/         # SessionGuard (auto-logout), SecureScreen, biometrik
-│   ├── session/          # sessionProvider, port badge notifikasi
+│   ├── security/         # SessionGuard (kunci/logout), LockScreen, SecureScreen, biometrik
+│   ├── session/          # sessionProvider, appLockProvider, port badge notifikasi
 │   ├── storage/          # SecureStore (token), Preferences
 │   ├── theme/            # token design.md → ThemeData, ProductStyle
 │   ├── utils/            # formatter Rupiah & tanggal, validator
@@ -57,7 +59,8 @@ Fitur yang ada: `onboarding`, `auth`, `home`, `transactions`, `notifications`, `
 2. **Layar hanya bergantung pada provider & entity**, tidak pernah langsung pada Dio atau file mock.
 3. **Tidak ada warna/ukuran font mentah di `features/`.** Pakai `AppColors`, `AppTypography`,
    `AppSpacing`, `AppRadius`, `AppShadows` (juga dicek oleh skrip di atas).
-4. **Uang selalu `int` rupiah**, tidak pernah `double`. Format dengan `rupiah()`.
+4. **Uang dari API selalu `int` sen** (`saldoSen`, `nominalSen`), tidak pernah `double`. Simulasi QRIS dan
+   pinjaman memakai rupiah utuh.
 5. Data yang dibagi beberapa fitur (rekening, mutasi, sesi) ada di `core/`, bukan di salah satu fitur.
    Contoh: badge notifikasi di beranda membaca port `unreadNotificationCountProvider` (core),
    yang di-override di `app/bootstrap.dart` dengan provider dari fitur notifikasi.
@@ -93,7 +96,9 @@ kode layar.
 `core/mock/mock_server.dart`:
 
 - memuat JSON dari `assets/mock/`, delay acak 300–800 ms;
-- menyimpan perubahan in-memory (saldo setelah bayar QRIS, notifikasi dibaca, PIN baru, perangkat);
+- menyimpan perubahan in-memory (akun, token, password, profil, dan data fitur simulasi);
+- `MockNasabahStore` meniru aturan dan bentuk JSON `provita-web`, sehingga melewati DTO dan pemetaan
+  error yang sama dengan mode API;
 - skenario dari dev panel: `normal`, `saldoKurang`, `koneksiError`, `qrInvalid`, `kosong`.
 
 Data contoh mengikuti model backend: satu nasabah punya banyak rekening (Tabungan Reguler,
@@ -102,10 +107,11 @@ Tabungan Berjangka, Deposito). Tanggal transaksi disimpan relatif (`hari_lalu`, 
 
 ## Routing
 
-`go_router` dengan `StatefulShellRoute.indexedStack` untuk 4 tab (Beranda, Riwayat, Notifikasi,
-Profil) + tombol QRIS tengah yang membuka pemindai layar penuh. Aturan redirect ada di
-`resolveRedirect()` (`app/router.dart`) dan diuji di `test/app/redirect_test.dart`:
+`go_router` dengan `StatefulShellRoute.indexedStack` untuk tab Beranda, Mutasi, dan Profil. Tab Notifikasi
+dan tombol QRIS tengah hanya ada bila flag-nya menyala. Aturan redirect ada di `resolveRedirect()`
+(`app/router.dart`) dan diuji di `test/app/redirect_test.dart`:
 
+- terkunci → `/terkunci?from=<tujuan>`, apa pun tujuannya;
 - belum onboarding → `/onboarding`;
 - belum login → `/login?from=<tujuan>`;
 - sudah login di halaman publik → tujuan `from` atau `/beranda`.
@@ -115,12 +121,34 @@ Deep link: skema `bankprovita://` (Android intent-filter, iOS `CFBundleURLTypes`
 
 ## Keamanan
 
-- Token Sanctum di `flutter_secure_storage`; 401 dari API → logout otomatis.
-- `SessionGuard`: auto-logout setelah 5 menit tanpa sentuhan, dan saat kembali dari background
-  lebih dari 5 menit.
-- `SecureScreen`: `FLAG_SECURE` di Android (layar PIN, login, bayar QRIS, ubah PIN); di iOS
+- Token di `flutter_secure_storage`; password tidak pernah disimpan. 401 dari API mengakhiri sesi, kecuali
+  dari login, aktivasi, dan permintaan sesi lama.
+- **Kunci dan logout berbeda** (`SessionController`):
+
+  | Kejadian | Biometrik aktif | Biometrik mati |
+  | --- | --- | --- |
+  | Diam 5 menit, atau kembali dari background > 5 menit | terkunci, token tetap | token dicabut dan dihapus → login |
+  | Aplikasi dibuka ulang | terkunci, token tetap | token dicabut dan dihapus → login |
+  | Keluar manual | token dicabut dan dihapus | token dicabut dan dihapus |
+
+  Membuka kunci = biometrik berhasil, lalu token diperiksa lewat `GET /nasabah/me`; token yang ditolak
+  berakhir di login. Selama terkunci sesi di memori kosong, jadi tidak ada permintaan yang membawa token.
+  `LockScreen` dipasang di atas Navigator sehingga menutup dialog, bottom sheet, dan deep link.
+- `SecureScreen`: `FLAG_SECURE` di Android untuk layar berisi password, saldo, atau data pribadi; di iOS
   `AppDelegate` menutup konten dengan overlay saat aplikasi tidak aktif (app switcher).
-- PIN salah 3× di login → kunci 30 detik.
+- Batas percobaan login dan aktivasi ditentukan server; aplikasi menampilkan `sisa_percobaan` dan menghitung
+  mundur `retry_after`.
+- `SafeLogInterceptor`: hanya di build debug non-prod. Header tidak dicatat dan semua nilai disamarkan
+  kecuali daftar field yang aman.
+- Cadangan Android dimatikan, dan item Keychain iOS tidak berpindah perangkat.
+
+## Feature flag
+
+`core/config/feature_flags.dart`. Nilai bawaan adalah rilis pertama yang hanya baca: QRIS, QR Saya, transfer,
+pinjam alat, pinjaman, notifikasi, pengumuman, PIN, limit, dan perangkat **mati**. Fitur yang mati tidak punya
+route (deep link berakhir di "Halaman Tidak Ditemukan"), tab, menu, maupun teks onboarding.
+
+`ENABLE_SIMULASI=true` menyalakan semuanya untuk demo, hanya bila `DATA_SOURCE=mock` dan bukan prod.
 
 ## State management
 

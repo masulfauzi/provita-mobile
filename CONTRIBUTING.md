@@ -63,7 +63,9 @@ dan periksa gambarnya di `test/goldens/goldens/`.
 - **Layar tidak boleh memanggil Dio atau membaca file mock langsung** — selalu lewat provider → repository.
 - **Tanpa warna/ukuran font mentah** di `features/`: pakai `AppColors`, `AppTypography`, `AppSpacing`,
   `AppRadius`, `AppShadows`, dan komponen di `core/widgets/`.
-- **Uang = `int` rupiah**, tampilkan dengan `rupiah()`. Tanggal dengan helper di `core/utils/formatters.dart`.
+- **Uang dari API = `int` sen** (`saldoSen`, `nominalSen`), tidak pernah `double`; tampilkan dengan `rupiahSen()`. Tanggal dengan helper di `core/utils/formatters.dart`.
+- **Fitur tanpa dukungan backend** diberi saklar di `core/config/feature_flags.dart` dan bawaannya mati, termasuk
+  route-nya.
 - Teks antarmuka memakai Bahasa Indonesia yang ramah dan jelas.
 - Data pribadi asli siswa/guru **tidak boleh** masuk ke `assets/mock/` atau repo.
 

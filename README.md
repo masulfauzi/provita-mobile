@@ -4,12 +4,12 @@ Aplikasi mobile nasabah **Bank Provita** — Bank Mini SMK Negeri 2 Semarang —
 dibangun dengan Flutter. Tampilan mengikuti design system versi web yang didokumentasikan di
 [`design.md`](design.md); alur layar berasal dari template Stitch (`design/stitch/`).
 
-Saat ini aplikasi berjalan penuh dengan **data tiruan (mock)**. Semua layar bisa dinavigasi dan semua
-alur bisa dicoba. Integrasi ke API nasabah `provita-web` (`/api/v1/nasabah/*`) sedang dikerjakan;
-`DATA_SOURCE=api` belum bisa dipakai karena remote source masih memakai kontrak lama.
+Rilis pertama **hanya baca**: aktivasi akun, login dengan No. HP + password, saldo, mutasi, rekening koran
+PDF, dan pengelolaan akun lewat API nasabah `provita-web` (`/api/v1/nasabah/*`). Aplikasi juga berjalan
+penuh tanpa server dengan **data tiruan (mock)** yang mengikuti kontrak yang sama.
 
-> Fitur QRIS kantin, transfer antarsiswa, autodebet SPP, dan limit harian **hanya simulasi**.
-> QRIS sungguhan membutuhkan kerja sama dengan penyelenggara jasa pembayaran berizin Bank Indonesia.
+> QRIS, QR Saya, transfer, pinjam alat, pinjaman, notifikasi, PIN, dan limit **hanya simulasi** dan mati di
+> rilis ini. QRIS sungguhan membutuhkan kerja sama dengan penyelenggara berizin Bank Indonesia.
 
 ## Kebutuhan
 
@@ -58,42 +58,53 @@ VS Code: konfigurasi per flavor sudah tersedia di `.vscode/launch.json` (menu Ru
 | `API_BASE_URL` | `http://10.0.2.2:8000/api/v1` | Base URL API Laravel (`10.0.2.2` = localhost dari emulator Android) |
 | `DATA_SOURCE` | `mock` / `api` | Sumber data |
 | `ENABLE_DEV_PANEL` | `true` / `false` | Tombol melayang "DEV" + galeri komponen |
+| `ENABLE_SIMULASI` | `false` | Menyalakan fitur simulasi (QRIS, notifikasi, …); hanya berlaku dengan `mock` dan di luar prod |
 
 ## Akun mock
 
-| Peran | NIS / NIP / No. rekening | PIN |
+| Jenis | No. HP | Password |
 | --- | --- | --- |
-| Siswa — Ahmad Faiz Pratama (X RPL 1) | `0075849201` | `123456` |
-| Guru — Budi Santoso, S.Kom. | `198703152010011004` atau `0012030001` | `123456` |
+| Siswa: Ahmad Faiz Pratama (X RPL 1) | `081234567801` | `Provita2026` |
+| Guru: Budi Santoso, S.Kom. | `081234567802` | `Provita2026` |
+| Karyawan: Sri Wahyuni | `081234567803` | `Provita2026` |
+| Lembaga: OSIS SMKN 2 Semarang | `081234567804` | `Provita2026` |
 
-PIN salah 3× mengunci login 30 detik. Ganti peran cepat lewat dev panel.
+Untuk mencoba **aktivasi**: NISN `0090025039` dengan nomor rekening `25102` (Ayu Lestari). Lima kali gagal
+login atau verifikasi menahan percobaan berikutnya selama satu menit, seperti server. PIN simulasi: `123456`.
 
 ### Dev panel (flavor dev/staging)
 
 Tombol melayang **DEV** (bisa digeser) berisi:
 - **Skenario mock**: Normal, Saldo Kurang, Koneksi Error, QR Invalid, Kosong;
-- **Reset data mock** (saldo, notifikasi, PIN, perangkat kembali ke awal);
+- **Reset data mock** (akun, password, dan data simulasi kembali ke awal);
 - **Ganti peran** Siswa/Guru;
 - **Galeri komponen** (`/dev/gallery`) — pengganti Storybook.
 
-Untuk memperagakan kegagalan bayar QRIS: pindai QR contoh dulu, lalu (di layar Bayar QRIS) pilih
+Dengan `ENABLE_SIMULASI=true`, kegagalan bayar QRIS bisa diperagakan: pindai QR contoh dulu, lalu (di layar Bayar QRIS) pilih
 skenario **Saldo Kurang** atau **Koneksi Error** dari dev panel sebelum memasukkan PIN; **PIN salah**
 cukup dengan memasukkan PIN selain `123456`.
 
 Di emulator/simulator tanpa kamera, layar Scan QRIS punya tombol **"Gunakan QR contoh (simulasi)"**.
 Kode bayar manual: `ID102030405060` (Kantin Bu Sri).
 
-## Pindah dari mock ke API
+## Memakai API
 
-> Belum bisa dipakai sampai remote source disesuaikan dengan `docs/api-contract.md`. API produksi:
-> `https://provita.skanida.my.id/api/v1`. Belum ada server staging, jadi flavor staging tetap `mock`;
-> jangan mengarahkannya ke produksi.
+Ubah `DATA_SOURCE` menjadi `api` dan isi `API_BASE_URL` di `env/<flavor>.json`, lalu jalankan ulang. Kode layar
+tidak berubah: provider repository memilih `*RemoteSource` alih-alih `*MockSource`.
 
-1. Ubah `DATA_SOURCE` menjadi `api` dan isi `API_BASE_URL` di `env/<flavor>.json`.
-2. Jalankan ulang aplikasi. Tidak ada kode layar yang berubah: provider repository memilih
-   `*RemoteSource` alih-alih `*MockSource`.
-3. Kontrak API beserta status tiap endpoint ada di [`docs/api-contract.md`](docs/api-contract.md).
-   Saat backend belum menyediakan endpoint, layar menampilkan `ErrorState` dengan tombol "Coba Lagi".
+- Produksi: `https://provita.skanida.my.id/api/v1`. Belum ada server staging, jadi flavor staging tetap `mock`;
+  jangan mengarahkannya ke produksi.
+- Lokal: jalankan `provita-web` dengan `APP_ENV=local` dan seeder (lihat `docs/api-nasabah.md` di repo itu).
+  Dari emulator Android alamatnya `http://10.0.2.2:8000/api/v1`. Alamat selain
+  lokal wajib HTTPS.
+- Kontrak API: [`docs/api-contract.md`](docs/api-contract.md).
+
+Uji repository sungguhan terhadap backend lokal. Data berubah selama test, jadi pakai database sekali pakai yang
+baru di-seed; alamat selain localhost ditolak:
+
+```bash
+flutter test test/e2e --dart-define=E2E_API=http://127.0.0.1:8000/api/v1
+```
 
 ## Struktur modul
 
@@ -142,12 +153,14 @@ versi mengikuti SemVer di `pubspec.yaml`.
 
 ## Platform
 
-- **Android**: flavor di `android/app/build.gradle.kts` (Kotlin DSL); izin `CAMERA`, `USE_BIOMETRIC`,
-  `INTERNET`, `POST_NOTIFICATIONS`; `MainActivity` = `FlutterFragmentActivity` + channel `FLAG_SECURE`.
+- **Android**: flavor di `android/app/build.gradle.kts` (Kotlin DSL); izin `INTERNET` dan
+  `USE_BIOMETRIC`. `CAMERA` hanya ada di flavor dev untuk simulasi QRIS; `MainActivity` = `FlutterFragmentActivity` + channel `FLAG_SECURE`.
   Keystore release dibaca dari `android/key.properties` (tidak di-commit); tanpa file itu build release
   memakai debug signing.
 - **iOS**: build configuration & scheme per flavor dibuat oleh `ruby tool/ios_flavors.rb` (aman dijalankan
-  ulang). `Info.plist` berisi izin kamera, Face ID, galeri; locale `id`; skema URL `bankprovita`.
+  ulang). `Info.plist` berisi locale `id`, skema URL `bankprovita`, dan teks izin Face ID. Teks izin
+  kamera dan galeri masih ada karena plugin QRIS ikut terpasang dan App Store mewajibkannya; di rilis ini izinnya
+  tidak pernah diminta. Hapus bersama pluginnya bila QRIS batal dirilis.
   Signing: isi tim Apple Developer sekolah di Xcode (Runner › Signing & Capabilities) saat siap distribusi;
   untuk template cukup simulator / `--no-codesign`.
 - Ikon & splash: `dart run flutter_launcher_icons` (file `flutter_launcher_icons-<flavor>.yaml`) dan

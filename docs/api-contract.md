@@ -9,23 +9,16 @@ Acuan utama ada di repo `provita-web`. Bila dokumen ini berbeda dengan acuan, ik
 - `docs/openapi/nasabah.yaml` (OpenAPI, dijaga test agar sinkron dengan route dan respons);
 - `docs/api-nasabah.md` (penjelasan alur dan aturan).
 
-Dokumen ini disusun dari `provita-web` commit `b9fb40f`.
-
-| Status | Arti |
-| --- | --- |
-| **Ada** | Sudah tersedia di `provita-web` |
-| **Tahap 1 (belum dirilis)** | Sudah disepakati, belum ada di backend; bentuknya bisa disesuaikan saat dikerjakan |
-
-> **Kode aplikasi belum mengikuti kontrak ini.** `*RemoteSource` masih memakai kontrak lama
-> (`/auth/token`, `/me`, `/rekening`, …) dan baru disesuaikan di Tahap 2. Sampai saat itu
-> `DATA_SOURCE=api` belum bisa dipakai. Lihat [Pemetaan ke model aplikasi](#pemetaan-ke-model-aplikasi).
+Dokumen ini mengikuti `provita-web` commit `276feb7`. Semua endpoint di bawah sudah tersedia di sana
+dan dipakai aplikasi; `test/e2e` menjalankannya terhadap backend lokal (lihat README).
 
 ## Konvensi
 
 - **Base URL:** `API_BASE_URL`, produksi `https://provita.skanida.my.id/api/v1`. Semua path di bawah
   relatif terhadap base URL. Belum ada server staging; flavor staging tetap memakai mock.
-- **Header:** `Accept: application/json`.
-- **Uang:** string desimal 2 digit, mis. `"1485000.00"`. Ubah ke `int` rupiah di DTO, jangan lewat `double`.
+- **Header:** `Accept: application/json` di semua permintaan, **termasuk PDF**. Tanpa itu error
+  validasi dijawab `302` ke halaman web.
+- **Uang:** string desimal 2 digit, mis. `"1485000.00"`. Diubah ke `int` **sen** di DTO, tidak pernah lewat `double`.
 - **ID:** UUID. **Waktu:** ISO 8601 dengan zona `+07:00`. **Tanggal:** `YYYY-MM-DD`.
 - **Respons:** data di dalam `data`; informasi tambahan di `meta`.
 - **No. HP:** boleh dikirim `08…`, `62…`, atau `+62 …`; server selalu mengembalikan `08…`.
@@ -33,24 +26,23 @@ Dokumen ini disusun dari `provita-web` commit `b9fb40f`.
 
 ## Autentikasi
 
-| Method | Path | Body | Respons | Status |
-| --- | --- | --- | --- | --- |
-| POST | `/nasabah/token` | `{no_hp, password, device_name}` | `201 {data: {token, kedaluwarsa, nasabah: Me}}` | **Tahap 1 (belum dirilis)** |
-| DELETE | `/nasabah/token` | – | `204`, token dicabut | **Tahap 1 (belum dirilis)** |
-| GET | `/nasabah/me` | – | `200 {data: Me}` | **Ada** |
-| PUT | `/nasabah/password` | `{password_lama, password, password_confirmation}` | `200 {message}` | **Ada** |
-| PUT | `/nasabah/no-hp` | `{password, no_hp, no_hp_confirmation}` | `200 {message, data: {no_hp}}` | **Ada** |
+| Method | Path | Body | Respons |
+| --- | --- | --- | --- |
+| POST | `/nasabah/token` | `{no_hp, password, device_name}` | `201 {data: {token, kedaluwarsa, nasabah: Me}}` |
+| DELETE | `/nasabah/token` | – | `204`, token dicabut |
+| GET | `/nasabah/me` | – | `200 {data: Me}` |
+| PUT | `/nasabah/password` | `{password_lama, password, password_confirmation}` | `200 {message}` |
+| POST | `/nasabah/akun/hapus` | `{password}` | `200 {message}` |
+| PUT | `/nasabah/no-hp` | `{password, no_hp, no_hp_confirmation}` | `200 {message, data: {no_hp}}` |
 
-**Saat ini** endpoint nasabah hanya menerima cookie sesi (Sanctum mode SPA): tanpa sesi, login dan
-aktivasi dijawab `419`, endpoint lain `401`. **Mulai Tahap 1** endpoint yang membutuhkan login juga
-menerima `Authorization: Bearer <token>` dari `POST /nasabah/token`. Aplikasi memakai token, bukan cookie.
+Endpoint yang membutuhkan login menerima `Authorization: Bearer <token>` dari `POST /nasabah/token`.
 
 `POST /nasabah/login` dan `POST /nasabah/logout` adalah jalur cookie untuk `provita-ib`, tidak dipakai aplikasi.
 
 > **Jangan memakai `POST /auth/token`.** Endpoint itu untuk akun petugas (teller, bendahara, admin),
 > bukan nasabah.
 
-Contoh respons `POST /nasabah/token` (Tahap 1):
+Contoh respons `POST /nasabah/token`:
 
 ```json
 { "data": {
@@ -59,7 +51,11 @@ Contoh respons `POST /nasabah/token` (Tahap 1):
 } }
 ```
 
-Masa berlaku token belum ditetapkan; pakai nilai `kedaluwarsa`, jangan menulis durasi tetap di aplikasi.
+- `device_name`: wajib, maks. 100 karakter; tampil di riwayat login.
+- Token berlaku 30 hari sejak login (`IB_TOKEN_HARI` di server) dan tidak diperpanjang. Aplikasi tidak
+  menulis durasi ini; token yang habis dikenali dari `401`.
+- Token menjadi `401` bila kedaluwarsa, dicabut, akun dinonaktifkan, dihapus, atau direset teller, atau
+  password diganti dari perangkat lain.
 
 `Me`:
 
@@ -79,6 +75,10 @@ Aturan password (aktivasi dan ganti password): minimal 8 karakter, mengandung hu
 sama dengan NIS, NISN, No. nasabah, nomor rekening, atau No. HP. Saat ganti password, juga tidak sama
 dengan password lama. Ganti password mengeluarkan perangkat lain; perangkat ini tetap masuk.
 
+`POST /nasabah/akun/hapus` menghapus akun login, riwayat login, dan semua token. Data nasabah, rekening,
+dan transaksi tetap; nasabah bisa aktivasi lagi kapan saja, juga dengan No. HP yang sama. Password salah
+dijawab `422` dengan `errors.password`.
+
 Lupa password atau kehilangan No. HP: teller mereset akun, lalu nasabah aktivasi ulang. Tidak ada
 endpoint lupa password.
 
@@ -87,11 +87,10 @@ endpoint lupa password.
 Nasabah membuat akunnya sendiri, sekali, dalam dua langkah. Setelah berhasil nasabah **tidak**
 otomatis login.
 
-| Method | Path | Body | Respons | Status |
-| --- | --- | --- | --- | --- |
-| POST | `/nasabah/aktivasi/cek` | `{identitas, no_rekening}` | `200 {data: HasilCek}` | **Ada** (hanya dengan sesi cookie) |
-| POST | `/nasabah/aktivasi` | data pribadi + `no_hp`, `no_hp_confirmation`, `password`, `password_confirmation`, `persetujuan` | `201 {message, data: {no_hp}}` | **Ada** (hanya dengan sesi cookie) |
-| – | keduanya, tanpa sesi | `aktivasi_token`, lihat di bawah | – | **Tahap 1 (belum dirilis)** |
+| Method | Path | Body | Respons |
+| --- | --- | --- | --- |
+| POST | `/nasabah/aktivasi/cek` | `{identitas, no_rekening}` | `200 {data: HasilCek}` |
+| POST | `/nasabah/aktivasi` | `aktivasi_token`, data pribadi, `no_hp`, `no_hp_confirmation`, `password`, `password_confirmation`, `persetujuan` | `201 {message, data: {no_hp}}` |
 
 - `identitas`: NISN untuk siswa; No. nasabah (`NSB-000123`, awalan boleh dihilangkan) untuk guru,
   karyawan, dan lembaga.
@@ -103,19 +102,19 @@ otomatis login.
 
 ```json
 { "nama": "Ayu Lestari", "kelas": "X AKL 1", "jenis_nasabah": "siswa", "wajib_wali": true,
-  "berlaku_sampai": "2026-11-12T09:15:00+07:00" }
+  "berlaku_sampai": "2026-11-12T09:15:00+07:00", "aktivasi_token": "…" }
 ```
 
-**Tahap 1 (belum dirilis):** untuk klien tanpa sesi, `aktivasi/cek` juga mengembalikan
-`data.aktivasi_token`. Aplikasi mengirimnya kembali sebagai `aktivasi_token` di body
-`POST /nasabah/aktivasi`, sebelum `berlaku_sampai` (15 menit). Simpan di memori saja dan jangan dicatat di log.
+`aktivasi_token` berlaku sampai `berlaku_sampai` (15 menit) dan sekali pakai; validasi gagal (`422`)
+tidak menghanguskannya. Salah, lewat waktu, atau sudah dipakai → `403 VERIFIKASI_DIPERLUKAN`. Token ini
+hanya disimpan di memori dan tidak pernah dicatat di log.
 
 ## Profil
 
-| Method | Path | Respons | Status |
-| --- | --- | --- | --- |
-| GET | `/nasabah/profil` | `200 {data: Profil + riwayat_login}` | **Ada** |
-| PUT | `/nasabah/profil` | `200 {data: Profil}` tanpa `riwayat_login` | **Ada** |
+| Method | Path | Respons |
+| --- | --- | --- |
+| GET | `/nasabah/profil` | `200 {data: Profil + riwayat_login}` |
+| PUT | `/nasabah/profil` | `200 {data: Profil}` tanpa `riwayat_login` |
 
 `GET` mengembalikan `nama`, `nis`, `kelas`, `jenis_nasabah`, `no_hp`, dan field di bawah. Field data
 pribadi bisa `null` bila belum diisi. `riwayat_login` berisi maksimal 10 `{waktu, perangkat, ip}`.
@@ -136,15 +135,15 @@ dikirim; No. HP diganti lewat `PUT /nasabah/no-hp`.
 
 ## Rekening
 
-| Method | Path | Respons | Status |
-| --- | --- | --- | --- |
-| GET | `/nasabah/rekening` | `200 {data: Rekening[], meta: {saldo_per}}` | **Ada** |
-| GET | `/nasabah/rekening/{id}` | `200 {data: Rekening, meta: {saldo_per}}` | **Ada** |
+| Method | Path | Respons |
+| --- | --- | --- |
+| GET | `/nasabah/rekening` | `200 {data: Rekening[], meta: {saldo_per}}` |
+| GET | `/nasabah/rekening/{id}` | `200 {data: Rekening, meta: {saldo_per}}` |
 
 `Rekening`:
 
 ```json
-{ "id": "uuid", "no_rekening": "25041", "produk": "reguler", "nama_produk": "Tabungan Pelajar",
+{ "id": "uuid", "no_rekening": "25041", "produk": "reguler", "nama_produk": "Tabungan Pelajar", "utama": true,
   "saldo": "455286.00", "status": "aktif", "tanggal_buka": "2026-03-11", "suku_bunga": null,
   "jatuh_tempo": null, "jangka_bulan": null, "setoran_rutin": null }
 ```
@@ -155,21 +154,21 @@ dikirim; No. HP diganti lewat `PUT /nasabah/no-hp`.
 - `suku_bunga`: persen per tahun sebagai string (`"3.50"`) atau `null`.
 - `jatuh_tempo`, `jangka_bulan`, `setoran_rutin`: selalu `null` untuk saat ini.
 - Rekening yang tidak ada **atau** milik nasabah lain sama-sama dijawab `404`.
-- **Tahap 1 (belum dirilis):** field boolean `utama`, penanda rekening utama.
+- `utama`: `true` untuk rekening utama; dipilih lebih dulu di beranda.
 
 ## Mutasi
 
-| Method | Path | Query | Respons | Status |
-| --- | --- | --- | --- | --- |
-| GET | `/nasabah/rekening/{id}/mutasi` | `dari`, `sampai`, `jenis`, `page`, `per_page` | `200 {data: Transaksi[], meta, ringkasan}` | **Ada** |
-| GET | `/nasabah/rekening/{id}/mutasi` | tambahan `q` (cari) dan `kategori` | sama | **Tahap 1 (belum dirilis)** |
-| GET | `/nasabah/rekening/{id}/mutasi.pdf` | `dari`, `sampai` | `200 application/pdf` (rekening koran) | **Ada** |
-| GET | `/nasabah/mutasi/terakhir` | `limit` | transaksi terbaru lintas rekening | **Tahap 1 (belum dirilis)** |
+| Method | Path | Query | Respons |
+| --- | --- | --- | --- |
+| GET | `/nasabah/rekening/{id}/mutasi` | `dari`, `sampai`, `jenis`, `kategori`, `q`, `page`, `per_page` | `200 {data: Transaksi[], meta, ringkasan}` |
+| GET | `/nasabah/rekening/{id}/mutasi.pdf` | `dari`, `sampai` | `200 application/pdf` (rekening koran) |
+| GET | `/nasabah/mutasi/terakhir` | `limit` (default 5, maks. 20) | `200 {data: Transaksi[]}` + `rekening_id` per baris |
 
 - `dari`, `sampai`: `YYYY-MM-DD`, **keduanya termasuk**, rentang maksimal 3 bulan. Default: 3 bulan
   terakhir sampai hari ini.
 - `jenis`: `masuk` | `keluar`. `per_page`: default 25, maksimal 100. Urutan terbaru dulu.
-- Sebelum Tahap 1, `q` dan `kategori` diabaikan server **tanpa error**: hasilnya tidak tersaring.
+- `q`: maks. 100 karakter, mencari di keterangan atau no. referensi; `%` dan `_` dicari apa adanya.
+- `no_referensi` **tidak unik**; pakai `id` sebagai kunci.
 - PDF memuat seluruh transaksi periode, tanpa filter dan paginasi. Error tetap berformat JSON.
 
 ```json
@@ -190,10 +189,8 @@ dikirim; No. HP diganti lewat `PUT /nasabah/no-hp`.
 - `kategori`: `setoran_tunai` | `penarikan_tunai` | `biaya_admin` | `bunga` | `pindah_buku` |
   `penutupan` | `koreksi`.
 - `petugas`: `"Sistem"` untuk transaksi otomatis; bisa `null`. `loket`: selalu `null` untuk saat ini.
-- `ringkasan` dihitung untuk seluruh periode, tidak terpengaruh `jenis` maupun paginasi. Tidak ada
-  endpoint ringkasan terpisah.
-- Bentuk lengkap respons `/nasabah/mutasi/terakhir` (termasuk penanda rekening tiap transaksi) belum
-  ditetapkan; dipastikan di Tahap 1.
+- `ringkasan` dihitung untuk seluruh periode, tidak terpengaruh `jenis`, `kategori`, `q`, maupun
+  paginasi. Tidak ada endpoint ringkasan terpisah.
 
 ## Error
 
@@ -218,13 +215,13 @@ Batas permintaan:
 | --- | --- |
 | Login | 5 gagal per menit per No. HP + IP |
 | `aktivasi/cek` | 5 gagal per menit per identitas + IP |
-| `aktivasi`, `password`, `no-hp`, `mutasi.pdf` | 10 per menit |
+| `aktivasi`, `password`, `no-hp`, `akun/hapus`, `mutasi.pdf` | 10 per menit |
 | Semua endpoint yang membutuhkan login | 60 per menit per akun |
 
 ## Tidak didukung di rilis pertama
 
-Backend belum punya endpoint nasabah untuk fitur berikut. Layarnya hanya berjalan dengan data mock dan
-harus disembunyikan di mode API (Tahap 2).
+Backend belum punya endpoint nasabah untuk fitur berikut. Kodenya tetap
+ada di balik `FeatureFlags`: mati di rilis ini dan hanya menyala dengan `ENABLE_SIMULASI=true` di mode mock.
 
 | Fitur | Keterangan |
 | --- | --- |
@@ -240,18 +237,13 @@ kontrak lama juga tidak ada di backend.
 
 ## Pemetaan ke model aplikasi
 
-Pekerjaan Tahap 2, dilakukan di DTO `data/sources`:
+Dilakukan di `core/dto`, dipakai bersama oleh sumber API dan mock:
 
-| Hal | Kontrak lama (kode sekarang) | Backend |
-| --- | --- | --- |
-| Login | `POST /auth/token` `{username, password, device_name}` | `POST /nasabah/token` `{no_hp, password, device_name}` |
-| Profil login | `GET /me` | `GET /nasabah/me`, atau `nasabah` di respons token |
-| Peran | `peran`: siswa, guru | `jenis_nasabah`: siswa, guru, karyawan, lembaga |
-| Rekening | `nomor`, `nama`, `jenis`, `aktif` | `no_rekening`, `nama_produk`, `produk`, `status` |
-| Uang | `int` | string `"1485000.00"` |
-| Rentang mutasi | `from`, `to` | `dari`, `sampai` |
-| Arah | `arah` | `jenis` |
-| Referensi | `referensi` | `no_referensi` |
-| Kategori | qris, transfer, kasir | tujuh kategori di atas |
-| Ringkasan | `/rekening/{id}/mutasi/ringkasan` | `ringkasan` di respons mutasi |
-| Transaksi terakhir | `/mutasi/terakhir` | `/nasabah/mutasi/terakhir` (Tahap 1) |
+| Backend | Aplikasi |
+| --- | --- |
+| `Me`, `Profil` | `Nasabah`, `ProfilNasabah` |
+| `jenis_nasabah`, `produk`, `status`, `kategori` | enum; nilai baru yang belum dikenal menjadi `lainnya`, aplikasi tidak gagal |
+| Uang `"1485000.00"` | `int` sen, mis. `148500000` (`saldoSen`, `nominalSen`) |
+| `no_rekening`, `nama_produk` | `Rekening.nomor`, `Rekening.nama` |
+| `jenis` (masuk/keluar), `no_referensi` | `Transaksi.arah`, `Transaksi.referensi` |
+| `errors`, `kode`, `sisa_percobaan`, `retry_after` | `Failure.fieldErrors`, `.kode`, `.sisaPercobaan`, `.retryAfter` |
