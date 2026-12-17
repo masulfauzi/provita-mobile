@@ -7,16 +7,20 @@ plugins {
 }
 
 // Keystore release dibaca dari android/key.properties (tidak di-commit).
-// Bila tidak ada, build release memakai debug signing (cukup untuk template).
+// Bila tidak ada, release dev dan staging memakai debug signing, sedangkan release
+// prod digagalkan oleh tugas cekKeystoreProd di bawah.
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
+val kunciKosong = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+    .filter { keystoreProperties.getProperty(it).isNullOrBlank() }
+// Path relatif dihitung dari android/app.
+val berkasKeystore = keystoreProperties.getProperty("storeFile")?.takeIf { it.isNotBlank() }?.let { file(it) }
 
 android {
     namespace = "id.sch.smkn2semarang.bankprovita"
-    // permission_handler_android mensyaratkan compileSdk 37.
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -34,6 +38,7 @@ android {
         applicationId = "id.sch.smkn2semarang.bankprovita"
         // minSdk 23 dibutuhkan flutter_secure_storage & local_auth.
         minSdk = maxOf(23, flutter.minSdkVersion)
+        // Syarat Google Play sejak 31 Agustus 2026: minimal 36 (docs/rilis.md).
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -42,10 +47,10 @@ android {
     signingConfigs {
         if (keystorePropertiesFile.exists()) {
             create("release") {
-                keyAlias = keystoreProperties["keyAlias"] as String
-                keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = file(keystoreProperties["storeFile"] as String)
-                storePassword = keystoreProperties["storePassword"] as String
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = berkasKeystore
+                storePassword = keystoreProperties.getProperty("storePassword")
             }
         }
     }
@@ -86,6 +91,26 @@ kotlin {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
+
+// Release prod tidak boleh diam-diam ditandatangani dengan kunci debug.
+val masalahKeystore = when {
+    !keystorePropertiesFile.exists() -> "android/key.properties tidak ditemukan."
+    kunciKosong.isNotEmpty() -> "android/key.properties belum lengkap: ${kunciKosong.joinToString()}."
+    berkasKeystore?.isFile != true -> "File keystore pada storeFile di android/key.properties tidak ditemukan."
+    else -> null
+}
+val cekKeystoreProd = tasks.register("cekKeystoreProd") {
+    val masalah = masalahKeystore
+    doLast {
+        if (masalah != null) {
+            throw GradleException(
+                "Build release prod dibatalkan: $masalah " +
+                    "Release prod wajib memakai keystore upload, bukan kunci debug. Lihat docs/rilis.md."
+            )
+        }
+    }
+}
+tasks.matching { it.name == "preProdReleaseBuild" }.configureEach { dependsOn(cekKeystoreProd) }
 
 flutter {
     source = "../.."
