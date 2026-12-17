@@ -1,35 +1,36 @@
+import 'dart:typed_data';
+
+import 'package:bank_provita/core/accounts/periode.dart';
 import 'package:bank_provita/core/entities/rekening.dart';
 import 'package:bank_provita/core/entities/transaksi.dart';
 import 'package:bank_provita/core/result/result.dart';
 
-/// Filter mutasi rekening. Mutasi selalu per rekening.
+export 'package:bank_provita/core/accounts/periode.dart';
+
+/// Filter mutasi rekening. Mutasi selalu per rekening; penyaringan dan
+/// pencarian dikerjakan server.
 class MutasiQuery {
   const new({
     required this.rekeningId,
-    required this.bulan,
+    required this.periode,
     this.arah,
     this.kategori,
     this.cari = '',
     this.page = 1,
-    this.perPage = 10,
+    this.perPage = 25,
   });
 
   final String rekeningId;
-
-  /// Bulan yang ditampilkan (hari diabaikan).
-  final DateTime bulan;
+  final Periode periode;
   final ArahTransaksi? arah;
   final KategoriTransaksi? kategori;
   final String cari;
   final int page;
   final int perPage;
 
-  DateTime get from => DateTime(bulan.year, bulan.month);
-  DateTime get to => DateTime(bulan.year, bulan.month + 1);
-
   MutasiQuery copyWith({int? page}) => MutasiQuery(
     rekeningId: rekeningId,
-    bulan: bulan,
+    periode: periode,
     arah: arah,
     kategori: kategori,
     cari: cari,
@@ -39,24 +40,57 @@ class MutasiQuery {
 }
 
 class MutasiPage {
-  const new({required this.items, required this.page, required this.hasMore});
+  const new({
+    required this.items,
+    required this.page,
+    required this.hasMore,
+    required this.total,
+    required this.ringkasan,
+  });
+
   final List<Transaksi> items;
   final int page;
   final bool hasMore;
+  final int total;
+
+  /// Ringkasan seluruh periode; tidak terpengaruh filter maupun halaman.
+  final RingkasanMutasi ringkasan;
 }
 
-class RingkasanArusKas {
-  const new({required this.pemasukan, required this.pengeluaran});
-  final int pemasukan;
-  final int pengeluaran;
+/// Ringkasan periode, semua dalam sen.
+class RingkasanMutasi {
+  const new({
+    required this.saldoAwalSen,
+    required this.totalMasukSen,
+    required this.totalKeluarSen,
+    required this.saldoAkhirSen,
+    this.jumlahMasuk = 0,
+    this.jumlahKeluar = 0,
+  });
+
+  final int saldoAwalSen;
+  final int totalMasukSen;
+  final int totalKeluarSen;
+  final int saldoAkhirSen;
+  final int jumlahMasuk;
+  final int jumlahKeluar;
+}
+
+/// File PDF rekening koran yang sudah dipastikan berisi PDF.
+class RekeningKoran {
+  const new({required this.namaFile, required this.bytes});
+  final String namaFile;
+  final Uint8List bytes;
 }
 
 /// Kontrak data rekening & mutasi (dipakai beranda, riwayat, QRIS, profil).
 abstract interface class AccountsRepository {
+  /// Semua rekening, termasuk yang sudah ditutup.
   Future<Result<List<Rekening>>> getRekening();
   Future<Result<MutasiPage>> getMutasi(MutasiQuery query);
-  Future<Result<RingkasanArusKas>> getRingkasan(String rekeningId, DateTime bulan);
 
   /// Transaksi terbaru dari semua rekening (beranda).
-  Future<Result<List<Transaksi>>> getTransaksiTerakhir({int limit = 4});
+  Future<Result<List<Transaksi>>> getTransaksiTerakhir({int limit = 5});
+
+  Future<Result<RekeningKoran>> unduhRekeningKoran(Rekening rekening, Periode periode);
 }

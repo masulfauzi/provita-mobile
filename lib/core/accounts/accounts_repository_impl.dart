@@ -10,16 +10,16 @@ class AccountsRepositoryImpl implements AccountsRepository {
   final AccountsSource source;
 
   @override
-  Future<Result<List<Rekening>>> getRekening() => guardCall(source.getRekening);
+  Future<Result<List<Rekening>>> getRekening() => guardCall(() async => (await source.getRekening()).terurut);
 
   @override
   Future<Result<MutasiPage>> getMutasi(MutasiQuery query) => guardCall(() => source.getMutasi(query));
 
   @override
-  Future<Result<RingkasanArusKas>> getRingkasan(String rekeningId, DateTime bulan) =>
-      guardCall(() => source.getRingkasan(rekeningId, bulan));
+  Future<Result<List<Transaksi>>> getTransaksiTerakhir({int limit = 5}) =>
+      guardCall(() => source.getTransaksiTerakhir(limit));
 
   @override
-  Future<Result<List<Transaksi>>> getTransaksiTerakhir({int limit = 4}) =>
-      guardCall(() => source.getTransaksiTerakhir(limit));
+  Future<Result<RekeningKoran>> unduhRekeningKoran(Rekening rekening, Periode periode) =>
+      guardCall(() => source.unduhRekeningKoran(rekening, periode));
 }

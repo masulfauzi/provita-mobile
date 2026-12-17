@@ -2,50 +2,137 @@
   "nsb-004821": [
     {
       "id": "rek-01",
-      "nomor": "0075849201",
-      "nama": "Tabungan Siswa Utama",
-      "jenis": "reguler",
-      "saldo": 1485000,
+      "no_rekening": "25101",
+      "produk": "reguler",
+      "nama_produk": "Tabungan Pelajar",
       "utama": true,
-      "label": "Utama"
+      "saldo": "1485000.00",
+      "status": "aktif",
+      "tanggal_buka": "2025-07-14",
+      "suku_bunga": null,
+      "jatuh_tempo": null,
+      "jangka_bulan": null,
+      "setoran_rutin": null
     },
     {
       "id": "rek-02",
-      "nomor": "20075849201",
-      "nama": "Tabungan Pendidikan",
-      "jenis": "berjangka",
-      "saldo": 650000,
-      "label": "SPP & Ujian",
-      "keterangan": "SPP Nov Tersedia"
+      "no_rekening": "420075849201",
+      "produk": "reguler",
+      "nama_produk": "Tabungan Wisata",
+      "utama": false,
+      "saldo": "650000.00",
+      "status": "aktif",
+      "tanggal_buka": "2025-07-14",
+      "suku_bunga": null,
+      "jatuh_tempo": null,
+      "jangka_bulan": null,
+      "setoran_rutin": null
+    },
+    {
+      "id": "rek-03",
+      "no_rekening": "430075849201",
+      "produk": "reguler",
+      "nama_produk": "Tabungan Foto Katalog",
+      "utama": false,
+      "saldo": "0.00",
+      "status": "ditutup",
+      "tanggal_buka": "2025-07-14",
+      "suku_bunga": null,
+      "jatuh_tempo": null,
+      "jangka_bulan": null,
+      "setoran_rutin": null
     }
   ],
   "nsb-001203": [
     {
       "id": "rek-11",
-      "nomor": "0012030001",
-      "nama": "Tabungan Guru & Staf",
-      "jenis": "reguler",
-      "saldo": 4750000,
+      "no_rekening": "0012030001",
+      "produk": "reguler",
+      "nama_produk": "Tabungan Guru & Karyawan",
       "utama": true,
-      "label": "Utama"
+      "saldo": "4750000.00",
+      "status": "aktif",
+      "tanggal_buka": "2025-07-14",
+      "suku_bunga": null,
+      "jatuh_tempo": null,
+      "jangka_bulan": null,
+      "setoran_rutin": null
     },
     {
       "id": "rek-12",
-      "nomor": "2001203001",
-      "nama": "Tabungan Berjangka Pendidikan Anak",
-      "jenis": "berjangka",
-      "saldo": 12500000,
-      "label": "Berjangka",
-      "keterangan": "Setoran rutin tgl 5"
+      "no_rekening": "2001203001",
+      "produk": "berjangka",
+      "nama_produk": "Tabungan Berjangka Pendidikan Anak",
+      "utama": false,
+      "saldo": "12500000.00",
+      "status": "aktif",
+      "tanggal_buka": "2025-07-14",
+      "suku_bunga": "4.00",
+      "jatuh_tempo": "2027-07-14",
+      "jangka_bulan": null,
+      "setoran_rutin": null
     },
     {
       "id": "rek-13",
-      "nomor": "3001203001",
-      "nama": "Deposito 12 Bulan",
-      "jenis": "deposito",
-      "saldo": 25000000,
-      "label": "Deposito",
-      "keterangan": "Jatuh tempo 15 Jan"
+      "no_rekening": "3001203001",
+      "produk": "deposito",
+      "nama_produk": "Deposito 12 Bulan",
+      "utama": false,
+      "saldo": "25000000.00",
+      "status": "aktif",
+      "tanggal_buka": "2025-07-14",
+      "suku_bunga": "5.00",
+      "jatuh_tempo": "2027-01-15",
+      "jangka_bulan": null,
+      "setoran_rutin": null
+    }
+  ],
+  "nsb-001310": [
+    {
+      "id": "rek-21",
+      "no_rekening": "0013100001",
+      "produk": "reguler",
+      "nama_produk": "Tabungan Guru & Karyawan",
+      "utama": true,
+      "saldo": "2310450.50",
+      "status": "aktif",
+      "tanggal_buka": "2025-07-14",
+      "suku_bunga": null,
+      "jatuh_tempo": null,
+      "jangka_bulan": null,
+      "setoran_rutin": null
+    }
+  ],
+  "nsb-000045": [
+    {
+      "id": "rek-31",
+      "no_rekening": "0000450001",
+      "produk": "reguler",
+      "nama_produk": "Tabungan Lembaga",
+      "utama": true,
+      "saldo": "8200000.00",
+      "status": "aktif",
+      "tanggal_buka": "2025-07-14",
+      "suku_bunga": null,
+      "jatuh_tempo": null,
+      "jangka_bulan": null,
+      "setoran_rutin": null
+    }
+  ],
+  "nsb-005102": [
+    {
+      "id": "rek-41",
+      "no_rekening": "25102",
+      "produk": "reguler",
+      "nama_produk": "Tabungan Pelajar",
+      "utama": true,
+      "saldo": "150000.00",
+      "status": "aktif",
+      "tanggal_buka": "2025-07-14",
+      "suku_bunga": null,
+      "jatuh_tempo": null,
+      "jangka_bulan": null,
+      "setoran_rutin": null
     }
   ]
 }

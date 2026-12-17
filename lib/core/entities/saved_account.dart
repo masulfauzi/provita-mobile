@@ -1,19 +1,21 @@
-import 'package:bank_provita/core/entities/nasabah.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
+/// Akun terakhir yang login di perangkat ini: mengisi No. HP di layar login dan
+/// sapaan di layar kunci. Disimpan di Keychain / Keystore, tanpa password.
+class SavedAccount {
+  const new({required this.id, required this.noHp, required this.nama});
 
-part 'saved_account.freezed.dart';
-part 'saved_account.g.dart';
+  /// `null` bila data berasal dari versi lama atau rusak.
+  static SavedAccount? tryParse(Object? json) => switch (json) {
+    {'id': final String id, 'no_hp': final String noHp, 'nama': final String nama} => SavedAccount(
+      id: id,
+      noHp: noHp,
+      nama: nama,
+    ),
+    _ => null,
+  };
 
-/// Akun yang pernah login di perangkat ini (ditampilkan di layar login).
-@freezed
-abstract class SavedAccount with _$SavedAccount {
-  const factory({
-    required String nomorInduk,
-    required String nama,
-    required Peran peran,
-    String? kelas,
-    String? nomorRekening,
-  }) = _SavedAccount;
+  final String id;
+  final String noHp;
+  final String nama;
 
-  factory fromJson(Map<String, dynamic> json) => _$SavedAccountFromJson(json);
+  Map<String, dynamic> toJson() => {'id': id, 'no_hp': noHp, 'nama': nama};
 }

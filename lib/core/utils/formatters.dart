@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:intl/intl.dart';
 
 final _rupiah = NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
@@ -17,18 +18,52 @@ String rupiah(int amount) => amount < 0 ? '$minus${_rupiah.format(-amount)}' : _
 String rupiahSigned(int amount, {required bool incoming}) =>
     '${incoming ? '+' : minus}${rupiah(amount.abs())}';
 
-/// Nominal desimal dari API (`"2563097.00"`) → `int` rupiah tanpa `double`.
-/// Sen dibulatkan setengah ke atas. Melempar [FormatException] bila tidak valid.
-int parseNominal(Object? value) {
-  if (value is int) return value;
+/// Nominal dari API (`"2563097.50"`) → **sen** (`256309750`) tanpa `double`.
+/// Angka desimal ketiga dan seterusnya dibuang. Melempar [FormatException] bila tidak valid.
+int keSen(Object? value) {
   final s = '$value'.trim();
   final m = RegExp(r'^(-?)(\d+)(?:\.(\d+))?$').firstMatch(s);
   if (m == null) throw FormatException('Nominal tidak valid', s);
-  final negatif = m[1] == '-';
-  var bulat = int.parse(m[2]!);
-  final desimal = m[3] ?? '';
-  if (desimal.isNotEmpty && int.parse(desimal[0]) >= 5) bulat += 1;
-  return negatif ? -bulat : bulat;
+  final sen = int.parse(m[2]!) * 100 + int.parse((m[3] ?? '').padRight(2, '0').substring(0, 2));
+  return m[1] == '-' ? -sen : sen;
+}
+
+/// Nominal sen → rupiah. Sen hanya ditulis bila ada: `Rp 1.250.000`, `Rp 1.250,50`.
+String rupiahSen(int sen) {
+  final mutlak = sen.abs();
+  final ekor = mutlak % 100 == 0 ? '' : ',${(mutlak % 100).toString().padLeft(2, '0')}';
+  return '${sen < 0 ? minus : ''}${_rupiah.format(mutlak ~/ 100)}$ekor';
+}
+
+/// Nominal sen dengan tanda arah: `+Rp 50.000` / `−Rp 15.000`.
+String rupiahSenSigned(int sen, {required bool incoming}) =>
+    '${incoming ? '+' : minus}${rupiahSen(sen.abs())}';
+
+/// Persen dari server → gaya Indonesia: `"3.50"` → `3,5%`.
+String persen(String value) {
+  final s = value.contains('.') ? value.replaceFirst(RegExp(r'\.?0+$'), '') : value;
+  return '${s.replaceAll('.', ',')}%';
+}
+
+/// Waktu ISO 8601 dari server → jam dinding WIB, apa pun zona waktu perangkat.
+/// Hasilnya `DateTime` tanpa zona: hanya untuk ditampilkan dan dikelompokkan.
+DateTime waktuWib(String iso) => _wib(DateTime.parse(iso));
+
+/// Sekarang menurut WIB, untuk dibandingkan dengan hasil [waktuWib].
+DateTime sekarangWib() => _wib(clock.now());
+
+DateTime _wib(DateTime waktu) {
+  final w = waktu.toUtc().add(const Duration(hours: 7));
+  return DateTime(w.year, w.month, w.day, w.hour, w.minute, w.second);
+}
+
+/// `YYYY-MM-DD` untuk parameter API.
+String tanggalApi(DateTime date) => DateFormat('yyyy-MM-dd', 'en_US').format(date);
+
+/// No. HP ke bentuk baku `08…` seperti di server: `+62 812-3456-7890` → `081234567890`.
+String normalisasiHp(String value) {
+  final digits = value.replaceAll(RegExp(r'\D'), '');
+  return digits.startsWith('62') ? '0${digits.substring(2)}' : digits;
 }
 
 /// Angka tanpa simbol: `15000` → `15.000`.
@@ -45,7 +80,7 @@ DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
 /// "Hari ini" / "Kemarin" / "12 Okt 2024".
 String tanggalRelatif(DateTime date, {DateTime? now}) {
-  final today = _day(now ?? DateTime.now());
+  final today = _day(now ?? sekarangWib());
   final diff = today.difference(_day(date)).inDays;
   if (diff == 0) return 'Hari ini';
   if (diff == 1) return 'Kemarin';
@@ -76,7 +111,7 @@ String waktuSingkat(DateTime date, {DateTime? now}) {
 
 /// "10 mnt lalu", "3 jam lalu", "Kemarin, 07:15", "3 hari lalu", "22 Okt 2024".
 String waktuLalu(DateTime date, {DateTime? now}) {
-  final current = now ?? DateTime.now();
+  final current = now ?? sekarangWib();
   final diff = current.difference(date);
   if (diff.inMinutes < 1) return 'Baru saja';
   if (diff.inMinutes < 60) return '${diff.inMinutes} mnt lalu';

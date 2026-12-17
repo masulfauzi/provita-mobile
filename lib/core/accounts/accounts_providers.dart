@@ -28,19 +28,18 @@ final accountsRepositoryProvider = Provider<AccountsRepository>(
   (ref) => AccountsRepositoryImpl(ref.watch(accountsSourceProvider)),
 );
 
-/// Semua rekening milik nasabah yang login.
+/// Semua rekening milik nasabah yang login, termasuk yang ditutup. Kosong saat
+/// belum login atau terkunci, sehingga saldo tidak tertinggal di memori.
 final rekeningListProvider = FutureProvider<List<Rekening>>((ref) async {
-  ref
-    ..watch(dataRevisionProvider)
-    ..watch(sessionProvider.select((s) => s?.nasabah.id));
+  ref.watch(dataRevisionProvider);
+  if (ref.watch(sessionProvider.select((s) => s?.nasabah.id)) == null) return const [];
   return (await ref.watch(accountsRepositoryProvider).getRekening()).getOrThrow();
 });
 
 /// Transaksi terakhir lintas rekening (beranda).
 final transaksiTerakhirProvider = FutureProvider<List<Transaksi>>((ref) async {
-  ref
-    ..watch(dataRevisionProvider)
-    ..watch(sessionProvider.select((s) => s?.nasabah.id));
+  ref.watch(dataRevisionProvider);
+  if (ref.watch(sessionProvider.select((s) => s?.nasabah.id)) == null) return const [];
   return (await ref.watch(accountsRepositoryProvider).getTransaksiTerakhir()).getOrThrow();
 });
 

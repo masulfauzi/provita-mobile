@@ -1,62 +1,61 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'transaksi.freezed.dart';
-part 'transaksi.g.dart';
 
+/// Arah uang; di API bernama `jenis`.
 enum ArahTransaksi { masuk, keluar }
 
+/// Kategori mutasi dari backend (`kategori`). Nilai baru yang belum dikenal
+/// menjadi [lainnya] dan tidak dipakai sebagai filter.
 enum KategoriTransaksi {
-  qris('QRIS Kantin'),
-  transfer('Transfer'),
-  kasir('SPP & Kasir');
+  setoranTunai('setoran_tunai', 'Setoran tunai'),
+  penarikanTunai('penarikan_tunai', 'Penarikan tunai'),
+  bunga('bunga', 'Bunga'),
+  biayaAdmin('biaya_admin', 'Biaya administrasi'),
+  pindahBuku('pindah_buku', 'Pindah buku'),
+  penutupan('penutupan', 'Penutupan rekening'),
+  koreksi('koreksi', 'Koreksi'),
+  lainnya('', 'Lainnya');
 
-  new(this.label);
+  new(this.kode, this.label);
+
+  /// Nilai di API.
+  final String kode;
   final String label;
-}
 
-enum StatusTransaksi {
-  berhasil('Berhasil'),
-  lunas('Lunas'),
-  terverifikasi('Terverifikasi'),
-  diproses('Diproses'),
-  gagal('Gagal');
+  static KategoriTransaksi fromKode(Object? kode) =>
+      values.firstWhere((k) => k.kode == kode, orElse: () => KategoriTransaksi.lainnya);
 
-  new(this.label);
-  final String label;
+  /// Kategori yang boleh dikirim sebagai filter.
+  static List<KategoriTransaksi> get filter => values.where((k) => k != lainnya).toList();
 }
 
 @freezed
 abstract class Transaksi with _$Transaksi {
   const factory({
+    /// Kunci unik. Jangan memakai [referensi]: nomor bukti bisa sama.
     required String id,
     required String rekeningId,
-    required String judul,
+
+    /// Jam WIB, apa pun zona waktu perangkat.
     required DateTime waktu,
 
-    /// Nominal positif dalam rupiah; arah ditentukan [arah].
-    required int nominal,
+    /// Nominal positif dalam **sen**; arah ditentukan [arah].
+    required int nominalSen,
     required ArahTransaksi arah,
     required KategoriTransaksi kategori,
     required String referensi,
-    @Default(StatusTransaksi.berhasil) StatusTransaksi status,
     @Default('') String keterangan,
+    int? saldoSetelahSen,
 
-    /// Label badge di daftar, mis. "QRIS", "Transfer", "Kasir SMKN 2".
-    @Default('') String label,
-    @Default('') String metode,
-
-    /// Merchant / penerima / pengirim.
-    String? pihak,
-    @Default(0) int biaya,
-    String? catatan,
-
-    /// Nama ikon Material Symbols (opsional) untuk tampilan khusus.
-    String? ikon,
+    /// Nama petugas; "Sistem" untuk transaksi otomatis.
+    String? petugas,
   }) = _Transaksi;
 
   const new _();
 
-  factory fromJson(Map<String, dynamic> json) => _$TransaksiFromJson(json);
-
   bool get masuk => arah == ArahTransaksi.masuk;
+
+  /// Judul baris: keterangan dari server, atau nama kategori bila kosong.
+  String get judul => keterangan.isEmpty ? kategori.label : keterangan;
 }

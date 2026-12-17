@@ -72,6 +72,9 @@ class MockServer {
 
   bool get isEmptyScenario => scenario == MockScenario.kosong;
 
-  /// Token tiruan.
-  String issueToken(String userId) => 'mock-$userId-${now().millisecondsSinceEpoch.toRadixString(36)}';
+  int _nomorToken = 0;
+
+  /// Token tiruan; selalu unik.
+  String issueToken(String userId) =>
+      'mock-$userId-${now().millisecondsSinceEpoch.toRadixString(36)}x${_nomorToken++}';
 }

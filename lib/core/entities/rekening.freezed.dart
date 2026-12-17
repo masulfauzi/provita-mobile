@@ -12,41 +12,37 @@ part of 'rekening.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$Rekening {
 
- String get id; String get nomor; String get nama; JenisRekening get jenis;/// Saldo dalam rupiah (int, tidak pernah double).
- int get saldo;/// Label kecil di kartu, mis. "SPP & Ujian".
- String? get label;/// Keterangan status saldo, mis. "SPP Nov Tersedia".
- String? get keterangan; bool get aktif; bool get utama;
+ String get id; String get nomor; String get nama; JenisRekening get jenis;/// Saldo dalam **sen** (int, tidak pernah double).
+ int get saldoSen; StatusRekening get status; bool get utama; DateTime? get tanggalBuka;/// Persen per tahun apa adanya dari server, mis. "3.50".
+ String? get sukuBunga; DateTime? get jatuhTempo;
 /// Create a copy of Rekening
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $RekeningCopyWith<Rekening> get copyWith => _$RekeningCopyWithImpl<Rekening>(this as Rekening, _$identity);
 
-  /// Serializes this Rekening to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
   final _this = this as Rekening;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Rekening&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.nomor, _this.nomor) || other.nomor == _this.nomor)&&(identical(other.nama, _this.nama) || other.nama == _this.nama)&&(identical(other.jenis, _this.jenis) || other.jenis == _this.jenis)&&(identical(other.saldo, _this.saldo) || other.saldo == _this.saldo)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.keterangan, _this.keterangan) || other.keterangan == _this.keterangan)&&(identical(other.aktif, _this.aktif) || other.aktif == _this.aktif)&&(identical(other.utama, _this.utama) || other.utama == _this.utama));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Rekening&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.nomor, _this.nomor) || other.nomor == _this.nomor)&&(identical(other.nama, _this.nama) || other.nama == _this.nama)&&(identical(other.jenis, _this.jenis) || other.jenis == _this.jenis)&&(identical(other.saldoSen, _this.saldoSen) || other.saldoSen == _this.saldoSen)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.utama, _this.utama) || other.utama == _this.utama)&&(identical(other.tanggalBuka, _this.tanggalBuka) || other.tanggalBuka == _this.tanggalBuka)&&(identical(other.sukuBunga, _this.sukuBunga) || other.sukuBunga == _this.sukuBunga)&&(identical(other.jatuhTempo, _this.jatuhTempo) || other.jatuhTempo == _this.jatuhTempo));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as Rekening;
-  return Object.hash(runtimeType,_this.id,_this.nomor,_this.nama,_this.jenis,_this.saldo,_this.label,_this.keterangan,_this.aktif,_this.utama);
+  return Object.hash(runtimeType,_this.id,_this.nomor,_this.nama,_this.jenis,_this.saldoSen,_this.status,_this.utama,_this.tanggalBuka,_this.sukuBunga,_this.jatuhTempo);
 }
 
 @override
 String toString() {
   final _this = this as Rekening;
-  return 'Rekening(id: ${_this.id}, nomor: ${_this.nomor}, nama: ${_this.nama}, jenis: ${_this.jenis}, saldo: ${_this.saldo}, label: ${_this.label}, keterangan: ${_this.keterangan}, aktif: ${_this.aktif}, utama: ${_this.utama})';
+  return 'Rekening(id: ${_this.id}, nomor: ${_this.nomor}, nama: ${_this.nama}, jenis: ${_this.jenis}, saldoSen: ${_this.saldoSen}, status: ${_this.status}, utama: ${_this.utama}, tanggalBuka: ${_this.tanggalBuka}, sukuBunga: ${_this.sukuBunga}, jatuhTempo: ${_this.jatuhTempo})';
 }
 
 
@@ -57,7 +53,7 @@ abstract mixin class $RekeningCopyWith<$Res>  {
   factory $RekeningCopyWith(Rekening value, $Res Function(Rekening) _then) = _$RekeningCopyWithImpl;
 @useResult
 $Res call({
- String id, String nomor, String nama, JenisRekening jenis, int saldo, String? label, String? keterangan, bool aktif, bool utama
+ String id, String nomor, String nama, JenisRekening jenis, int saldoSen, StatusRekening status, bool utama, DateTime? tanggalBuka, String? sukuBunga, DateTime? jatuhTempo
 });
 
 
@@ -74,18 +70,19 @@ class _$RekeningCopyWithImpl<$Res>
 
 /// Create a copy of Rekening
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? nomor = null,Object? nama = null,Object? jenis = null,Object? saldo = null,Object? label = freezed,Object? keterangan = freezed,Object? aktif = null,Object? utama = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? nomor = null,Object? nama = null,Object? jenis = null,Object? saldoSen = null,Object? status = null,Object? utama = null,Object? tanggalBuka = freezed,Object? sukuBunga = freezed,Object? jatuhTempo = freezed,}) {
   return _then(Rekening(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,nomor: null == nomor ? _self.nomor : nomor // ignore: cast_nullable_to_non_nullable
 as String,nama: null == nama ? _self.nama : nama // ignore: cast_nullable_to_non_nullable
 as String,jenis: null == jenis ? _self.jenis : jenis // ignore: cast_nullable_to_non_nullable
-as JenisRekening,saldo: null == saldo ? _self.saldo : saldo // ignore: cast_nullable_to_non_nullable
-as int,label: freezed == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
-as String?,keterangan: freezed == keterangan ? _self.keterangan : keterangan // ignore: cast_nullable_to_non_nullable
-as String?,aktif: null == aktif ? _self.aktif : aktif // ignore: cast_nullable_to_non_nullable
-as bool,utama: null == utama ? _self.utama : utama // ignore: cast_nullable_to_non_nullable
-as bool,
+as JenisRekening,saldoSen: null == saldoSen ? _self.saldoSen : saldoSen // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as StatusRekening,utama: null == utama ? _self.utama : utama // ignore: cast_nullable_to_non_nullable
+as bool,tanggalBuka: freezed == tanggalBuka ? _self.tanggalBuka : tanggalBuka // ignore: cast_nullable_to_non_nullable
+as DateTime?,sukuBunga: freezed == sukuBunga ? _self.sukuBunga : sukuBunga // ignore: cast_nullable_to_non_nullable
+as String?,jatuhTempo: freezed == jatuhTempo ? _self.jatuhTempo : jatuhTempo // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -170,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String nomor,  String nama,  JenisRekening jenis,  int saldo,  String? label,  String? keterangan,  bool aktif,  bool utama)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String nomor,  String nama,  JenisRekening jenis,  int saldoSen,  StatusRekening status,  bool utama,  DateTime? tanggalBuka,  String? sukuBunga,  DateTime? jatuhTempo)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Rekening() when $default != null:
-return $default(_that.id,_that.nomor,_that.nama,_that.jenis,_that.saldo,_that.label,_that.keterangan,_that.aktif,_that.utama);case _:
+return $default(_that.id,_that.nomor,_that.nama,_that.jenis,_that.saldoSen,_that.status,_that.utama,_that.tanggalBuka,_that.sukuBunga,_that.jatuhTempo);case _:
   return orElse();
 
 }
@@ -191,10 +188,10 @@ return $default(_that.id,_that.nomor,_that.nama,_that.jenis,_that.saldo,_that.la
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String nomor,  String nama,  JenisRekening jenis,  int saldo,  String? label,  String? keterangan,  bool aktif,  bool utama)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String nomor,  String nama,  JenisRekening jenis,  int saldoSen,  StatusRekening status,  bool utama,  DateTime? tanggalBuka,  String? sukuBunga,  DateTime? jatuhTempo)  $default,) {final _that = this;
 switch (_that) {
 case _Rekening():
-return $default(_that.id,_that.nomor,_that.nama,_that.jenis,_that.saldo,_that.label,_that.keterangan,_that.aktif,_that.utama);case _:
+return $default(_that.id,_that.nomor,_that.nama,_that.jenis,_that.saldoSen,_that.status,_that.utama,_that.tanggalBuka,_that.sukuBunga,_that.jatuhTempo);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -211,10 +208,10 @@ return $default(_that.id,_that.nomor,_that.nama,_that.jenis,_that.saldo,_that.la
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String nomor,  String nama,  JenisRekening jenis,  int saldo,  String? label,  String? keterangan,  bool aktif,  bool utama)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String nomor,  String nama,  JenisRekening jenis,  int saldoSen,  StatusRekening status,  bool utama,  DateTime? tanggalBuka,  String? sukuBunga,  DateTime? jatuhTempo)?  $default,) {final _that = this;
 switch (_that) {
 case _Rekening() when $default != null:
-return $default(_that.id,_that.nomor,_that.nama,_that.jenis,_that.saldo,_that.label,_that.keterangan,_that.aktif,_that.utama);case _:
+return $default(_that.id,_that.nomor,_that.nama,_that.jenis,_that.saldoSen,_that.status,_that.utama,_that.tanggalBuka,_that.sukuBunga,_that.jatuhTempo);case _:
   return null;
 
 }
@@ -223,24 +220,24 @@ return $default(_that.id,_that.nomor,_that.nama,_that.jenis,_that.saldo,_that.la
 }
 
 /// @nodoc
-@JsonSerializable()
+
 
 class _Rekening extends Rekening {
-  const _Rekening({required this.id, required this.nomor, required this.nama, required this.jenis, required this.saldo, this.label, this.keterangan, this.aktif = true, this.utama = false}): super._();
-  factory _Rekening.fromJson(Map<String, dynamic> json) => _$RekeningFromJson(json);
+  const _Rekening({required this.id, required this.nomor, required this.nama, required this.jenis, required this.saldoSen, this.status = StatusRekening.aktif, this.utama = false, this.tanggalBuka, this.sukuBunga, this.jatuhTempo}): super._();
+  
 
 @override final  String id;
 @override final  String nomor;
 @override final  String nama;
 @override final  JenisRekening jenis;
-/// Saldo dalam rupiah (int, tidak pernah double).
-@override final  int saldo;
-/// Label kecil di kartu, mis. "SPP & Ujian".
-@override final  String? label;
-/// Keterangan status saldo, mis. "SPP Nov Tersedia".
-@override final  String? keterangan;
-@override@JsonKey() final  bool aktif;
+/// Saldo dalam **sen** (int, tidak pernah double).
+@override final  int saldoSen;
+@override@JsonKey() final  StatusRekening status;
 @override@JsonKey() final  bool utama;
+@override final  DateTime? tanggalBuka;
+/// Persen per tahun apa adanya dari server, mis. "3.50".
+@override final  String? sukuBunga;
+@override final  DateTime? jatuhTempo;
 
 /// Create a copy of Rekening
 /// with the given fields replaced by the non-null parameter values.
@@ -248,25 +245,22 @@ class _Rekening extends Rekening {
 @pragma('vm:prefer-inline')
 _$RekeningCopyWith<_Rekening> get copyWith => __$RekeningCopyWithImpl<_Rekening>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$RekeningToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Rekening&&(identical(other.id, id) || other.id == id)&&(identical(other.nomor, nomor) || other.nomor == nomor)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.jenis, jenis) || other.jenis == jenis)&&(identical(other.saldo, saldo) || other.saldo == saldo)&&(identical(other.label, label) || other.label == label)&&(identical(other.keterangan, keterangan) || other.keterangan == keterangan)&&(identical(other.aktif, aktif) || other.aktif == aktif)&&(identical(other.utama, utama) || other.utama == utama));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Rekening&&(identical(other.id, id) || other.id == id)&&(identical(other.nomor, nomor) || other.nomor == nomor)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.jenis, jenis) || other.jenis == jenis)&&(identical(other.saldoSen, saldoSen) || other.saldoSen == saldoSen)&&(identical(other.status, status) || other.status == status)&&(identical(other.utama, utama) || other.utama == utama)&&(identical(other.tanggalBuka, tanggalBuka) || other.tanggalBuka == tanggalBuka)&&(identical(other.sukuBunga, sukuBunga) || other.sukuBunga == sukuBunga)&&(identical(other.jatuhTempo, jatuhTempo) || other.jatuhTempo == jatuhTempo));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,nomor,nama,jenis,saldo,label,keterangan,aktif,utama);
+    return Object.hash(runtimeType,id,nomor,nama,jenis,saldoSen,status,utama,tanggalBuka,sukuBunga,jatuhTempo);
 }
 
 @override
 String toString() {
-    return 'Rekening(id: $id, nomor: $nomor, nama: $nama, jenis: $jenis, saldo: $saldo, label: $label, keterangan: $keterangan, aktif: $aktif, utama: $utama)';
+    return 'Rekening(id: $id, nomor: $nomor, nama: $nama, jenis: $jenis, saldoSen: $saldoSen, status: $status, utama: $utama, tanggalBuka: $tanggalBuka, sukuBunga: $sukuBunga, jatuhTempo: $jatuhTempo)';
 }
 
 
@@ -277,7 +271,7 @@ abstract mixin class _$RekeningCopyWith<$Res> implements $RekeningCopyWith<$Res>
   factory _$RekeningCopyWith(_Rekening value, $Res Function(_Rekening) _then) = __$RekeningCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String nomor, String nama, JenisRekening jenis, int saldo, String? label, String? keterangan, bool aktif, bool utama
+ String id, String nomor, String nama, JenisRekening jenis, int saldoSen, StatusRekening status, bool utama, DateTime? tanggalBuka, String? sukuBunga, DateTime? jatuhTempo
 });
 
 
@@ -294,18 +288,19 @@ class __$RekeningCopyWithImpl<$Res>
 
 /// Create a copy of Rekening
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? nomor = null,Object? nama = null,Object? jenis = null,Object? saldo = null,Object? label = freezed,Object? keterangan = freezed,Object? aktif = null,Object? utama = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? nomor = null,Object? nama = null,Object? jenis = null,Object? saldoSen = null,Object? status = null,Object? utama = null,Object? tanggalBuka = freezed,Object? sukuBunga = freezed,Object? jatuhTempo = freezed,}) {
   return _then(_Rekening(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,nomor: null == nomor ? _self.nomor : nomor // ignore: cast_nullable_to_non_nullable
 as String,nama: null == nama ? _self.nama : nama // ignore: cast_nullable_to_non_nullable
 as String,jenis: null == jenis ? _self.jenis : jenis // ignore: cast_nullable_to_non_nullable
-as JenisRekening,saldo: null == saldo ? _self.saldo : saldo // ignore: cast_nullable_to_non_nullable
-as int,label: freezed == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
-as String?,keterangan: freezed == keterangan ? _self.keterangan : keterangan // ignore: cast_nullable_to_non_nullable
-as String?,aktif: null == aktif ? _self.aktif : aktif // ignore: cast_nullable_to_non_nullable
-as bool,utama: null == utama ? _self.utama : utama // ignore: cast_nullable_to_non_nullable
-as bool,
+as JenisRekening,saldoSen: null == saldoSen ? _self.saldoSen : saldoSen // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as StatusRekening,utama: null == utama ? _self.utama : utama // ignore: cast_nullable_to_non_nullable
+as bool,tanggalBuka: freezed == tanggalBuka ? _self.tanggalBuka : tanggalBuka // ignore: cast_nullable_to_non_nullable
+as DateTime?,sukuBunga: freezed == sukuBunga ? _self.sukuBunga : sukuBunga // ignore: cast_nullable_to_non_nullable
+as String?,jatuhTempo: freezed == jatuhTempo ? _self.jatuhTempo : jatuhTempo // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 

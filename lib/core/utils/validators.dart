@@ -1,11 +1,33 @@
+import 'package:bank_provita/core/utils/formatters.dart';
+
 /// Validasi input umum aplikasi.
 abstract final class Validators {
-  /// NIS/NISN/NIP/nomor rekening: 5–20 digit angka.
-  static String? nomorInduk(String? value) {
-    final v = value?.trim() ?? '';
-    if (v.isEmpty) return 'Nomor wajib diisi';
-    if (!RegExp(r'^\d{5,20}$').hasMatch(v)) return 'Masukkan 5–20 digit angka';
-    return null;
+  static String? wajib(String? value, String nama) =>
+      (value?.trim() ?? '').isEmpty ? '$nama wajib diisi.' : null;
+
+  /// No. HP setelah dinormalisasi: `08` + 8–11 digit, sama dengan aturan server.
+  static String? noHp(String? value, {String nama = 'No. HP'}) =>
+      wajib(value, nama) ??
+      (RegExp(r'^08\d{8,11}$').hasMatch(normalisasiHp(value!)) ? null : 'Format No. HP tidak valid.');
+
+  /// Syarat password baru (aktivasi & ganti password). Syarat yang butuh data
+  /// server (mis. NISN) tetap diperiksa server.
+  static Map<String, bool> syaratPassword(String password, {Iterable<String> terlarang = const []}) => {
+    'Minimal 8 karakter': password.length >= 8,
+    'Mengandung huruf dan angka': RegExp('[A-Za-z]').hasMatch(password) && RegExp(r'\d').hasMatch(password),
+    'Bukan NIS/NISN, No. HP, atau nomor rekening':
+        password.isNotEmpty && !terlarang.where((t) => t.isNotEmpty).contains(password),
+  };
+
+  static String? passwordBaru(String? value, {Iterable<String> terlarang = const []}) {
+    final v = value ?? '';
+    if (v.isEmpty) return 'Password wajib diisi.';
+    if (v.length < 8) return 'Password minimal 8 karakter.';
+    final gagal = syaratPassword(v, terlarang: terlarang).entries.where((e) => !e.value).firstOrNull;
+    if (gagal == null) return null;
+    return gagal.key.startsWith('Mengandung')
+        ? 'Password harus mengandung huruf dan angka.'
+        : 'Password tidak boleh sama dengan NIS/NISN, No. HP, atau nomor rekening.';
   }
 
   static bool isPinFormat(String pin) => RegExp(r'^\d{6}$').hasMatch(pin);
