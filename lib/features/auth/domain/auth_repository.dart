@@ -1,16 +1,13 @@
-import 'package:bank_provita/core/entities/nasabah.dart';
-import 'package:bank_provita/core/entities/saved_account.dart';
 import 'package:bank_provita/core/entities/session.dart';
 import 'package:bank_provita/core/result/result.dart';
+import 'package:bank_provita/features/auth/domain/entities/aktivasi.dart';
 
 abstract interface class AuthRepository {
-  /// Login dengan NIS/NIP/no. rekening + PIN 6 digit.
-  Future<Result<Session>> login({required String nomorInduk, required String pin, required Peran peran});
+  Future<Result<Session>> login({required String noHp, required String password});
 
-  /// Login setelah verifikasi biometrik berhasil di perangkat.
-  Future<Result<Session>> loginWithBiometric(SavedAccount account);
+  /// Langkah 1: [identitas] = NISN siswa, atau No. nasabah untuk jenis lain.
+  Future<Result<HasilCekAktivasi>> cekAktivasi({required String identitas, required String noRekening});
 
-  Future<SavedAccount?> savedAccount();
-  Future<void> saveAccount(SavedAccount account);
-  Future<void> forgetAccount();
+  /// Langkah 2. Mengembalikan No. HP untuk login; nasabah belum masuk.
+  Future<Result<String>> aktivasi({required String token, required AktivasiInput input});
 }

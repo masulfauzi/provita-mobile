@@ -3,32 +3,32 @@ import 'package:bank_provita/core/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-void showForgotPinSheet(BuildContext context) => showProvitaBottomSheet<void>(
+void showForgotPasswordSheet(BuildContext context) => showProvitaBottomSheet<void>(
   context: context,
-  title: 'Lupa PIN?',
+  title: 'Lupa Password atau No. HP Hilang?',
   builder: (context) => const _InfoSheet(
     icon: Symbols.lock_reset,
     message:
-        'Demi keamanan, reset PIN hanya bisa dilakukan langsung di Ruang Bank Mini SMKN 2 Semarang '
-        '(Gedung Akuntansi Lt. 1).',
+        'Demi keamanan, akun hanya bisa direset teller Bank Mini. Saldo dan rekening Anda tidak berubah.',
     steps: [
-      'Datang ke kasir Bank Mini pada Senin–Jumat, 07.30–15.00 WIB.',
-      'Bawa kartu pelajar / kartu pegawai dan buku tabungan.',
-      'Petugas akan memverifikasi identitas dan membantu membuat PIN baru.',
+      'Datang ke teller Bank Mini dengan kartu pelajar atau kartu pegawai.',
+      'Teller memeriksa identitas lalu mereset akun login Anda.',
+      'Lakukan aktivasi ulang di aplikasi ini dengan No. HP dan password baru.',
     ],
   ),
 );
 
 void showActivationHelpSheet(BuildContext context) => showProvitaBottomSheet<void>(
   context: context,
-  title: 'Bantuan Aktivasi Akun',
+  title: 'Bantuan Aktivasi',
   builder: (context) => const _InfoSheet(
     icon: Symbols.person_add,
-    message: 'Akun Bank Provita diaktifkan oleh petugas Bank Mini setelah rekening tabungan dibuka.',
+    message: 'Anda mengaktifkan akun sendiri lewat aplikasi ini. Teller tidak membuat akun maupun password.',
     steps: [
-      'Buka rekening di Ruang Bank Mini (siswa didampingi wali kelas bila perlu).',
-      'Petugas mendaftarkan NIS/NIP dan nomor HP Anda.',
-      'Buat PIN 6 digit di loket, lalu masuk ke aplikasi dengan NIS/NIP dan PIN tersebut.',
+      'Pastikan Anda sudah punya rekening di Bank Mini.',
+      'Isi NISN (siswa) atau No. nasabah (guru, karyawan, lembaga) dan nomor rekening.',
+      'Lengkapi data pribadi, No. HP, dan password, lalu masuk dengan No. HP itu.',
+      'Data tidak cocok? Tanyakan NISN, No. nasabah, atau nomor rekening Anda ke teller.',
     ],
   ),
 );

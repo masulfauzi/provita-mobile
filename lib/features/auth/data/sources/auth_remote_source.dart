@@ -1,35 +1,64 @@
-import 'package:bank_provita/core/entities/nasabah.dart';
+import 'dart:io';
+
+import 'package:bank_provita/core/dto/json_read.dart';
+import 'package:bank_provita/core/dto/nasabah_dto.dart';
 import 'package:bank_provita/core/entities/session.dart';
 import 'package:bank_provita/core/network/dio_client.dart';
-import 'package:bank_provita/core/result/failure.dart';
+import 'package:bank_provita/features/auth/data/sources/aktivasi_dto.dart';
 import 'package:bank_provita/features/auth/data/sources/auth_source.dart';
+import 'package:bank_provita/features/auth/domain/entities/aktivasi.dart';
+import 'package:clock/clock.dart';
 import 'package:dio/dio.dart';
 
-/// `POST /auth/token` (Sanctum) lalu `GET /me` untuk profil nasabah.
+/// Login (`POST /nasabah/token`) dan aktivasi dua langkah, semuanya publik.
 class AuthRemoteSource implements AuthSource {
   AuthRemoteSource(this.dio, {required this.deviceName});
   final Dio dio;
   final Future<String> Function() deviceName;
 
+  static const _maksNamaPerangkat = 100;
+
   @override
-  Future<Session> login({required String nomorInduk, required String pin, required Peran peran}) async {
-    final Response<dynamic> res;
-    try {
-      res = await dio.post<dynamic>(
-        '/auth/token',
-        data: {'username': nomorInduk, 'password': pin, 'device_name': await deviceName()},
-      );
-    } on DioException catch (e) {
-      // Laravel mengembalikan 422 untuk kredensial salah.
-      if (e.response?.statusCode == 422) throw const Failure.wrongPin();
-      rethrow;
-    }
-    final token = (res.data as Map<String, dynamic>)['token'] as String;
-    final me = await dio.get<dynamic>('/me', options: Options(headers: {'Authorization': 'Bearer $token'}));
-    return Session(token: token, nasabah: Nasabah.fromJson(unwrapData<Map<String, dynamic>>(me)));
+  Future<Session> login({required String noHp, required String password}) async {
+    final nama = await deviceName();
+    final res = await dio.post<dynamic>(
+      '/nasabah/token',
+      data: {
+        'no_hp': noHp,
+        'password': password,
+        'device_name': nama.length > _maksNamaPerangkat ? nama.substring(0, _maksNamaPerangkat) : nama,
+      },
+      options: opsiPublik(),
+    );
+    return sessionFromJson(unwrapData(res));
   }
 
   @override
-  Future<Session> loginWithBiometric(String nomorInduk) async =>
-      throw const Failure(FailureType.validation, 'Login biometrik belum didukung server. Masuk dengan PIN.');
+  Future<HasilCekAktivasi> cekAktivasi({required String identitas, required String noRekening}) async {
+    final res = await dio.post<dynamic>(
+      '/nasabah/aktivasi/cek',
+      data: {'identitas': identitas, 'no_rekening': noRekening},
+      options: opsiPublik(),
+    );
+    return hasilCekFromJson(unwrapData(res), jamServer: _jamServer(res));
+  }
+
+  @override
+  Future<String> aktivasi({required String token, required AktivasiInput input}) async {
+    final res = await dio.post<dynamic>(
+      '/nasabah/aktivasi',
+      data: input.toJson(token),
+      options: opsiPublik(),
+    );
+    return unwrapData<Map<String, dynamic>>(res).teks('no_hp');
+  }
+
+  static DateTime _jamServer(Response<dynamic> res) {
+    final date = res.headers.value(HttpHeaders.dateHeader);
+    try {
+      return date == null ? clock.now() : HttpDate.parse(date);
+    } on HttpException {
+      return clock.now();
+    }
+  }
 }
