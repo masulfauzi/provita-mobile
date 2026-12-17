@@ -14,9 +14,10 @@ import '../../helpers/test_app.dart';
 
 void main() {
   late ProviderContainer container;
+  late MockServer server;
 
   setUp(() async {
-    final server = MockServer(
+    server = MockServer(
       bundle: rootBundle,
       minDelay: Duration.zero,
       maxDelay: Duration.zero,
@@ -50,9 +51,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> verifikasi(WidgetTester tester, {String id = '0090025039', String rek = '25102'}) async {
+  Future<void> verifikasi(
+    WidgetTester tester, {
+    String id = '0090025039',
+    String rek = '25102',
+    String kode = '',
+  }) async {
     await tester.enterText(key('activation-identitas'), id);
     await tester.enterText(key('activation-rekening'), rek);
+    await tester.enterText(key('activation-kode'), kode);
     await tap(tester, 'activation-check');
   }
 
@@ -154,5 +161,54 @@ void main() {
     await tap(tester, 'activation-to-login');
     await tester.pumpAndSettle();
     expect(find.text('Masuk ke akun Anda'), findsOneWidget);
+  });
+
+  group('kode aktivasi', () {
+    TextField isian(WidgetTester tester) => tester.widget<TextField>(key('activation-kode'));
+
+    testWidgets('ditampilkan XXXX-XXXX apa pun cara menempelnya', (tester) async {
+      await buka(tester);
+      for (final tempelan in ['ayu25k7m', ' AYU2 5K7M ', 'ayu2-5k7m', 'A-Y-U-2-5-K-7-M', 'AYU2–5K7M']) {
+        await tester.enterText(key('activation-kode'), tempelan);
+        expect(isian(tester).controller!.text, 'AYU2-5K7M', reason: tempelan);
+      }
+      await tester.enterText(key('activation-kode'), 'ayu2');
+      expect(isian(tester).controller!.text, 'AYU2');
+    });
+
+    testWidgets('saklar mati: boleh kosong, dan kode salah diabaikan server', (tester) async {
+      await buka(tester);
+      await verifikasi(tester);
+      expect(find.text('Ayu Lestari'), findsOneWidget);
+      await tester.tap(find.text('Bukan Saya'));
+      await tester.pumpAndSettle();
+      await verifikasi(tester, kode: 'ZZZZ-2222');
+      expect(find.text('Ayu Lestari'), findsOneWidget);
+    });
+
+    testWidgets('kode salah ketik ditolak tanpa menghabiskan percobaan', (tester) async {
+      server.kodeAktivasiWajib = true;
+      await buka(tester);
+      await verifikasi(tester, kode: 'AYU2');
+      expect(isian(tester).decoration!.errorText, 'Kode aktivasi berisi 8 huruf dan angka.');
+      await verifikasi(tester, kode: 'AYO2-5K7M');
+      expect(isian(tester).decoration!.errorText, contains('tidak memakai huruf I, L, O'));
+      await verifikasi(tester, kode: 'ZZZZ-2222');
+      expect(find.text('Sisa 4 kali percobaan.'), findsOneWidget);
+    });
+
+    testWidgets('saklar menyala: kosong menampilkan error di bawah isian', (tester) async {
+      server.kodeAktivasiWajib = true;
+      await buka(tester);
+      await verifikasi(tester);
+      expect(
+        isian(tester).decoration!.errorText,
+        'Kode aktivasi wajib diisi. Minta kode ke teller Bank Mini.',
+      );
+      expect(key('activation-error'), findsNothing);
+
+      await verifikasi(tester, kode: 'ayu2 5k7m');
+      expect(find.text('Ayu Lestari'), findsOneWidget);
+    });
   });
 }

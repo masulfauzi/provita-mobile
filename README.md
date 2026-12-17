@@ -72,10 +72,15 @@ VS Code: konfigurasi per flavor sudah tersedia di `.vscode/launch.json` (menu Ru
 Untuk mencoba **aktivasi**: NISN `0090025039` dengan nomor rekening `25102` (Ayu Lestari). Lima kali gagal
 login atau verifikasi menahan percobaan berikutnya selama satu menit, seperti server. PIN simulasi: `123456`.
 
+**Kode aktivasi** boleh dikosongkan selama saklar **Kode aktivasi wajib** di dev panel mati (bawaan, sama dengan
+server). Bila dinyalakan, kode Ayu Lestari adalah `AYU2-5K7M`; akun yang dihapus lewat aplikasi memakai
+`BARU-2345` sebagai kode baru "dari teller".
+
 ### Dev panel (flavor dev/staging)
 
 Tombol melayang **DEV** (bisa digeser) berisi:
 - **Skenario mock**: Normal, Saldo Kurang, Koneksi Error, QR Invalid, Kosong;
+- **Kode aktivasi wajib**: meniru saklar server `IB_KODE_AKTIVASI_WAJIB`;
 - **Reset data mock** (akun, password, dan data simulasi kembali ke awal);
 - **Ganti peran** Siswa/Guru;
 - **Galeri komponen** (`/dev/gallery`) — pengganti Storybook.

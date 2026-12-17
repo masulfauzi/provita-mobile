@@ -14,8 +14,13 @@ class AuthRepositoryImpl implements AuthRepository {
       guardCall(() => source.login(noHp: noHp, password: password));
 
   @override
-  Future<Result<HasilCekAktivasi>> cekAktivasi({required String identitas, required String noRekening}) =>
-      guardCall(() => source.cekAktivasi(identitas: identitas, noRekening: noRekening));
+  Future<Result<HasilCekAktivasi>> cekAktivasi({
+    required String identitas,
+    required String noRekening,
+    String? kodeAktivasi,
+  }) => guardCall(
+    () => source.cekAktivasi(identitas: identitas, noRekening: noRekening, kodeAktivasi: kodeAktivasi),
+  );
 
   @override
   Future<Result<String>> aktivasi({required String token, required AktivasiInput input}) =>

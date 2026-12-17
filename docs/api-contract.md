@@ -10,7 +10,9 @@ Acuan utama ada di repo `provita-web`. Bila dokumen ini berbeda dengan acuan, ik
 - `docs/api-nasabah.md` (penjelasan alur dan aturan).
 
 Dokumen ini mengikuti `provita-web` commit `276feb7`. Semua endpoint di bawah sudah tersedia di sana
-dan dipakai aplikasi; `test/e2e` menjalankannya terhadap backend lokal (lihat README).
+dan dipakai aplikasi; `test/e2e` menjalankannya terhadap backend lokal (lihat README). Pengecualian:
+`kode_aktivasi` ditambahkan sesudah commit itu menurut kontrak yang disepakati 17 Des 2026, dan belum diuji
+aplikasi ini terhadap backend sungguhan.
 
 ## Konvensi
 
@@ -76,7 +78,7 @@ sama dengan NIS, NISN, No. nasabah, nomor rekening, atau No. HP. Saat ganti pass
 dengan password lama. Ganti password mengeluarkan perangkat lain; perangkat ini tetap masuk.
 
 `POST /nasabah/akun/hapus` menghapus akun login, riwayat login, dan semua token. Data nasabah, rekening,
-dan transaksi tetap; nasabah bisa aktivasi lagi kapan saja, juga dengan No. HP yang sama. Password salah
+dan transaksi tetap; nasabah bisa aktivasi lagi, juga dengan No. HP yang sama, dengan kode aktivasi baru bila diwajibkan. Password salah
 dijawab `422` dengan `errors.password`.
 
 Lupa password atau kehilangan No. HP: teller mereset akun, lalu nasabah aktivasi ulang. Tidak ada
@@ -89,12 +91,14 @@ otomatis login.
 
 | Method | Path | Body | Respons |
 | --- | --- | --- | --- |
-| POST | `/nasabah/aktivasi/cek` | `{identitas, no_rekening}` | `200 {data: HasilCek}` |
+| POST | `/nasabah/aktivasi/cek` | `{identitas, no_rekening, kode_aktivasi?}` | `200 {data: HasilCek}` |
 | POST | `/nasabah/aktivasi` | `aktivasi_token`, data pribadi, `no_hp`, `no_hp_confirmation`, `password`, `password_confirmation`, `persetujuan` | `201 {message, data: {no_hp}}` |
 
 - `identitas`: NISN untuk siswa; No. nasabah (`NSB-000123`, awalan boleh dihilangkan) untuk guru,
   karyawan, dan lembaga.
 - `no_rekening`: salah satu rekening milik nasabah yang belum ditutup.
+- `kode_aktivasi`: dari teller, lihat [Kode aktivasi](#kode-aktivasi). Aplikasi tidak mengirim field ini bila
+  isiannya kosong.
 - Data pribadi: sama dengan [`PUT /nasabah/profil`](#profil).
 - `persetujuan`: wajib `true`.
 
@@ -108,6 +112,27 @@ otomatis login.
 `aktivasi_token` berlaku sampai `berlaku_sampai` (15 menit) dan sekali pakai; validasi gagal (`422`)
 tidak menghanguskannya. Salah, lewat waktu, atau sudah dipakai → `403 VERIFIKASI_DIPERLUKAN`. Token ini
 hanya disimpan di memori dan tidak pernah dicatat di log.
+
+### Kode aktivasi
+
+8 karakter dari `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (tanpa I, L, O, 0, 1), ditampilkan `XXXX-XXXX`. Server
+mengabaikan spasi, tanda hubung, dan besar/kecil huruf; aplikasi mengirimnya tanpa tanda hubung.
+
+Wajib tidaknya ditentukan saklar server `IB_KODE_AKTIVASI_WAJIB` (default `false`). Aplikasi tidak mengetahui
+nilainya, jadi isian boleh dikosongkan dan server yang menolak.
+
+| Saklar | Kejadian | Respons |
+| --- | --- | --- |
+| `false` | Kode apa pun atau kosong | Diabaikan; perilaku dan pesan lama |
+| `true` | Kosong | `422`, `errors.kode_aktivasi`; **tanpa** `sisa_percobaan` dan tidak mengurangi percobaan |
+| `true` | Identitas, rekening, atau kode salah, kedaluwarsa, atau milik orang lain | `422`, `errors.identitas` yang sama untuk semua penyebab + `sisa_percobaan` |
+| `true` | Identitas + rekening cocok dan akun sudah ada | `409 SUDAH_AKTIVASI` |
+
+- Setelah akun direset teller atau dihapus nasabah, kode lama tidak berlaku; nasabah meminta kode baru.
+- Langkah 2 tidak berubah.
+- Kode yang jelas salah ketik (bukan 8 karakter, atau memuat I, L, O, 0, 1) ditolak aplikasi sebelum dikirim agar
+  tidak menghabiskan percobaan.
+- Kode hanya hidup di isian layar aktivasi: tidak disimpan, dan disamarkan di log.
 
 ## Profil
 

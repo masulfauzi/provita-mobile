@@ -97,7 +97,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
         message: 'Ini bukan penutupan rekening.',
         detail:
             'Untuk menutup rekening atau menarik saldo, datangi teller. '
-            'Anda bisa memakai aplikasi lagi dengan aktivasi ulang.',
+            'Anda bisa memakai aplikasi lagi dengan aktivasi ulang; mungkin perlu kode aktivasi baru dari teller.',
       ),
       AppSpacing.gapLg,
       ProvitaTextField(

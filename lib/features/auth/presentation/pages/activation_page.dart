@@ -10,6 +10,7 @@ import 'package:bank_provita/features/auth/presentation/providers/activation_con
 import 'package:bank_provita/features/auth/presentation/providers/login_controller.dart';
 import 'package:bank_provita/features/auth/presentation/widgets/auth_help_sheets.dart';
 import 'package:bank_provita/features/auth/presentation/widgets/failure_banner.dart';
+import 'package:bank_provita/features/auth/presentation/widgets/kode_aktivasi_formatter.dart';
 import 'package:bank_provita/features/auth/presentation/widgets/ticker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +29,7 @@ class _ActivationPageState extends ConsumerState<ActivationPage> with CountdownT
   final _scroll = ScrollController();
   final _identitas = TextEditingController();
   final _noRekening = TextEditingController();
+  final _kode = TextEditingController();
   final _pribadi = DataPribadiController();
   final _noHp = TextEditingController();
   final _ulangiNoHp = TextEditingController();
@@ -46,7 +48,7 @@ class _ActivationPageState extends ConsumerState<ActivationPage> with CountdownT
 
   @override
   void dispose() {
-    for (final c in [_identitas, _noRekening, _noHp, _ulangiNoHp, _password, _ulangiPassword]) {
+    for (final c in [_identitas, _noRekening, _kode, _noHp, _ulangiNoHp, _password, _ulangiPassword]) {
       c.dispose();
     }
     _pribadi.dispose();
@@ -58,7 +60,7 @@ class _ActivationPageState extends ConsumerState<ActivationPage> with CountdownT
 
   Future<void> _cek() async {
     FocusScope.of(context).unfocus();
-    await _controller.cek(identitas: _identitas.text, noRekening: _noRekening.text);
+    await _controller.cek(identitas: _identitas.text, noRekening: _noRekening.text, kodeAktivasi: _kode.text);
   }
 
   void _lanjut() {
@@ -232,7 +234,8 @@ class _ActivationPageState extends ConsumerState<ActivationPage> with CountdownT
       AppSpacing.gapLg,
     ],
     const Text(
-      'Aktivasi dilakukan sendiri, sekali saja. Siapkan nomor rekening yang tertera di buku tabungan.',
+      'Aktivasi dilakukan sendiri, sekali saja. Siapkan nomor rekening yang tertera di buku tabungan '
+      'dan kode aktivasi dari teller.',
       style: AppTypography.bodyMd,
     ),
     AppSpacing.gapLg,
@@ -254,6 +257,20 @@ class _ActivationPageState extends ConsumerState<ActivationPage> with CountdownT
       hint: 'Salah satu rekening Anda yang masih aktif.',
       enabled: !state.loading,
       keyboardType: TextInputType.number,
+    ),
+    const SizedBox(height: AppSpacing.fieldGap),
+    ProvitaTextField(
+      label: 'Kode aktivasi',
+      controller: _kode,
+      fieldKey: const ValueKey('activation-kode'),
+      error: state.fieldErrors['kode_aktivasi'],
+      hint: 'Dari teller Bank Mini. Kosongkan bila Anda belum menerima kode.',
+      placeholder: 'XXXX-XXXX',
+      enabled: !state.loading,
+      // Papan ketik tanpa saran kata, agar kode tidak dipelajari papan ketik.
+      keyboardType: TextInputType.visiblePassword,
+      textCapitalization: TextCapitalization.characters,
+      inputFormatters: const [KodeAktivasiFormatter()],
       textInputAction: TextInputAction.done,
       onSubmitted: (_) => _cek(),
     ),

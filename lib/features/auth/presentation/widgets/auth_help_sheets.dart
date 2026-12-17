@@ -13,6 +13,7 @@ void showForgotPasswordSheet(BuildContext context) => showProvitaBottomSheet<voi
     steps: [
       'Datang ke teller Bank Mini dengan kartu pelajar atau kartu pegawai.',
       'Teller memeriksa identitas lalu mereset akun login Anda.',
+      'Minta kode aktivasi baru bila diperlukan; kode lama tidak bisa dipakai lagi.',
       'Lakukan aktivasi ulang di aplikasi ini dengan No. HP dan password baru.',
     ],
   ),
@@ -27,8 +28,10 @@ void showActivationHelpSheet(BuildContext context) => showProvitaBottomSheet<voi
     steps: [
       'Pastikan Anda sudah punya rekening di Bank Mini.',
       'Isi NISN (siswa) atau No. nasabah (guru, karyawan, lembaga) dan nomor rekening.',
+      'Isi kode aktivasi yang Anda terima dari teller Bank Mini. Jangan berikan kode ini ke orang lain.',
       'Lengkapi data pribadi, No. HP, dan password, lalu masuk dengan No. HP itu.',
-      'Data tidak cocok? Tanyakan NISN, No. nasabah, atau nomor rekening Anda ke teller.',
+      'Data tidak cocok? Tanyakan NISN, No. nasabah, nomor rekening, atau kode aktivasi Anda ke teller.',
+      'Akun pernah direset atau dihapus? Anda mungkin perlu kode aktivasi baru dari teller.',
     ],
   ),
 );

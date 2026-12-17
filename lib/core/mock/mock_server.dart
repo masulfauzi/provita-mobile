@@ -31,6 +31,9 @@ class MockServer {
 
   MockScenario scenario;
 
+  /// Meniru saklar server `IB_KODE_AKTIVASI_WAJIB` (bawaan mati); diubah dari dev panel.
+  bool kodeAktivasiWajib = false;
+
   final Map<String, Object?> _jsonCache = {};
   final Map<String, Object?> _state = {};
 

@@ -15,6 +15,11 @@ class MockNasabahStore {
   static const _masaAktivasi = Duration(minutes: 15);
   static const _pesanLogin = 'No. HP atau password salah.';
   static const _pesanCek = 'NISN/No. nasabah atau nomor rekening tidak cocok.';
+  static const _pesanCekKode =
+      'Data aktivasi tidak cocok. Periksa NISN/No. nasabah, nomor rekening, dan kode aktivasi.';
+
+  /// Kode "dari teller" untuk akun mock yang sudah dihapus (hapus akun).
+  static const kodeSetelahHapus = 'BARU2345';
 
   Map<String, String> get _token => server.state('nasabah.token', () => <String, String>{});
   Set<String> get _dicabut => server.state('nasabah.dicabut', () => <String>{});
@@ -107,17 +112,29 @@ class MockNasabahStore {
     _dicabut.addAll([..._token.entries.where((e) => yang(e.key, e.value)).map((e) => e.key), ?token]);
   }
 
-  Future<Map<String, dynamic>> cekAktivasi(String identitas, String noRekening) async {
+  /// [MockServer.kodeAktivasiWajib] meniru saklar `IB_KODE_AKTIVASI_WAJIB`.
+  Future<Map<String, dynamic>> cekAktivasi(
+    String identitas,
+    String noRekening, [
+    String? kodeAktivasi,
+  ]) async {
+    final wajibKode = server.kodeAktivasiWajib;
+    final kode = normalisasiKode(kodeAktivasi ?? '');
     final kunci = identitas.trim().toUpperCase();
     _cekBatas('cek:$kunci');
+    if (wajibKode && kode.isEmpty) {
+      _validasi({'kode_aktivasi': 'Kode aktivasi wajib diisi. Minta kode ke teller Bank Mini.'});
+    }
     Map<String, dynamic>? cocok;
     for (final u in await _users()) {
       final nomor = u['no_nasabah'] as String;
       final sama = u['nisn'] == kunci || nomor == kunci || nomor == 'NSB-$kunci';
       if (sama && (await _nomorRekening(u['id'] as String)).contains(noRekening.trim())) cocok = u;
     }
-    if (cocok == null) _catatGagal('cek:$kunci', 'identitas', _pesanCek);
+    final pesan = wajibKode ? _pesanCekKode : _pesanCek;
+    if (cocok == null) _catatGagal('cek:$kunci', 'identitas', pesan);
     if (cocok['password'] != null) _sudahAktivasi();
+    if (wajibKode && cocok['kode_aktivasi'] != kode) _catatGagal('cek:$kunci', 'identitas', pesan);
     final token = server.issueToken('aktivasi');
     final sampai = server.now().add(_masaAktivasi);
     _aktivasi[token] = (cocok['id'] as String, sampai);
@@ -161,7 +178,8 @@ class MockNasabahStore {
     _aktivasi.remove(body['aktivasi_token']);
     user
       ..['no_hp'] = hp
-      ..['password'] = body['password'];
+      ..['password'] = body['password']
+      ..['kode_aktivasi'] = null;
     _simpanProfil(user, body);
     return hp;
   }
@@ -291,7 +309,8 @@ class MockNasabahStore {
     if (password != u['password']) _validasi({'password': 'Password saat ini salah.'});
     u
       ..['password'] = null
-      ..['no_hp'] = null;
+      ..['no_hp'] = null
+      ..['kode_aktivasi'] = kodeSetelahHapus;
     _cabut((_, pemilik) => pemilik == id);
   }
 }

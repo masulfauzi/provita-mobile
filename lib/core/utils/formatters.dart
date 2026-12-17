@@ -149,3 +149,15 @@ String inisial(String nama) {
   if (parts.length == 1) return parts.first[0].toUpperCase();
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
+
+/// Panjang kode aktivasi dari teller, tanpa tanda hubung.
+const panjangKode = 8;
+
+/// Kode aktivasi tanpa spasi dan tanda hubung, huruf besar: `abcd 2345` → `ABCD2345`.
+String normalisasiKode(String kode) => kode.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+
+/// `ABCD2345` → `ABCD-2345`.
+String tampilanKode(String kode) {
+  const tengah = panjangKode ~/ 2;
+  return kode.length > tengah ? '${kode.substring(0, tengah)}-${kode.substring(tengah)}' : kode;
+}

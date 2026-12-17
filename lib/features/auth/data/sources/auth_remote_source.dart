@@ -34,10 +34,14 @@ class AuthRemoteSource implements AuthSource {
   }
 
   @override
-  Future<HasilCekAktivasi> cekAktivasi({required String identitas, required String noRekening}) async {
+  Future<HasilCekAktivasi> cekAktivasi({
+    required String identitas,
+    required String noRekening,
+    String? kodeAktivasi,
+  }) async {
     final res = await dio.post<dynamic>(
       '/nasabah/aktivasi/cek',
-      data: {'identitas': identitas, 'no_rekening': noRekening},
+      data: {'identitas': identitas, 'no_rekening': noRekening, 'kode_aktivasi': ?kodeAktivasi},
       options: opsiPublik(),
     );
     return hasilCekFromJson(unwrapData(res), jamServer: _jamServer(res));

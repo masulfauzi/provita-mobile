@@ -7,6 +7,7 @@ import 'package:bank_provita/core/router/app_routes.dart';
 import 'package:bank_provita/core/session/session_controller.dart';
 import 'package:bank_provita/core/storage/secure_store.dart';
 import 'package:bank_provita/core/theme/app_theme.dart';
+import 'package:bank_provita/core/utils/formatters.dart';
 import 'package:bank_provita/core/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -72,11 +73,16 @@ class _DevPanelOverlayState extends ConsumerState<DevPanelOverlay> {
   }
 }
 
-class _DevPanelSheet extends ConsumerWidget {
+class _DevPanelSheet extends ConsumerStatefulWidget {
   const _DevPanelSheet();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_DevPanelSheet> createState() => _DevPanelSheetState();
+}
+
+class _DevPanelSheetState extends ConsumerState<_DevPanelSheet> {
+  @override
+  Widget build(BuildContext context) {
     final env = ref.watch(envProvider);
     final scenario = ref.watch(mockScenarioProvider);
     final messenger = ScaffoldMessenger.of(context);
@@ -130,7 +136,17 @@ class _DevPanelSheet extends ConsumerWidget {
             messenger.showSnackBar(const SnackBar(content: Text('Data mock direset')));
           },
         ),
-        if (env.useMock) const _AkunContoh(),
+        if (env.useMock) ...[
+          SwitchListTile(
+            key: const ValueKey('dev-kode-wajib'),
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Kode aktivasi wajib'),
+            subtitle: const Text('Meniru IB_KODE_AKTIVASI_WAJIB=true di server'),
+            value: ref.read(mockServerProvider).kodeAktivasiWajib,
+            onChanged: (v) => setState(() => ref.read(mockServerProvider).kodeAktivasiWajib = v),
+          ),
+          const _AkunContoh(),
+        ],
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Symbols.widgets),
@@ -166,7 +182,8 @@ class _AkunContoh extends ConsumerWidget {
               title: Text('${u['nama']} (${u['jenis_nasabah']})'),
               subtitle: Text(
                 u['no_hp'] == null
-                    ? 'Belum aktivasi: NISN ${u['nisn']}, rekening ${u['nis']}'
+                    ? 'Belum aktivasi: NISN ${u['nisn']}, rekening ${u['nis']}, '
+                          'kode ${tampilanKode(u['kode_aktivasi'] as String)}'
                     : '${u['no_hp']}',
               ),
               onTap: u['no_hp'] == null ? null : () => _pakai(context, ref, u),

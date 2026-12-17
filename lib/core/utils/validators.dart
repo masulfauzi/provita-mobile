@@ -10,6 +10,15 @@ abstract final class Validators {
       wajib(value, nama) ??
       (RegExp(r'^08\d{8,11}$').hasMatch(normalisasiHp(value!)) ? null : 'Format No. HP tidak valid.');
 
+  /// Kode aktivasi boleh kosong karena server yang menentukan wajib tidaknya.
+  /// Kode yang jelas salah ketik ditolak di sini agar tidak menghabiskan percobaan.
+  static String? kodeAktivasi(String value) {
+    final kode = normalisasiKode(value);
+    if (kode.isEmpty) return null;
+    if (RegExp('[ILO01]').hasMatch(kode)) return 'Kode aktivasi tidak memakai huruf I, L, O atau angka 0, 1.';
+    return kode.length == panjangKode ? null : 'Kode aktivasi berisi $panjangKode huruf dan angka.';
+  }
+
   /// Syarat password baru (aktivasi & ganti password). Syarat yang butuh data
   /// server (mis. NISN) tetap diperiksa server.
   static Map<String, bool> syaratPassword(String password, {Iterable<String> terlarang = const []}) => {

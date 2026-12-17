@@ -17,10 +17,16 @@ class AuthMockSource implements AuthSource {
       server.request(() async => sessionFromJson(await store.login(noHp, password)));
 
   @override
-  Future<HasilCekAktivasi> cekAktivasi({required String identitas, required String noRekening}) =>
-      server.request(
-        () async => hasilCekFromJson(await store.cekAktivasi(identitas, noRekening), jamServer: server.now()),
-      );
+  Future<HasilCekAktivasi> cekAktivasi({
+    required String identitas,
+    required String noRekening,
+    String? kodeAktivasi,
+  }) => server.request(
+    () async => hasilCekFromJson(
+      await store.cekAktivasi(identitas, noRekening, kodeAktivasi),
+      jamServer: server.now(),
+    ),
+  );
 
   @override
   Future<String> aktivasi({required String token, required AktivasiInput input}) =>
