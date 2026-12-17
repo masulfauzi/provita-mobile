@@ -24,7 +24,7 @@ Jenis: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `ci`. Rujuk issue bil
 
 ```bash
 dart format lib test integration_test tool
-flutter analyze
+dart analyze --fatal-infos
 dart run tool/check_feature_imports.dart
 flutter test
 ```

@@ -142,12 +142,15 @@ Panduan lengkap di [`CONTRIBUTING.md`](CONTRIBUTING.md).
 ## Kualitas
 
 ```bash
-flutter analyze                               # very_good_analysis + riverpod_lint
+dart analyze --fatal-infos                    # very_good_analysis + riverpod_lint
 dart run tool/check_feature_imports.dart      # aturan arsitektur
 flutter test                                  # unit, widget, golden (alchemist)
 flutter test --update-goldens --tags golden   # perbarui golden setelah mengubah komponen
 flutter test integration_test --flavor dev -d <id simulator/emulator>
 ```
+
+Pakai `dart analyze`, bukan `flutter analyze`: yang terakhir bisa selesai sebelum plugin `riverpod_lint` melapor,
+sehingga temuannya kadang tidak muncul.
 
 Golden "macos" hanya diuji di mesin lokal; CI memakai golden "ci" (teks diganti blok) agar stabil
 lintas OS.

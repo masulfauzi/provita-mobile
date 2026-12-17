@@ -55,7 +55,10 @@ jobs:
           ! -name '*.g.dart' ! -name '*.freezed.dart' -print0
           | xargs -0 dart format --output=none --set-exit-if-changed
 
-      - run: flutter analyze
+      # Bukan `flutter analyze`: perintah itu bisa selesai sebelum plugin riverpod_lint
+      # melapor, sehingga temuannya kadang hilang.
+      - name: Analyze (termasuk riverpod_lint)
+        run: dart analyze --fatal-infos
 
       - name: Cek aturan import lintas fitur
         run: dart run tool/check_feature_imports.dart
