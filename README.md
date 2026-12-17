@@ -164,16 +164,18 @@ CI (GitHub Actions, `.github/workflows/ci.yml`): analyze, cek import, test + cov
 (diunggah sebagai artefak), dan build iOS tanpa signing di macOS. Build number diambil dari nomor run CI;
 versi mengikuti SemVer di `pubspec.yaml`.
 
+Rilis toko: alur **Rilis** (`.github/workflows/rilis.yml`) membangun AAB dan IPA prod bertanda tangan, hanya dijalankan
+manual dan tidak mengunggah ke toko. Persyaratan, secret, teks toko, dan jawaban privasi: [`docs/rilis.md`](docs/rilis.md).
+
 ## Platform
 
 - **Android**: flavor di `android/app/build.gradle.kts` (Kotlin DSL); izin `INTERNET` dan
-  `USE_BIOMETRIC`. `CAMERA` hanya ada di flavor dev untuk simulasi QRIS; `MainActivity` = `FlutterFragmentActivity` + channel `FLAG_SECURE`.
-  Keystore release dibaca dari `android/key.properties` (tidak di-commit); tanpa file itu build release
-  memakai debug signing.
+  `USE_BIOMETRIC`; `MainActivity` = `FlutterFragmentActivity` + channel `FLAG_SECURE`.
+  Keystore release dibaca dari `android/key.properties` (tidak di-commit). Tanpa file itu release dev dan staging
+  memakai debug signing, sedangkan release prod **digagalkan**.
 - **iOS**: build configuration & scheme per flavor dibuat oleh `ruby tool/ios_flavors.rb` (aman dijalankan
-  ulang). `Info.plist` berisi locale `id`, skema URL `bankprovita`, dan teks izin Face ID. Teks izin
-  kamera dan galeri masih ada karena plugin QRIS ikut terpasang dan App Store mewajibkannya; di rilis ini izinnya
-  tidak pernah diminta. Hapus bersama pluginnya bila QRIS batal dirilis.
+  ulang). `Info.plist` berisi locale `id`, skema URL `bankprovita`, dan teks izin Face ID;
+  data yang dikumpulkan ditulis di `PrivacyInfo.xcprivacy`.
   Signing: isi tim Apple Developer sekolah di Xcode (Runner › Signing & Capabilities) saat siap distribusi;
   untuk template cukup simulator / `--no-codesign`.
 - Ikon & splash: `dart run flutter_launcher_icons` (file `flutter_launcher_icons-<flavor>.yaml`) dan
@@ -184,5 +186,5 @@ versi mengikuti SemVer di `pubspec.yaml`.
 
 - Firebase Cloud Messaging (`core/push/push_service.dart`) dan Crashlytics/Sentry
   (`core/crash/crash_reporter.dart`) per flavor.
-- Signing Android release & sertifikat iOS; distribusi Play Console Internal Testing dan TestFlight.
+- Keystore, sertifikat iOS, akun developer, dan halaman kebijakan privasi; lihat [`docs/rilis.md`](docs/rilis.md).
 - Certificate pinning & deteksi root/jailbreak.
