@@ -1,15 +1,20 @@
 import 'dart:async';
 
+import 'package:bank_provita/core/security/lock_screen.dart';
 import 'package:bank_provita/core/session/session_controller.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Batas tanpa aktivitas sebelum auto-logout (kebijakan sekolah: 5 menit).
+/// Batas tanpa aktivitas sebelum terkunci / keluar (kebijakan sekolah: 5 menit).
 final sessionTimeoutProvider = Provider<Duration>((ref) => const Duration(minutes: 5));
 
-/// Auto-logout setelah [sessionTimeoutProvider] tanpa sentuhan, dan saat
-/// aplikasi kembali dari background lebih lama dari batas tersebut.
+/// Mengunci (biometrik aktif) atau mengeluarkan nasabah setelah
+/// [sessionTimeoutProvider] tanpa sentuhan, dan saat aplikasi kembali dari
+/// background lebih lama dari batas tersebut.
+///
+/// Dipasang di atas Navigator: selama terkunci [LockScreen] menutup semua isi,
+/// termasuk dialog, bottom sheet, dan tujuan deep link.
 class SessionGuard extends ConsumerStatefulWidget {
   const new({required this.child, super.key});
   final Widget child;
@@ -27,6 +32,7 @@ class _SessionGuardState extends ConsumerState<SessionGuard> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onHide: _onHide, onShow: _onShow);
+    _restartTimer();
   }
 
   @override
@@ -36,18 +42,17 @@ class _SessionGuardState extends ConsumerState<SessionGuard> {
     super.dispose();
   }
 
-  bool get _loggedIn => ref.read(sessionProvider) != null;
   Duration get _timeout => ref.read(sessionTimeoutProvider);
 
   void _restartTimer() {
     _idleTimer?.cancel();
-    if (!_loggedIn) return;
+    if (ref.read(sessionProvider) == null) return;
     _idleTimer = Timer(_timeout, _expire);
   }
 
-  void _expire() {
+  void _expire({bool kembali = false}) {
     _idleTimer?.cancel();
-    if (_loggedIn) ref.read(sessionProvider.notifier).end(LogoutReason.timeout);
+    unawaited(ref.read(sessionProvider.notifier).idle(mintaOtomatis: kembali));
   }
 
   void _onHide() {
@@ -59,7 +64,7 @@ class _SessionGuardState extends ConsumerState<SessionGuard> {
     final hiddenAt = _hiddenAt;
     _hiddenAt = null;
     if (hiddenAt != null && clock.now().difference(hiddenAt) >= _timeout) {
-      _expire();
+      _expire(kembali: true);
     } else {
       _restartTimer();
     }
@@ -67,17 +72,21 @@ class _SessionGuardState extends ConsumerState<SessionGuard> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(sessionProvider, (prev, next) {
-      if (next == null) {
-        _idleTimer?.cancel();
-      } else {
-        _restartTimer();
-      }
-    });
+    ref.listen(sessionProvider, (_, next) => next == null ? _idleTimer?.cancel() : _restartTimer());
+    final lock = ref.watch(appLockProvider);
     return Listener(
       behavior: HitTestBehavior.translucent,
       onPointerDown: (_) => _restartTimer(),
-      child: widget.child,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          ExcludeFocus(
+            excluding: lock != null,
+            child: ExcludeSemantics(excluding: lock != null, child: widget.child),
+          ),
+          if (lock != null) LockScreen(lock: lock),
+        ],
+      ),
     );
   }
 }

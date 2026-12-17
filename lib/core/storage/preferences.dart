@@ -14,7 +14,8 @@ class Preferences {
   final SharedPreferences _prefs;
 
   static const _onboardingDone = 'onboarding_done';
-  static const _biometricEnabled = 'biometric_enabled';
+  static const _biometrikUntuk = 'biometrik_untuk';
+  static const _terpasang = 'terpasang';
   static const _loansNotify = 'loans_notify';
   static const _balanceHidden = 'balance_hidden';
   static const _mockScenario = 'mock_scenario';
@@ -22,8 +23,14 @@ class Preferences {
   bool get onboardingDone => _prefs.getBool(_onboardingDone) ?? false;
   Future<void> setOnboardingDone({bool value = true}) => _prefs.setBool(_onboardingDone, value);
 
-  bool get biometricEnabled => _prefs.getBool(_biometricEnabled) ?? false;
-  Future<void> setBiometricEnabled({required bool value}) => _prefs.setBool(_biometricEnabled, value);
+  /// ID nasabah yang mengaktifkan buka kunci biometrik; `null` = tidak aktif.
+  String? get biometrikUntuk => _prefs.getString(_biometrikUntuk);
+  Future<void> setBiometrikUntuk(String? id) =>
+      id == null ? _prefs.remove(_biometrikUntuk) : _prefs.setString(_biometrikUntuk, id);
+
+  /// Penanda bahwa aplikasi pernah dijalankan sejak dipasang.
+  bool get terpasang => _prefs.getBool(_terpasang) ?? false;
+  Future<void> setTerpasang() => _prefs.setBool(_terpasang, true);
 
   bool get loansNotify => _prefs.getBool(_loansNotify) ?? false;
   Future<void> setLoansNotify({required bool value}) => _prefs.setBool(_loansNotify, value);

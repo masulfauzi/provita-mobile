@@ -12,7 +12,13 @@ abstract interface class KeyValueStore {
 }
 
 class FlutterSecureKeyValueStore implements KeyValueStore {
-  new([FlutterSecureStorage? storage]) : _storage = storage ?? const FlutterSecureStorage();
+  new([FlutterSecureStorage? storage])
+    : _storage =
+          storage ??
+          const FlutterSecureStorage(
+            // Tidak ikut cadangan iCloud maupun pindah ke perangkat lain.
+            iOptions: IOSOptions(accessibility: KeychainAccessibility.unlocked_this_device),
+          );
   final FlutterSecureStorage _storage;
 
   @override
@@ -38,7 +44,8 @@ final keyValueStoreProvider = Provider<KeyValueStore>((ref) => FlutterSecureKeyV
 
 final secureStoreProvider = Provider<SecureStore>((ref) => SecureStore(ref.watch(keyValueStoreProvider)));
 
-/// Token & data sensitif disimpan di Keychain / Keystore.
+/// Token & akun terakhir disimpan di Keychain / Keystore. Password tidak pernah
+/// disimpan.
 class SecureStore {
   new(this._store);
   final KeyValueStore _store;
@@ -54,7 +61,7 @@ class SecureStore {
     final raw = await _store.read(_savedAccount);
     if (raw == null) return null;
     try {
-      return SavedAccount.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      return SavedAccount.tryParse(jsonDecode(raw));
     } on FormatException {
       return null;
     }
@@ -63,4 +70,9 @@ class SecureStore {
   Future<void> writeSavedAccount(SavedAccount account) =>
       _store.write(_savedAccount, jsonEncode(account.toJson()));
   Future<void> deleteSavedAccount() => _store.delete(_savedAccount);
+
+  Future<void> clear() async {
+    await deleteToken();
+    await deleteSavedAccount();
+  }
 }

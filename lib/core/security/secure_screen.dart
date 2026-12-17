@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-/// Membungkus layar sensitif (PIN, saldo). Di Android memasang `FLAG_SECURE`
+/// Membungkus layar sensitif (password, saldo, data pribadi). Di Android memasang `FLAG_SECURE`
 /// sehingga screenshot & rekam layar diblokir. Di iOS konten disembunyikan
 /// di app switcher oleh overlay di `AppDelegate`.
 class SecureScreen extends StatefulWidget {

@@ -1,14 +1,51 @@
+import 'dart:async';
+
 import 'package:bank_provita/core/config/env_provider.dart';
+import 'package:bank_provita/core/entities/nasabah.dart';
+import 'package:bank_provita/core/entities/saved_account.dart';
 import 'package:bank_provita/core/entities/session.dart';
+import 'package:bank_provita/core/files/private_files.dart';
 import 'package:bank_provita/core/logging/app_logger.dart';
+import 'package:bank_provita/core/mock/mock_nasabah_store.dart';
+import 'package:bank_provita/core/mock/mock_providers.dart';
 import 'package:bank_provita/core/network/dio_client.dart';
+import 'package:bank_provita/core/network/guard.dart';
+import 'package:bank_provita/core/result/result.dart';
+import 'package:bank_provita/core/security/biometric_service.dart';
+import 'package:bank_provita/core/session/session_source.dart';
+import 'package:bank_provita/core/storage/preferences.dart';
 import 'package:bank_provita/core/storage/secure_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 export 'package:bank_provita/core/entities/session.dart';
 
-/// Sesi login aktif (`null` = belum login). Dibagi ke semua fitur lewat core.
+/// Sesi login aktif (`null` = belum login **atau** terkunci). Dibagi ke semua
+/// fitur lewat core; data nasabah hanya dimuat selama ada sesi.
 final sessionProvider = NotifierProvider<SessionController, Session?>(SessionController.new);
+
+final sessionSourceProvider = Provider<SessionSource>(
+  (ref) => ref.watch(envProvider).useMock
+      ? SessionMockSource(MockNasabahStore(ref.watch(mockServerProvider)))
+      : SessionRemoteSource(() => ref.read(dioProvider)),
+);
+
+/// Aplikasi terkunci: token masih tersimpan di Keychain/Keystore, tetapi isi
+/// aplikasi baru terbuka setelah biometrik berhasil dan token diperiksa server.
+class KunciAplikasi {
+  const new({this.nama, this.mintaOtomatis = true});
+  final String? nama;
+
+  /// Langsung memunculkan dialog biometrik saat layar kunci tampil.
+  final bool mintaOtomatis;
+}
+
+final appLockProvider = NotifierProvider<AppLock, KunciAplikasi?>(AppLock.new);
+
+class AppLock extends Notifier<KunciAplikasi?> {
+  @override
+  KunciAplikasi? build() => null;
+  void set(KunciAplikasi? value) => state = value;
+}
 
 /// Alasan logout terakhir, ditampilkan sekali di layar login.
 final lastLogoutReasonProvider = NotifierProvider<LastLogoutReason, LogoutReason?>(LastLogoutReason.new);
@@ -23,27 +60,130 @@ class SessionController extends Notifier<Session?> {
   @override
   Session? build() => null;
 
-  bool get isLoggedIn => state != null;
+  SecureStore get _store => ref.read(secureStoreProvider);
+  Preferences get _prefs => ref.read(preferencesProvider);
+  AppLock get _lock => ref.read(appLockProvider.notifier);
 
-  Future<void> start(Session session) async {
-    await ref.read(secureStoreProvider).writeToken(session.token);
-    ref.read(lastLogoutReasonProvider.notifier).set(null);
-    state = session;
+  bool get isLoggedIn => state != null;
+  bool get isLocked => ref.read(appLockProvider) != null;
+
+  /// Dipanggil sekali sebelum aplikasi tampil. Sisa token dari pemakaian
+  /// sebelumnya membuat aplikasi terkunci (biometrik aktif) atau dicabut.
+  Future<void> restore() async {
+    try {
+      // Keychain iOS bertahan setelah aplikasi dihapus; pemasangan baru mulai bersih.
+      if (!_prefs.terpasang) {
+        await _store.clear();
+        await _prefs.setTerpasang();
+        return;
+      }
+      final token = await _store.readToken();
+      if (token == null) return;
+      if (_prefs.biometrikUntuk != null) {
+        _lock.set(KunciAplikasi(nama: (await _store.readSavedAccount())?.nama));
+        return;
+      }
+      await _store.deleteToken();
+      unawaited(_revoke(token));
+    } on Object catch (e) {
+      // Keystore rusak (mis. setelah pemulihan cadangan): anggap belum login.
+      AppLogger.w('Penyimpanan aman tidak terbaca', e.runtimeType);
+      await _store.clear().catchError((Object _) {});
+    }
   }
 
-  /// Mengakhiri sesi: cabut token di server (bila mode API), hapus token lokal.
-  Future<void> end([LogoutReason reason = LogoutReason.manual]) async {
-    if (state == null) return;
-    final env = ref.read(envProvider);
-    if (!env.useMock && reason != LogoutReason.unauthorized) {
-      try {
-        await ref.read(dioProvider).delete<void>('/auth/token');
-      } on Object catch (e) {
-        AppLogger.w('Gagal mencabut token di server', e);
-      }
+  Future<void> start(Session session) async {
+    final n = session.nasabah;
+    // Biometrik milik akun lain tidak boleh membuka akun ini.
+    if (_prefs.biometrikUntuk != null && _prefs.biometrikUntuk != n.id) {
+      await _prefs.setBiometrikUntuk(null);
     }
-    await ref.read(secureStoreProvider).deleteToken();
+    await _store.writeToken(session.token);
+    await _store.writeSavedAccount(SavedAccount(id: n.id, noHp: n.noHp, nama: n.nama));
+    _activate(session);
+  }
+
+  void _activate(Session session) {
+    ref.read(lastLogoutReasonProvider.notifier).set(null);
+    state = session;
+    _lock.set(null);
+  }
+
+  /// Memperbarui profil di sesi setelah diubah lewat aplikasi (mis. No. HP).
+  Future<void> updateNasabah(Nasabah nasabah) async {
+    final current = state;
+    if (current == null || current.nasabah.id != nasabah.id) return;
+    state = current.copyWith(nasabah: nasabah);
+    await _store.writeSavedAccount(SavedAccount(id: nasabah.id, noHp: nasabah.noHp, nama: nasabah.nama));
+  }
+
+  /// Diam terlalu lama: kunci bila biometrik aktif, selain itu keluar.
+  Future<void> idle({bool mintaOtomatis = false}) async {
+    final current = state;
+    if (current == null) return;
+    if (_prefs.biometrikUntuk != current.nasabah.id) return await end(LogoutReason.timeout);
+    // Kunci dipasang sebelum sesi dikosongkan agar router tidak sempat ke login.
+    _lock.set(KunciAplikasi(nama: current.nasabah.nama, mintaOtomatis: mintaOtomatis));
+    state = null;
+    await ref.read(privateFilesProvider).clear();
+  }
+
+  /// Membuka kunci: biometrik, lalu token diperiksa server. Mengembalikan
+  /// `null` bila berhasil atau sesi ternyata sudah berakhir (pindah ke login).
+  Future<String?> unlock() async {
+    if (!isLocked) return null;
+    final bio = ref.read(biometricServiceProvider);
+    if (!await bio.isAvailable()) {
+      return 'Biometrik tidak tersedia di perangkat ini. Masuk dengan password.';
+    }
+    if (!await bio.authenticate('Buka kunci Bank Provita')) {
+      return 'Verifikasi biometrik belum berhasil.';
+    }
+    final token = await _store.readToken();
+    if (token == null) {
+      await end(LogoutReason.unauthorized);
+      return null;
+    }
+    final result = await guardCall(() => ref.read(sessionSourceProvider).me(token));
+    // Sementara menunggu, pengguna bisa saja memilih masuk dengan password.
+    if (!isLocked) return null;
+    switch (result) {
+      case Success(:final value):
+        _activate(Session(token: token, nasabah: value));
+        return null;
+      case Err(:final failure) when failure.type == FailureType.unauthorized:
+        await end(LogoutReason.unauthorized);
+        return null;
+      case Err(:final failure):
+        return failure.message;
+    }
+  }
+
+  /// Mengakhiri sesi (juga dari keadaan terkunci): token lokal dihapus dan layar
+  /// pindah ke login lebih dulu, lalu token dicabut di server.
+  Future<void> end([LogoutReason reason = LogoutReason.manual]) async {
+    if (state == null && !isLocked) return;
+    final memori = state?.token;
     ref.read(lastLogoutReasonProvider.notifier).set(reason);
     state = null;
+    final token = memori ?? await _store.readToken();
+    await _store.deleteToken();
+    if (reason == LogoutReason.accountDeleted) {
+      await _store.deleteSavedAccount();
+      await _prefs.setBiometrikUntuk(null);
+    }
+    _lock.set(null);
+    await ref.read(privateFilesProvider).clear();
+    final masihBerlaku = reason != LogoutReason.unauthorized && reason != LogoutReason.accountDeleted;
+    if (token != null && masihBerlaku) await _revoke(token);
+  }
+
+  Future<void> _revoke(String token) async {
+    try {
+      await ref.read(sessionSourceProvider).revoke(token);
+    } on Object catch (e) {
+      // Tanpa internet token tidak bisa dicabut; ia kedaluwarsa sendiri di server.
+      AppLogger.w('Gagal mencabut token di server', e.runtimeType);
+    }
   }
 }
