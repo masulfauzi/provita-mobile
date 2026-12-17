@@ -4,9 +4,9 @@ Aplikasi mobile nasabah **Bank Provita** — Bank Mini SMK Negeri 2 Semarang —
 dibangun dengan Flutter. Tampilan mengikuti design system versi web yang didokumentasikan di
 [`design.md`](design.md); alur layar berasal dari template Stitch (`design/stitch/`).
 
-Karena backend produksi belum siap, aplikasi berjalan penuh dengan **data tiruan (mock)**. Semua
-layar bisa dinavigasi dan semua alur bisa dicoba. Sumber data bisa dipindah ke API Laravel
-(`provita-web`, `/api/v1`) cukup dengan mengubah `DATA_SOURCE`, tanpa mengubah kode layar.
+Saat ini aplikasi berjalan penuh dengan **data tiruan (mock)**. Semua layar bisa dinavigasi dan semua
+alur bisa dicoba. Integrasi ke API nasabah `provita-web` (`/api/v1/nasabah/*`) sedang dikerjakan;
+`DATA_SOURCE=api` belum bisa dipakai karena remote source masih memakai kontrak lama.
 
 > Fitur QRIS kantin, transfer antarsiswa, autodebet SPP, dan limit harian **hanya simulasi**.
 > QRIS sungguhan membutuhkan kerja sama dengan penyelenggara jasa pembayaran berizin Bank Indonesia.
@@ -85,10 +85,14 @@ Kode bayar manual: `ID102030405060` (Kantin Bu Sri).
 
 ## Pindah dari mock ke API
 
+> Belum bisa dipakai sampai remote source disesuaikan dengan `docs/api-contract.md`. API produksi:
+> `https://provita.skanida.my.id/api/v1`. Belum ada server staging, jadi flavor staging tetap `mock`;
+> jangan mengarahkannya ke produksi.
+
 1. Ubah `DATA_SOURCE` menjadi `api` dan isi `API_BASE_URL` di `env/<flavor>.json`.
 2. Jalankan ulang aplikasi. Tidak ada kode layar yang berubah: provider repository memilih
    `*RemoteSource` alih-alih `*MockSource`.
-3. Endpoint yang dibutuhkan beserta statusnya ada di [`docs/api-contract.md`](docs/api-contract.md).
+3. Kontrak API beserta status tiap endpoint ada di [`docs/api-contract.md`](docs/api-contract.md).
    Saat backend belum menyediakan endpoint, layar menampilkan `ErrorState` dengan tombol "Coba Lagi".
 
 ## Struktur modul
