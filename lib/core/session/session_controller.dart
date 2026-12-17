@@ -64,8 +64,7 @@ class SessionController extends Notifier<Session?> {
   Preferences get _prefs => ref.read(preferencesProvider);
   AppLock get _lock => ref.read(appLockProvider.notifier);
 
-  bool get isLoggedIn => state != null;
-  bool get isLocked => ref.read(appLockProvider) != null;
+  bool get _terkunci => ref.read(appLockProvider) != null;
 
   /// Dipanggil sekali sebelum aplikasi tampil. Sisa token dari pemakaian
   /// sebelumnya membuat aplikasi terkunci (biometrik aktif) atau dicabut.
@@ -131,7 +130,7 @@ class SessionController extends Notifier<Session?> {
   /// Membuka kunci: biometrik, lalu token diperiksa server. Mengembalikan
   /// `null` bila berhasil atau sesi ternyata sudah berakhir (pindah ke login).
   Future<String?> unlock() async {
-    if (!isLocked) return null;
+    if (!_terkunci) return null;
     final bio = ref.read(biometricServiceProvider);
     if (!await bio.isAvailable()) {
       return 'Biometrik tidak tersedia di perangkat ini. Masuk dengan password.';
@@ -146,7 +145,7 @@ class SessionController extends Notifier<Session?> {
     }
     final result = await guardCall(() => ref.read(sessionSourceProvider).me(token));
     // Sementara menunggu, pengguna bisa saja memilih masuk dengan password.
-    if (!isLocked) return null;
+    if (!_terkunci) return null;
     switch (result) {
       case Success(:final value):
         _activate(Session(token: token, nasabah: value));
@@ -162,7 +161,7 @@ class SessionController extends Notifier<Session?> {
   /// Mengakhiri sesi (juga dari keadaan terkunci): token lokal dihapus dan layar
   /// pindah ke login lebih dulu, lalu token dicabut di server.
   Future<void> end([LogoutReason reason = LogoutReason.manual]) async {
-    if (state == null && !isLocked) return;
+    if (state == null && !_terkunci) return;
     final memori = state?.token;
     // Sebelum pindah layar, agar login tidak lagi mengisi No. HP yang dihapus.
     if (reason == LogoutReason.accountDeleted) {
