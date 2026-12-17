@@ -1,5 +1,6 @@
 import 'package:bank_provita/core/security/session_guard.dart';
 import 'package:bank_provita/core/session/session_controller.dart';
+import 'package:bank_provita/core/storage/preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -62,5 +63,15 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();
     expect(container.read(sessionProvider), isNull);
+  });
+
+  testWidgets('dengan biometrik: terkunci dan menutup isi, bukan logout', (tester) async {
+    await container.read(preferencesProvider).setBiometrikUntuk(siswa.id);
+    await pumpGuard(tester);
+    await tester.pump(const Duration(minutes: 5, seconds: 1));
+    await tester.pump();
+    expect(container.read(sessionProvider), isNull);
+    expect(find.byKey(const ValueKey('lock-screen')), findsOneWidget);
+    expect(find.text('Beranda').hitTestable(), findsNothing);
   });
 }

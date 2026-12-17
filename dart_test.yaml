@@ -1,0 +1,4 @@
+tags:
+  golden:
+  # Butuh backend lokal, lihat test/e2e/api_nasabah_test.dart.
+  e2e:

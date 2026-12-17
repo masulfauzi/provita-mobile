@@ -3,13 +3,20 @@ import 'package:bank_provita/core/entities/session.dart';
 import 'package:bank_provita/core/router/app_routes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-String? redirect(String path, {bool loggedIn = false, bool onboarded = true, LogoutReason? reason}) {
+String? redirect(
+  String path, {
+  bool loggedIn = false,
+  bool onboarded = true,
+  bool locked = false,
+  LogoutReason? reason,
+}) {
   final uri = Uri.parse(path);
   return resolveRedirect(
     location: uri.path,
     uri: uri,
     loggedIn: loggedIn,
     onboarded: onboarded,
+    locked: locked,
     logoutReason: reason,
   );
 }
@@ -40,5 +47,34 @@ void main() {
 
   test('halaman terlindungi boleh dibuka saat login', () {
     expect(redirect(AppRoutes.transactions, loggedIn: true), isNull);
+  });
+
+  test('aktivasi boleh dibuka tanpa login', () {
+    expect(redirect(AppRoutes.activation), isNull);
+    expect(redirect(AppRoutes.activation, loggedIn: true), AppRoutes.home);
+  });
+
+  group('terkunci', () {
+    test('semua tujuan ditahan dan diingat', () {
+      expect(redirect('/riwayat?rekening=a', locked: true), '/terkunci?from=%2Friwayat%3Frekening%3Da');
+      expect(redirect(AppRoutes.login, locked: true), AppRoutes.lock);
+      expect(redirect('/login?from=%2Fprofil', locked: true), '/terkunci?from=%2Fprofil');
+      expect(redirect('/terkunci?from=%2Fprofil', locked: true), isNull);
+    });
+
+    test('setelah dibuka kembali ke tujuan; bila token ditolak ke login', () {
+      expect(redirect('/terkunci?from=%2Fprofil', loggedIn: true), '/profil');
+      expect(redirect(AppRoutes.lock, loggedIn: true), AppRoutes.home);
+      expect(
+        redirect('/terkunci?from=%2Fprofil', reason: LogoutReason.unauthorized),
+        '/login?from=%2Fprofil',
+      );
+      expect(redirect('/terkunci?from=%2Fprofil', reason: LogoutReason.manual), AppRoutes.login);
+    });
+
+    test('from tidak bisa membuat putaran', () {
+      expect(redirect('/terkunci?from=%2Fterkunci%3Ffrom%3Dx', loggedIn: true), AppRoutes.home);
+      expect(redirect('/login?from=%2Faktivasi', loggedIn: true), AppRoutes.home);
+    });
   });
 }

@@ -46,7 +46,7 @@ void main() {
       throwsA(isA<Failure>().having((f) => f.type, 'type', FailureType.network)),
     );
     final request = adapter.requests.single;
-    expect(request.uri.toString(), 'http://localhost/api/v1/rekening');
+    expect(request.uri.toString(), 'http://localhost/api/v1/nasabah/rekening');
     expect(request.headers['Authorization'], 'Bearer tok');
   });
 }

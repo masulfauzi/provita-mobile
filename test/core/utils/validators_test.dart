@@ -27,9 +27,19 @@ void main() {
     });
   });
 
-  test('nomorInduk', () {
-    expect(Validators.nomorInduk(''), isNotNull);
-    expect(Validators.nomorInduk('12ab'), isNotNull);
-    expect(Validators.nomorInduk('0075849201'), isNull);
+  test('noHp memakai aturan server: 08 + 8–11 digit', () {
+    expect(Validators.noHp(''), isNotNull);
+    expect(Validators.noHp('0812345'), 'Format No. HP tidak valid.');
+    expect(Validators.noHp('02412345678'), isNotNull);
+    expect(Validators.noHp('0812345678901234'), isNotNull);
+    expect(Validators.noHp('+62 812-3456-7890'), isNull);
+  });
+
+  test('passwordBaru', () {
+    expect(Validators.passwordBaru('Ab1'), 'Password minimal 8 karakter.');
+    expect(Validators.passwordBaru('abcdefgh'), 'Password harus mengandung huruf dan angka.');
+    expect(Validators.passwordBaru('12345678'), 'Password harus mengandung huruf dan angka.');
+    expect(Validators.passwordBaru('NSB00123', terlarang: ['NSB00123']), contains('tidak boleh sama'));
+    expect(Validators.passwordBaru('Provita2026', terlarang: ['', '25041']), isNull);
   });
 }

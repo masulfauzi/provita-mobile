@@ -28,11 +28,11 @@ void main() {
             name: 'utama',
             child: _surface(
               SaldoCard(
-                title: 'Tabungan Siswa Utama',
+                title: 'Tabungan Pelajar',
                 nomor: '0075849201',
-                saldo: 1485000,
+                saldoSen: 148500000,
                 onToggleHidden: () {},
-                primaryActionLabel: 'Setor di Kasir',
+                primaryActionLabel: 'Cara Setor',
                 onPrimaryAction: () {},
                 onDetail: () {},
               ),
@@ -42,9 +42,9 @@ void main() {
             name: 'disembunyikan',
             child: _surface(
               SaldoCard(
-                title: 'Tabungan Siswa Utama',
+                title: 'Tabungan Pelajar',
                 nomor: '0075849201',
-                saldo: 1485000,
+                saldoSen: 148500000,
                 hidden: true,
                 onToggleHidden: () {},
               ),
@@ -54,12 +54,11 @@ void main() {
             name: 'sekunder',
             child: _surface(
               const SaldoCard(
-                title: 'Tabungan Pendidikan',
+                title: 'Tabungan Berjangka',
                 nomor: '20075849201',
-                saldo: 650000,
-                saldoLabel: 'Saldo Terkunci Aman',
-                badge: 'SPP & Ujian',
-                chips: ['SPP Nov Tersedia'],
+                saldoSen: 65000050,
+                badge: 'Jatuh tempo',
+                chips: ['Bunga 3,5% p.a.'],
                 variant: SaldoCardVariant.soft,
                 jenis: JenisRekening.berjangka,
               ),
@@ -111,66 +110,31 @@ void main() {
       fileName: 'transaction_tile',
       builder: () => GoldenTestGroup(
         children: [
-          GoldenTestScenario(
-            name: 'keluar QRIS',
-            child: _surface(
-              TransactionTile(
-                transaksi: Transaksi(
-                  id: '1',
-                  rekeningId: 'r',
-                  judul: 'Kantin Bu Sri',
-                  keterangan: 'Makan siang nasi rames',
-                  waktu: _waktu,
-                  nominal: 15000,
-                  arah: ArahTransaksi.keluar,
-                  kategori: KategoriTransaksi.qris,
-                  referensi: 'TRX',
-                  label: 'QRIS',
-                  ikon: 'restaurant',
+          for (final (nama, kategori, arah, keterangan) in [
+            ('setoran', KategoriTransaksi.setoranTunai, ArahTransaksi.masuk, 'Setoran tunai'),
+            ('penarikan', KategoriTransaksi.penarikanTunai, ArahTransaksi.keluar, 'Penarikan tunai'),
+            ('pindah buku', KategoriTransaksi.pindahBuku, ArahTransaksi.keluar, 'Autodebet tabungan wisata'),
+            ('tanpa keterangan', KategoriTransaksi.bunga, ArahTransaksi.masuk, ''),
+            ('kategori baru', KategoriTransaksi.lainnya, ArahTransaksi.keluar, 'Transaksi lain'),
+          ])
+            GoldenTestScenario(
+              name: nama,
+              child: _surface(
+                TransactionTile(
+                  transaksi: Transaksi(
+                    id: nama,
+                    rekeningId: 'r',
+                    keterangan: keterangan,
+                    waktu: _waktu,
+                    nominalSen: 15000050,
+                    saldoSetelahSen: 148500000,
+                    arah: arah,
+                    kategori: kategori,
+                    referensi: 'REF',
+                  ),
                 ),
               ),
             ),
-          ),
-          GoldenTestScenario(
-            name: 'masuk transfer',
-            child: _surface(
-              TransactionTile(
-                transaksi: Transaksi(
-                  id: '2',
-                  rekeningId: 'r',
-                  judul: 'Bima Arya',
-                  keterangan: 'Uang kas panitia LKS RPL',
-                  waktu: _waktu,
-                  nominal: 50000,
-                  arah: ArahTransaksi.masuk,
-                  kategori: KategoriTransaksi.transfer,
-                  referensi: 'TRX',
-                  label: 'Transfer',
-                ),
-              ),
-            ),
-          ),
-          GoldenTestScenario(
-            name: 'SPP terverifikasi',
-            child: _surface(
-              TransactionTile(
-                transaksi: Transaksi(
-                  id: '3',
-                  rekeningId: 'r',
-                  judul: 'Autodebet SPP Oktober',
-                  keterangan: 'Iuran Komite SMKN 2',
-                  waktu: _waktu,
-                  nominal: 150000,
-                  arah: ArahTransaksi.keluar,
-                  kategori: KategoriTransaksi.kasir,
-                  referensi: 'TRX',
-                  label: 'Lunas',
-                  status: StatusTransaksi.terverifikasi,
-                  ikon: 'school',
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -180,9 +144,24 @@ void main() {
       fileName: 'bottom_nav',
       builder: () => GoldenTestGroup(
         children: [
+          GoldenTestScenario(
+            name: 'rilis pertama',
+            child: SizedBox(
+              width: 390,
+              child: ProvitaBottomNav(
+                currentIndex: 1,
+                onTap: (_) {},
+                items: const [
+                  ProvitaNavItem(icon: Symbols.account_balance, label: 'Beranda'),
+                  ProvitaNavItem(icon: Symbols.receipt_long, label: 'Mutasi'),
+                  ProvitaNavItem(icon: Symbols.person, label: 'Profil'),
+                ],
+              ),
+            ),
+          ),
           for (final i in [0, 2])
             GoldenTestScenario(
-              name: 'tab $i aktif',
+              name: 'simulasi QRIS, tab $i aktif',
               child: SizedBox(
                 width: 390,
                 child: ProvitaBottomNav(

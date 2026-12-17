@@ -19,13 +19,24 @@ void main() {
       expect(rupiah(-50000).contains('-'), isFalse);
     });
 
-    test('parseNominal membaca string desimal API tanpa double', () {
-      expect(parseNominal('2563097.00'), 2563097);
-      expect(parseNominal('1250000'), 1250000);
-      expect(parseNominal('-15000.00'), -15000);
-      expect(parseNominal('100.50'), 101);
-      expect(parseNominal(7500), 7500);
-      expect(() => parseNominal('abc'), throwsFormatException);
+    test('keSen membaca string desimal API tanpa double', () {
+      expect(keSen('2563097.00'), 256309700);
+      expect(keSen('1250000'), 125000000);
+      expect(keSen('-15000.00'), -1500000);
+      expect(keSen('100.5'), 10050);
+      expect(keSen('0.07'), 7);
+      expect(() => keSen('abc'), throwsFormatException);
+      expect(() => keSen(null), throwsFormatException);
+      expect(() => keSen(1.5e20), throwsFormatException);
+    });
+
+    test('rupiahSen menulis sen hanya bila ada', () {
+      expect(rupiahSen(125000000), 'Rp 1.250.000');
+      expect(rupiahSen(125050), 'Rp 1.250,50');
+      expect(rupiahSen(7), 'Rp 0,07');
+      expect(rupiahSen(-5000000), '−Rp 50.000');
+      expect(rupiahSenSigned(20000000, incoming: true), '+Rp 200.000');
+      expect(rupiahSenSigned(5000050, incoming: false), '−Rp 50.000,50');
     });
 
     test('rupiahRingkas', () {
@@ -53,6 +64,18 @@ void main() {
     test('waktuLengkap', () {
       expect(waktuLengkap(DateTime(2024, 10, 28, 9, 45, 12)), '28 Okt 2024, 09:45:12 WIB');
     });
+  });
+
+  test('normalisasiHp', () {
+    for (final v in ['081234567890', '6281234567890', '+62 812-3456-7890', '0812 3456 7890']) {
+      expect(normalisasiHp(v), '081234567890');
+    }
+  });
+
+  test('persen', () {
+    expect(persen('3.50'), '3,5%');
+    expect(persen('4.00'), '4%');
+    expect(persen('10'), '10%');
   });
 
   test('samarkanNomor & inisial', () {

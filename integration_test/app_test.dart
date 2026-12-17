@@ -5,6 +5,7 @@ import 'package:bank_provita/app/app.dart';
 import 'package:bank_provita/app/bootstrap.dart';
 import 'package:bank_provita/core/mock/mock_providers.dart';
 import 'package:bank_provita/core/storage/secure_store.dart';
+import 'package:bank_provita/core/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,7 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../test/helpers/test_app.dart';
 
 /// Alur utama end-to-end dengan data mock:
-/// onboarding → login PIN → beranda → riwayat → detail → notifikasi → bayar QRIS.
+/// onboarding → aktivasi → login → beranda → mutasi → rincian → profil → keamanan → logout.
 ///
 /// Jalankan:  `flutter test integration_test --flavor dev -d SIMULATOR_ID`
 /// Screenshot tiap layar disimpan di folder tmp aplikasi (`screens/`); di
@@ -46,12 +47,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> enterPin(WidgetTester tester, String pin) async {
-    for (final d in pin.split('')) {
-      await tester.tap(find.byKey(ValueKey('key-$d')).last);
-      await tester.pump(const Duration(milliseconds: 80));
-    }
-    await tester.pumpAndSettle();
+  Future<void> isi(WidgetTester tester, String key, String teks) async {
+    final finder = find.byKey(ValueKey(key));
+    await tester.ensureVisible(finder);
+    await tester.enterText(finder, teks);
+    await tester.pump();
   }
 
   testWidgets('alur utama nasabah siswa', (tester) async {
@@ -76,71 +76,98 @@ void main() {
       const Duration(seconds: 10),
     );
 
-    // Onboarding.
-    expect(find.text('Nabung Jadi Lebih Mudah'), findsOneWidget);
+    // Onboarding hanya menyebut fitur yang ada.
+    expect(find.text('Pantau Tabunganmu'), findsOneWidget);
+    expect(find.textContaining('QRIS'), findsNothing);
     await shot(tester, '01_onboarding');
     for (var i = 0; i < 3; i++) {
       await tapKey(tester, 'onboarding-next');
     }
 
-    // Login.
+    // Aktivasi mandiri.
     expect(find.text('Masuk ke akun Anda'), findsOneWidget);
-    await tester.enterText(find.byKey(const ValueKey('login-nomor')), '0075849201');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
-    await enterPin(tester, '12345');
     await shot(tester, '02_login');
-    await enterPin(tester, '6');
+    await tapKey(tester, 'login-activate');
+    await isi(tester, 'activation-identitas', '0090025039');
+    await isi(tester, 'activation-rekening', '25102');
+    await tapKey(tester, 'activation-check');
+    expect(find.text('Ayu Lestari'), findsOneWidget);
+    await shot(tester, '03_aktivasi_konfirmasi');
+    await tapKey(tester, 'activation-confirm');
+    await shot(tester, '04_aktivasi_data');
+    const isian = {
+      'tempat_lahir': 'Semarang',
+      'alamat_jalan': 'Jl. Contoh 1',
+      'rt': '3',
+      'rw': '5',
+      'kelurahan': 'Karangkidul',
+      'kecamatan': 'Semarang Tengah',
+      'kota': 'Kota Semarang',
+      'kode_pos': '50136',
+      'wali_nama': 'Slamet Riyadi',
+      'wali_hp': '081298765432',
+      'no_hp': '081311112222',
+      'no_hp_confirmation': '081311112222',
+      'password': 'Ayu2026ok',
+      'password_confirmation': 'Ayu2026ok',
+    };
+    for (final e in isian.entries) {
+      await isi(tester, 'field-${e.key}', e.value);
+    }
+    await tapKey(tester, 'field-jenis_kelamin-P');
+    await tapKey(tester, 'field-wali_hubungan-ayah');
+    await tapKey(tester, 'field-tanggal_lahir');
+    await tester.tap(find.text('2010'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1').first);
+    await tester.tap(find.text('OKE'));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'field-persetujuan');
+    await tapKey(tester, 'activation-submit');
+    expect(find.textContaining('Aktivasi berhasil'), findsOneWidget);
+
+    // Login dengan No. HP yang sudah terisi.
+    await isi(tester, 'login-password', 'Ayu2026ok');
+    await tapKey(tester, 'login-submit');
+
+    // Akun yang baru diaktivasi belum punya mutasi: pindah ke akun contoh.
+    expect(find.textContaining('Ayu Lestari'), findsWidgets);
+    expect(find.text('Belum Ada Transaksi'), findsOneWidget);
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'profile-logout');
+    await tester.tap(find.widgetWithText(FilledButton, 'Keluar'));
+    await tester.pumpAndSettle();
+    await isi(tester, 'login-no-hp', '081234567801');
+    await isi(tester, 'login-password', 'Provita2026');
+    await tapKey(tester, 'login-submit');
 
     // Beranda.
     expect(find.textContaining('Ahmad Faiz Pratama'), findsWidgets);
-    expect(find.text('Tabungan Siswa Utama'), findsWidgets);
-    await shot(tester, '03_beranda');
+    expect(find.text('Tabungan Pelajar'), findsWidgets);
+    await shot(tester, '05_beranda');
 
-    // Riwayat + detail.
-    await tester.tap(find.text('Riwayat'));
+    // Mutasi + rincian.
+    await tester.tap(find.text('Mutasi').last);
     await tester.pumpAndSettle();
-    expect(find.text('Riwayat Transaksi'), findsOneWidget);
-    await shot(tester, '04_riwayat');
-    await tester.tap(find.text('Kantin Bu Sri').first);
+    expect(find.text('Mutasi Rekening'), findsOneWidget);
+    await shot(tester, '06_mutasi');
+    await tester.tap(find.byType(TransactionTile).first);
     await tester.pumpAndSettle();
-    expect(find.text('Bukti Mutasi Transaksi'), findsOneWidget);
-    await shot(tester, '05_bukti_mutasi');
+    expect(find.text('Rincian Mutasi'), findsOneWidget);
+    await shot(tester, '07_rincian');
     await tester.tap(find.byTooltip('Tutup').first);
     await tester.pumpAndSettle();
 
-    // Notifikasi.
-    await tester.tap(find.text('Notifikasi').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Setoran Rp 250.000 Berhasil'), findsOneWidget);
-    await shot(tester, '06_notifikasi');
-
-    // Profil.
+    // Profil dan keamanan.
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
     expect(find.text('Rekening Saya'), findsOneWidget);
-    await shot(tester, '07_profil');
-
-    // QRIS: pakai QR contoh (simulator tidak punya kamera).
-    await tester.tap(find.bySemanticsLabel('Scan QRIS'));
+    await shot(tester, '08_profil');
+    await tester.tap(find.text('Keamanan Akun'));
     await tester.pumpAndSettle();
-    await shot(tester, '08_scan');
-    await tapKey(tester, 'scan-sample');
-    await tester.tap(find.text('Kantin Bu Sri (statis)'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Bayar QRIS'), findsOneWidget);
-    await tester.tap(find.text('Rp 15.000'));
-    await tester.pumpAndSettle();
-    await shot(tester, '09_qris_nominal');
-    await tapKey(tester, 'qris-next');
-    await shot(tester, '10_qris_review');
-    await tapKey(tester, 'qris-confirm');
-    await enterPin(tester, '123456');
-    expect(find.text('Pembayaran Sukses!'), findsOneWidget);
-    await shot(tester, '11_qris_struk');
-
-    await tapKey(tester, 'qris-done');
-    expect(find.text('Layanan Siswa'), findsOneWidget);
+    expect(find.byKey(const ValueKey('security-biometric')), findsOneWidget);
+    expect(find.textContaining('PIN'), findsNothing);
+    await shot(tester, '09_keamanan');
   });
 }
