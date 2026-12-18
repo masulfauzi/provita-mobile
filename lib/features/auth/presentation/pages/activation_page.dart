@@ -244,7 +244,7 @@ class _ActivationPageState extends ConsumerState<ActivationPage> with CountdownT
       controller: _identitas,
       fieldKey: const ValueKey('activation-identitas'),
       error: state.fieldErrors['identitas'],
-      hint: 'Siswa: NISN. Guru, karyawan, dan lembaga: No. nasabah, mis. NSB-000123.',
+      hint: 'Siswa: NISN. Guru dan karyawan: No. nasabah, mis. NSB-000123.',
       enabled: !state.loading,
       textCapitalization: TextCapitalization.characters,
     ),

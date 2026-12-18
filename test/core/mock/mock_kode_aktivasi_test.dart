@@ -64,4 +64,19 @@ void main() {
       'NISN/No. nasabah atau nomor rekening tidak cocok.',
     );
   });
+
+  test('lembaga: ditolak 422 tanpa mengurangi percobaan, juga saat kode wajib', () async {
+    for (final wajib in [false, true]) {
+      server.kodeAktivasiWajib = wajib;
+      for (var i = 0; i < 6; i++) {
+        final f = await gagal('NSB-000045', '0000450001', 'ZZZZ2222');
+        expect(f.fieldErrors, {
+          'identitas': 'Internet Banking dan aplikasi mobile tidak tersedia untuk nasabah lembaga. Hubungi teller Bank Mini.',
+        });
+        expect(f.sisaPercobaan, isNull);
+      }
+    }
+    server.kodeAktivasiWajib = false;
+    expect((await gagal('000045', '999')).fieldErrors['identitas'], contains('tidak cocok'));
+  });
 }

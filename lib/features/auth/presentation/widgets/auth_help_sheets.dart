@@ -27,7 +27,7 @@ void showActivationHelpSheet(BuildContext context) => showProvitaBottomSheet<voi
     message: 'Anda mengaktifkan akun sendiri lewat aplikasi ini. Teller tidak membuat akun maupun password.',
     steps: [
       'Pastikan Anda sudah punya rekening di Bank Mini.',
-      'Isi NISN (siswa) atau No. nasabah (guru, karyawan, lembaga) dan nomor rekening.',
+      'Isi NISN (siswa) atau No. nasabah (guru, karyawan) dan nomor rekening.',
       'Isi kode aktivasi yang Anda terima dari teller Bank Mini. Jangan berikan kode ini ke orang lain.',
       'Lengkapi data pribadi, No. HP, dan password, lalu masuk dengan No. HP itu.',
       'Data tidak cocok? Tanyakan NISN, No. nasabah, nomor rekening, atau kode aktivasi Anda ke teller.',

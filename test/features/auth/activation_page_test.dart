@@ -167,6 +167,14 @@ void main() {
     expect(find.text('Masuk ke akun Anda'), findsOneWidget);
   });
 
+  testWidgets('nasabah lembaga ditolak di langkah 1 dengan pesan dari server', (tester) async {
+    await buka(tester);
+    await verifikasi(tester, id: '000045', rek: '0000450001');
+    expect(find.textContaining('tidak tersedia untuk nasabah lembaga'), findsOneWidget);
+    expect(find.textContaining('percobaan'), findsNothing);
+    expect(key('activation-identitas'), findsOneWidget);
+  });
+
   group('kode aktivasi', () {
     TextField isian(WidgetTester tester) => tester.widget<TextField>(key('activation-kode'));
 

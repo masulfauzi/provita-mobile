@@ -94,8 +94,11 @@ otomatis login.
 | POST | `/nasabah/aktivasi/cek` | `{identitas, no_rekening, kode_aktivasi?}` | `200 {data: HasilCek}` |
 | POST | `/nasabah/aktivasi` | `aktivasi_token`, data pribadi, `no_hp`, `no_hp_confirmation`, `password`, `password_confirmation`, `persetujuan` | `201 {message, data: {no_hp}}` |
 
-- `identitas`: NISN untuk siswa; No. nasabah (`NSB-000123`, awalan boleh dihilangkan) untuk guru,
-  karyawan, dan lembaga.
+- `identitas`: NISN untuk siswa; No. nasabah (`NSB-000123`, awalan boleh dihilangkan) untuk guru dan
+  karyawan.
+- Nasabah lembaga tidak bisa memakai Internet Banking maupun aplikasi: bila identitas + rekening cocok dengan
+  nasabah lembaga, langkah 1 dijawab `422` dengan `errors.identitas` "Internet Banking dan aplikasi mobile tidak
+  tersedia untuk nasabah lembaga. Hubungi teller Bank Mini.", yang ditampilkan aplikasi di bawah kolom identitas.
 - `no_rekening`: salah satu rekening milik nasabah yang belum ditutup.
 - `kode_aktivasi`: dari teller, lihat [Kode aktivasi](#kode-aktivasi). Aplikasi tidak mengirim field ini bila
   isiannya kosong.

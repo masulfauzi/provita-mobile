@@ -17,6 +17,8 @@ class MockNasabahStore {
   static const _pesanCek = 'NISN/No. nasabah atau nomor rekening tidak cocok.';
   static const _pesanCekKode =
       'Data aktivasi tidak cocok. Periksa NISN/No. nasabah, nomor rekening, dan kode aktivasi.';
+  static const _pesanLembaga =
+      'Internet Banking dan aplikasi mobile tidak tersedia untuk nasabah lembaga. Hubungi teller Bank Mini.';
 
   /// Kode "dari teller" untuk akun mock yang sudah dihapus (hapus akun).
   static const kodeSetelahHapus = 'BARU2345';
@@ -147,6 +149,7 @@ class MockNasabahStore {
     }
     final pesan = wajibKode ? _pesanCekKode : _pesanCek;
     if (cocok == null) _catatGagal('cek:$kunci', 'identitas', pesan);
+    if (cocok['jenis_nasabah'] == 'lembaga') _validasi({'identitas': _pesanLembaga});
     if (cocok['password'] != null) _sudahAktivasi();
     if (wajibKode && cocok['kode_aktivasi'] != kode) _catatGagal('cek:$kunci', 'identitas', pesan);
     final token = server.issueToken('aktivasi');

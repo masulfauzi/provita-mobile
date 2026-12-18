@@ -117,7 +117,7 @@ di iPad, atau ubah `TARGETED_DEVICE_FAMILY` menjadi `1` (iPhone saja) sebelum ri
 Deskripsi lengkap:
 
 ```text
-Bank Provita adalah aplikasi nasabah Bank Mini SMK Negeri 2 Semarang. Siswa, guru, karyawan, dan lembaga di sekolah dapat memantau tabungannya sendiri tanpa harus datang ke teller.
+Bank Provita adalah aplikasi nasabah Bank Mini SMK Negeri 2 Semarang. Siswa, guru, dan karyawan sekolah dapat memantau tabungannya sendiri tanpa harus datang ke teller.
 
 Yang bisa Anda lakukan:
 • Melihat saldo semua rekening

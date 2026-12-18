@@ -68,9 +68,9 @@ VS Code: konfigurasi per flavor sudah tersedia di `.vscode/launch.json` (menu Ru
 | Siswa: Ahmad Faiz Pratama (X RPL 1) | `081234567801` | `Provita2026` |
 | Guru: Budi Santoso, S.Kom. | `081234567802` | `Provita2026` |
 | Karyawan: Sri Wahyuni | `081234567803` | `Provita2026` |
-| Lembaga: OSIS SMKN 2 Semarang | `081234567804` | `Provita2026` |
 
-Untuk mencoba **aktivasi**: NISN `0090025039` dengan nomor rekening `25102` (Ayu Lestari). Lima kali gagal
+Untuk mencoba **aktivasi**: NISN `0090025039` dengan nomor rekening `25102` (Ayu Lestari). Nasabah lembaga
+tidak bisa memakai aplikasi: No. nasabah `NSB-000045` dengan rekening `0000450001` (OSIS SMKN 2 Semarang) ditolak `422`. Lima kali gagal
 login atau verifikasi menahan percobaan berikutnya selama satu menit, seperti server. PIN simulasi: `123456`.
 
 **Kode aktivasi** boleh dikosongkan selama saklar **Kode aktivasi wajib** di dev panel mati (bawaan, sama dengan
